@@ -4,6 +4,254 @@
  */
 window.ARTICLES = [
   {
+    "id": "d20261129",
+    "date": "2026-11-29",
+    "dateLabel": "2026년 11월 29일 (일)",
+    "title": "밤 10시에 직원 400명 회사 호출…또 '갑질' 논란 터진 회장",
+    "outlet": "한국경제 (The Korea Economic Daily)",
+    "url": "https://www.hankyung.com/article/202611286060i",
+    "published": "2026년 11월 28일 15:13 (KST, 16:09 수정)",
+    "field": "경제 · 기업/지배구조 · 노동",
+    "basis": "네이버 뉴스 ‘많이 본 뉴스’ 언론사별 랭킹(11/29 01~06시 집계, 06:50 KST경 확인)에서 같은 이슈가 TV조선 2위(‘DL그룹 회장, 밤 10시에 직원 수백명 호출…또 불거진 논란’), 국민일보 3위, 영문 언론사 랭킹 4위에 올랐고, 네이트 뉴스 관심뉴스 종합(11/29) 5위였습니다. 한국경제·MBC·연합뉴스·YTN·디지털데일리 등도 일제히 보도해 국내에서 가장 넓게 읽힌 경제·기업 이슈로 판단했습니다. 미국 쪽은 Yahoo News 톱이 LA 규모 5.0 지진, NYT Trending 1위가 네타냐후의 연정 제안으로 한국과 겹치는 이슈가 없었고, 네이버 영문 랭킹 1위였던 엔비디아 칩 중국 반입 기사는 엔비디아를 11/24에 이미 다뤄 제외했습니다. (정확한 클릭 수는 비공개라 랭킹으로 대신 판단)",
+    "summary": "이해욱 DL그룹 회장이 27일 DL이앤씨 플랜트 설계실 회의에서 사망사고·공기 연장·적자·수주 부진을 질타하다 밤 10시께 설계실 직원 400여명을 회사로 호출했고, 직원들은 이튿날 새벽에야 귀가했습니다. 회사는 여러 프로젝트에서 같은 설계 오류가 나와 긴급 대응한 것이라고 설명했지만, 법정 근로시간 위반·직장 내 괴롭힘 소지가 있다는 지적이 나옵니다. DL이앤씨는 3분기 매출(-21.0%)과 영업이익(-8.1%)이 줄고 순손실로 돌아선 상태입니다.",
+    "titleCard": {
+      "no": 1,
+      "ko": "밤 10시에 직원 400명 회사 호출…또 '갑질' 논란 터진 회장",
+      "ultra": "Chairman Summons 400 Staff at 10 p.m., Sparking Fresh ‘Gapjil’ Row",
+      "biz": "A conglomerate chairman has come under fire again for alleged abuse of power after summoning some 400 employees back to the office at 10 p.m.",
+      "note": "‘호출하다’는 summon / call in이 정확합니다. ‘갑질’은 abuse of power (by a superior)로 풀거나, 한국 영문 매체처럼 ‘gapjil’로 음차하고 설명을 붙입니다. ‘논란이 터지다’는 헤드라인에서는 Row/Sparks Controversy, 문장에서는 come under fire가 자연스럽습니다. ‘또’는 again / fresh로 반복을 드러냅니다."
+    },
+    "cards": [
+      {
+        "no": 2,
+        "ko": "이해욱 DL그룹 회장이 계열사 보직자 회의에서 실적 부진 문제를 지적하던 중 늦은 밤 해당 부서 직원 400여명을 회사로 다시 불러들여 논란이 일고 있다.",
+        "ultra": "DL Group’s chairman stirred controversy by calling 400 staff back late at night.",
+        "biz": "DL Group Chairman Lee Hae-wook is facing criticism after calling some 400 employees of a department back to the office late at night while taking an affiliate’s managers to task over poor performance.",
+        "note": "‘보직자’는 managers (in charge), ‘실적 부진’은 poor performance / weak results입니다. ‘~하던 중’은 while ~ing, ‘400여명’은 some/roughly 400. ‘논란이 일고 있다’는 is facing criticism / has sparked controversy로 현재 진행 중인 논란을 표현합니다.",
+        "alts": [
+          "has stirred controversy",
+          "while criticizing managers over weak results",
+          "ordered staff back to the office"
+        ]
+      },
+      {
+        "no": 3,
+        "ko": "이 회장은 금요일인 전날 오후부터 DL이앤씨 플랜트 부문 설계실 회의를 주재했다. 당초에는 경영진 및 팀장급 보직자들만 참석한 자리였다.",
+        "ultra": "Lee chaired a design-team meeting Friday, initially for executives and team heads only.",
+        "biz": "Starting Friday afternoon, Lee chaired a meeting of DL E&C’s plant design division, which was initially attended only by executives and team-level managers.",
+        "note": "‘회의를 주재하다’는 chair / preside over a meeting. ‘당초에는’은 initially / originally. 두 문장을 관계사 which로 묶으면 비즈니스 문체가 간결해집니다. ‘팀장급’은 team-level / team leaders.",
+        "alts": [
+          "presided over a meeting",
+          "was originally limited to",
+          "senior executives and team heads"
+        ]
+      },
+      {
+        "no": 4,
+        "ko": "이 회장은 올해 플랜트 부문에서 발생한 샤힌프로젝트 사망사고와 공사 기간 연장, 일부 프로젝트의 적자 문제, 수주 부진 등을 강하게 질타한 것으로 전해졌다.",
+        "ultra": "He reportedly blasted the fatal accident, delays, losses and weak orders.",
+        "biz": "Lee reportedly sharply rebuked the division over this year’s fatal accident at the Shaheen Project, construction delays, losses on some projects, and sluggish order intake.",
+        "note": "‘질타하다’는 rebuke / reprimand / take ~ to task. ‘~한 것으로 전해졌다’는 reportedly 한 단어로 처리합니다. ‘공사 기간 연장’은 construction delays / schedule overruns, ‘수주 부진’은 수주산업의 표준 표현 sluggish order intake / weak new orders.",
+        "alts": [
+          "harshly criticized",
+          "schedule overruns",
+          "a slump in new orders"
+        ]
+      },
+      {
+        "no": 5,
+        "ko": "이 회장은 이날 오후 10시께 플랜트 설계실 전 직원 400여명을 회사로 호출했다.",
+        "ultra": "Around 10 p.m., he summoned all 400 plant designers to the office.",
+        "biz": "At around 10 p.m. that day, Lee summoned all of the plant design division’s roughly 400 employees to the office.",
+        "note": "‘~께’는 around / at about. ‘전 직원’은 all employees / the entire staff. ‘호출하다’는 summon이 가장 격식 있고, 회화에서는 call in / order back to the office도 씁니다.",
+        "alts": [
+          "called in the entire team",
+          "ordered all staff to report to the office",
+          "some 400 employees"
+        ]
+      },
+      {
+        "no": 6,
+        "ko": "플랜트 일부 프로젝트에서 동일한 설계 오류가 발견된 게 한밤 호출의 배경으로 지목된다. 이에 따른 공사 기간 연장, 안전성과 적자 문제에 긴급 대응하기 위해서라는 게 회사 측의 설명이다.",
+        "ultra": "A repeated design error reportedly prompted the call; the company cited an urgent fix.",
+        "biz": "The late-night summons is believed to have been prompted by the same design error turning up in several plant projects, and the company explained it was an urgent response to the resulting delays, safety concerns, and losses.",
+        "note": "‘~의 배경으로 지목된다’는 is believed to have been prompted by / is cited as the reason for. ‘이에 따른’은 the resulting ~이 간결합니다. ‘~라는 게 회사 측의 설명이다’는 the company explained that ~ / according to the company.",
+        "alts": [
+          "is cited as the trigger for",
+          "according to the company",
+          "to address the problems urgently"
+        ]
+      },
+      {
+        "no": 7,
+        "ko": "DL이앤씨의 올해 3분기 연결 기준 매출은 1조5065억원, 영업이익은 1073억원으로 전년 동기 대비 각각 21.0%, 8.1% 감소했다. 당기순손실은 267억원으로 적자 전환했다.",
+        "ultra": "Q3 revenue fell 21.0% and operating profit 8.1%; DL E&C swung to a net loss.",
+        "biz": "DL E&C’s consolidated third-quarter revenue fell 21.0% year on year to KRW 1.5065 trillion and operating profit dropped 8.1% to KRW 107.3 billion, while the company swung to a net loss of KRW 26.7 billion.",
+        "note": "‘연결 기준’은 on a consolidated basis, ‘전년 동기 대비’는 year on year(YoY), ‘각각’은 respectively입니다. ‘적자 전환’은 swing to a (net) loss / fall into the red. 숫자 변환: 1조5065억원 = KRW 1.5065 trillion, 1073억원 = KRW 107.3 billion, 267억원 = KRW 26.7 billion.",
+        "alts": [
+          "on a consolidated basis",
+          "down 21.0% and 8.1%, respectively",
+          "fell into the red"
+        ]
+      },
+      {
+        "no": 8,
+        "ko": "실적 발표 당시 DL이앤씨 측은 샤힌프로젝트 공사 기간 연장과 돌관공사에 따른 추가 비용이 총예정원가에 반영된 점이 분기 영업이익 감소에 영향을 미쳤다고 설명했다.",
+        "ultra": "DL E&C blamed extra costs from Shaheen delays and crash work.",
+        "biz": "When announcing its results, DL E&C attributed the drop in quarterly operating profit to additional costs from the Shaheen Project’s extended schedule and crash work being reflected in total estimated costs.",
+        "note": "‘~이 ~에 영향을 미쳤다고 설명했다’는 attribute A to B 구조가 가장 비즈니스답습니다. ‘돌관공사’는 공기를 맞추려고 인력·장비를 집중 투입하는 공사로 crash work / accelerated construction, ‘총예정원가’는 total estimated (contract) costs, ‘반영되다’는 be reflected / be booked.",
+        "alts": [
+          "weighed on operating profit",
+          "were booked into total estimated costs",
+          "acceleration costs"
+        ]
+      },
+      {
+        "no": 9,
+        "ko": "퇴근한 직원들을 심야에 회사로 불러들인 건 법정 근로시간 위반, 직장 내 괴롭힘 등에 해당될 가능성이 있다는 지적이 나온다.",
+        "ultra": "Critics say the late-night call may breach working-hour rules and count as harassment.",
+        "biz": "Critics point out that calling employees back to the office late at night after they had left for the day could constitute a violation of statutory working hours and workplace harassment.",
+        "note": "‘~라는 지적이 나온다’는 critics point out that / concerns have been raised that. ‘~에 해당하다’는 constitute / amount to, ‘법정 근로시간’은 statutory working hours, ‘직장 내 괴롭힘’은 workplace harassment / bullying입니다.",
+        "alts": [
+          "may amount to workplace bullying",
+          "run afoul of labor laws",
+          "concerns have been raised that"
+        ]
+      }
+    ],
+    "translation": [
+      "DL Group Chairman Lee Hae-wook is facing controversy after calling some 400 employees of a department back to the office late at night while criticizing managers at an affiliate over poor performance.",
+      "According to industry sources on November 28, Lee chaired a meeting of DL E&C’s plant design division starting Friday afternoon, the previous day. The meeting was initially attended only by executives and team-level managers. Lee reportedly sharply rebuked the division over this year’s fatal accident at the Shaheen Project, construction delays, losses on some projects, and weak order intake. Some team leaders were reportedly removed from their posts amid the heated atmosphere, but DL Group said it “cannot confirm that at this time.”",
+      "At around 10 p.m. that day, Lee summoned all of the roughly 400 employees of the plant design division to the office. Those who heard Lee’s reprimand reportedly included staff who had been working late at the office and others who had gone home and come back. They went home in the early hours of the next morning.",
+      "The discovery of the same design error in several plant projects is cited as the reason for the late-night summons. According to the company, the move was intended to respond urgently to the resulting construction delays, safety issues, and losses.",
+      "DL E&C’s consolidated third-quarter revenue came to KRW 1.5065 trillion and operating profit to KRW 107.3 billion, down 21.0% and 8.1% year on year, respectively. The company swung to a net loss of KRW 26.7 billion. When announcing its results, DL E&C explained that additional costs from the Shaheen Project’s schedule extension and crash work, which were reflected in total estimated costs, contributed to the decline in quarterly operating profit.",
+      "Critics point out that calling employees who had already left for the day back to the office late at night could constitute a violation of statutory working hours and workplace harassment.",
+      "Lee previously sparked controversy in 2016 when it emerged that he had verbally abused his drivers. He drew public condemnation for “gapjil,” or abuse of power, including demanding that drivers turn the rearview mirror so they would not make eye contact with him and drive with the side mirrors folded."
+    ],
+    "expressions": [
+      [
+        "1",
+        "호출하다",
+        "summon / call in",
+        "The CEO summoned the deal team to review the term sheet overnight."
+      ],
+      [
+        "2",
+        "갑질",
+        "abuse of power (gapjil) / high-handed behavior",
+        "Allegations of abuse of power by the chairman weighed on the group’s share price."
+      ],
+      [
+        "3",
+        "논란이 일다",
+        "spark controversy / come under fire",
+        "The bank came under fire for its sudden fee increases."
+      ],
+      [
+        "4",
+        "실적 부진",
+        "poor performance / weak results",
+        "Weak results in the plant division dragged down group earnings."
+      ],
+      [
+        "5",
+        "계열사",
+        "affiliate / group company",
+        "The affiliate provided a payment guarantee for the PF loan."
+      ],
+      [
+        "6",
+        "보직자",
+        "managers in charge / position holders",
+        "All managers in charge were asked to attend the risk review meeting."
+      ],
+      [
+        "7",
+        "회의를 주재하다",
+        "chair a meeting / preside over a meeting",
+        "The CFO chaired a meeting on refinancing options."
+      ],
+      [
+        "8",
+        "질타하다",
+        "rebuke / take (someone) to task",
+        "The board took management to task over the cost overruns."
+      ],
+      [
+        "9",
+        "사망사고",
+        "fatal accident",
+        "The fatal accident triggered a safety audit across all sites."
+      ],
+      [
+        "10",
+        "공사 기간 연장",
+        "construction delay / schedule overrun",
+        "Schedule overruns pushed up the project’s financing costs."
+      ],
+      [
+        "11",
+        "수주 부진",
+        "weak order intake / sluggish new orders",
+        "Sluggish new orders have shrunk the contractor’s backlog."
+      ],
+      [
+        "12",
+        "보직 해임하다",
+        "remove (someone) from a post / relieve of duties",
+        "Two team leaders were relieved of their duties after the audit."
+      ],
+      [
+        "13",
+        "설계 오류",
+        "design error / design flaw",
+        "A design flaw forced the contractor to rework part of the plant."
+      ],
+      [
+        "14",
+        "긴급 대응하다",
+        "respond urgently / take emergency action",
+        "The company took emergency action to contain further losses."
+      ],
+      [
+        "15",
+        "연결 기준",
+        "on a consolidated basis",
+        "On a consolidated basis, revenue rose 5% last year."
+      ],
+      [
+        "16",
+        "전년 동기 대비",
+        "year on year (YoY)",
+        "Operating profit fell 8.1% year on year."
+      ],
+      [
+        "17",
+        "적자 전환하다",
+        "swing to a loss / fall into the red",
+        "The builder swung to a net loss in the third quarter."
+      ],
+      [
+        "18",
+        "돌관공사",
+        "crash work / accelerated construction",
+        "Crash work to meet the completion date added significant costs."
+      ],
+      [
+        "19",
+        "총예정원가",
+        "total estimated cost(s)",
+        "Higher material prices were reflected in total estimated costs."
+      ],
+      [
+        "20",
+        "직장 내 괴롭힘",
+        "workplace harassment / workplace bullying",
+        "Employees reported the incident to the labor ministry as workplace harassment."
+      ]
+    ]
+  },
+  {
     "id": "d20261128",
     "date": "2026-11-28",
     "dateLabel": "2026년 11월 28일 (토)",
