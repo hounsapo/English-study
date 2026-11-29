@@ -4,6 +4,254 @@
  */
 window.ARTICLES = [
   {
+    "id": "d20261130",
+    "date": "2026-11-30",
+    "dateLabel": "2026년 11월 30일 (월)",
+    "title": "李대통령 \"핵심지, 황당할 정도로 떨어져…집값 급락하면 공공매입\"",
+    "outlet": "파이낸셜뉴스 (The Financial News)",
+    "url": "https://www.fnnews.com/news/202611291829473752",
+    "published": "2026년 11월 29일 19:47 (KST, 파이낸셜뉴스 입력 기준)",
+    "field": "경제 · 부동산/주택정책",
+    "basis": "이번 실행에서는 네이버 ‘많이 본 뉴스’ 언론사별 랭킹 페이지와 네이트 랭킹 페이지가 자동 접근 제한으로 열리지 않아, WebSearch(extended)와 주요 언론 보도로 대신 확인했습니다(11/30 07시 KST경). 같은 이슈를 연합뉴스(종합)·한국경제·뉴스1·파이낸셜뉴스·서울신문·이투데이·뉴스핌 등이 일제히 보도했고, 네이트 뉴스에도 관련 기사가 여러 건 올랐으며, SBS 아침 종합 ‘Today’s Major News(11/30)’ 첫 꼭지로 다뤄져 주말 사이 가장 넓게 읽힌 경제·정책 이슈로 판단했습니다. 증안펀드 증액(최대 20조원) 이슈도 화제였지만 11/23에 이미 다뤄 제외했고, 엔비디아 청문회·DL그룹 이슈도 최근 7일 안에 다룬 주제라 제외했습니다. 미국 쪽(Yahoo·Reuters·AP 많이 읽힌 기사)은 이번 실행에서 확인하지 못해 한·미 공통 화제는 아닙니다. (정확한 클릭 수는 비공개라 보도 범위로 대신 판단)",
+    "summary": "이재명 대통령은 29일 출입기자단과의 북악산 산행과 춘추관 간담회에서 ‘핵심 지역’ 집값이 놀라울 정도로 많이 떨어지고 있으며 매물·경매는 늘고 거래량은 크게 줄었다고 말했습니다. 집값이 일정 수준 이하로 떨어지면 공공이 주택을 사들여 매입임대를 대대적으로 늘리는 방안을 내부 검토 중이라며, 현재 8% 수준인 공공주택 비중을 20%까지 늘려야 한다고 했습니다. 호가·고가 거래가 반영되는 통계 문제와 주간 발표 주기를 지적했고, 전월세는 실무 부처에 대책 마련을 지시했지만 장기적으로는 안정될 것이라고 봤습니다.",
+    "titleCard": {
+      "no": 1,
+      "ko": "李대통령 \"핵심지, 황당할 정도로 떨어져…집값 급락하면 공공매입\"",
+      "ultra": "Lee: Prime Home Prices Falling ‘Absurdly’ Fast; State to Buy If Market Crashes",
+      "biz": "President Lee Jae-myung said home prices in prime areas are falling at an astonishing pace and that the public sector would buy up homes if the market crashes.",
+      "note": "‘핵심지’는 prime areas / prime locations가 부동산 영어의 표준입니다. ‘황당할 정도로’는 헤드라인에서는 인용부호로 ‘absurdly’를 살리고, 문장에서는 at an astonishing pace처럼 톤을 낮춥니다. ‘공공매입’은 the public sector would buy (up) homes / public purchases of housing으로 풉니다."
+    },
+    "cards": [
+      {
+        "no": 2,
+        "ko": "이재명 대통령은 29일 부동산 시장과 관련해 \"핵심 지역이라고 불리는 지역들이 정말 놀라울 정도로 많이 떨어지는 게 사실이다\"라고 말했다.",
+        "ultra": "Lee said prices in so-called prime areas are falling sharply.",
+        "biz": "Commenting on the property market on November 29, President Lee Jae-myung said it was a fact that prices in so-called prime areas were falling by a surprising amount.",
+        "note": "‘~와 관련해’는 commenting on / regarding로 문두에 둡니다. ‘~라고 불리는’은 so-called 한 단어가 간결합니다. ‘~인 게 사실이다’는 it is a fact that / it is true that으로 화자의 단정을 그대로 살립니다.",
+        "alts": [
+          "so-called core districts",
+          "are dropping remarkably",
+          "it is undeniable that"
+        ]
+      },
+      {
+        "no": 3,
+        "ko": "이 대통령은 산행에서 \"대한민국의 부동산이 고평가 돼 있다. 위험한 폭탄 돌리기다. 이 생각은 변함이 없다\"고 강조했다.",
+        "ultra": "Korean property is overvalued — a dangerous game of hot potato, he said.",
+        "biz": "During the hike, Lee stressed that he still believes Korean real estate is overvalued, likening the market to a dangerous game of passing around a ticking bomb.",
+        "note": "‘고평가돼 있다’는 overvalued, 반대는 undervalued입니다. ‘폭탄 돌리기’는 영어 관용구 a game of hot potato나 passing around a ticking bomb으로 옮깁니다. ‘이 생각은 변함이 없다’는 he still believes / his view remains unchanged.",
+        "alts": [
+          "a game of hot potato",
+          "his view remains unchanged",
+          "Korean property is overpriced"
+        ]
+      },
+      {
+        "no": 4,
+        "ko": "\"쉬쉬하고 있는 거지, 수십 억씩 떨어진다\"면서 \"매물이 늘고 있고 거래량도 확 줄었다. 경매도 늘고 있다고 한다\"고 언급했다.",
+        "ultra": "Prices drop by billions of won; listings and auctions up, volume down.",
+        "biz": "He noted that, although it is being hushed up, prices are falling by billions of won per home, with listings rising, transaction volume plunging, and auctions reportedly on the rise.",
+        "note": "‘수십 억’은 ‘수십 × 1억’이므로 billions of won(수십억 원)이지 tens of billions가 아닙니다. ‘매물’은 listings / homes for sale, ‘거래량’은 transaction volume. ‘쉬쉬하다’는 hush up / keep quiet about.",
+        "alts": [
+          "is being kept quiet",
+          "trading volume has dropped sharply",
+          "more properties are going to auction"
+        ]
+      },
+      {
+        "no": 5,
+        "ko": "이 대통령은 \"우리 국민들이 겪을 고통이나 우리 경제가 감내해야 될 부담을 생각하면 최대한 이 진폭을 낮춰야 된다\"며 공공주택을 시장 충격의 완충 수단으로 활용할 필요성을 강조했다.",
+        "ultra": "Lee wants to dampen the swing, using public housing as a shock absorber.",
+        "biz": "Citing the pain households would suffer and the burden on the economy, Lee stressed the need to minimize price swings by using public housing as a buffer against market shocks.",
+        "note": "‘진폭을 낮추다’는 dampen / minimize volatility(price swings). ‘완충 수단’은 buffer / shock absorber가 금융 영어에서 자주 쓰입니다. ‘~을 생각하면’은 citing / given으로 압축합니다.",
+        "alts": [
+          "reduce volatility",
+          "cushion the impact",
+          "a shock absorber for the market"
+        ]
+      },
+      {
+        "no": 6,
+        "ko": "구체적으로 \"일정 수준 이하로 떨어지면 집을 사서 공공이, 요즘으로 말하면 매입임대, 이걸 대대적으로 늘리면 되지 않나\"라며 \"지금 내부적으로 검토를 시켜 놓은 상태\"라고 설명했다.",
+        "ultra": "If prices fall below a threshold, the state could buy homes to lease; it’s under review.",
+        "biz": "Specifically, he said that if prices fall below a certain threshold, the public sector could buy homes and significantly expand its purchase-and-lease program, adding that he had ordered an internal review.",
+        "note": "‘일정 수준 이하로’는 below a certain level / threshold. ‘매입임대’는 공공이 기존 주택을 사들여 임대하는 제도로 purchase-and-lease (public rental) program입니다. ‘검토를 시켜 놓았다’는 has ordered a review / has the matter under internal review.",
+        "alts": [
+          "is under internal review",
+          "scale up public rental purchases",
+          "below a set level"
+        ]
+      },
+      {
+        "no": 7,
+        "ko": "현재 8% 수준인 공공주택 비중을 20%까지 늘려야 한다고도 했다.",
+        "ultra": "He wants public housing’s share raised from 8% to 20%.",
+        "biz": "He also said the share of public housing, currently around 8%, should be raised to 20%.",
+        "note": "‘비중’은 share / proportion, ‘~수준인’은 around / about. ‘A에서 B로 늘리다’는 raise from A to B, 목표치는 to 20%처럼 to로 받습니다. 차이를 말할 때는 12 percentage points 증가입니다.",
+        "alts": [
+          "lift the proportion to 20%",
+          "currently at about 8%",
+          "a 12-percentage-point increase"
+        ]
+      },
+      {
+        "no": 8,
+        "ko": "일부 고가 거래가 전체 시세로 받아들여지고 호가가 통계에 반영되는 문제를 거론하면서 발표 주기도 주간 단위 대신 월간 단위로 바꿔야 한다는 취지로 언급했다.",
+        "ultra": "He faulted asking-price stats and urged monthly, not weekly, releases.",
+        "biz": "Pointing out that a handful of high-end deals are taken as market prices and that asking prices are reflected in statistics, he suggested releasing the data monthly rather than weekly.",
+        "note": "‘호가’는 asking price, ‘시세’는 market price입니다. ‘고가 거래’는 high-end / high-value transactions. ‘~라는 취지로 언급했다’는 suggested / indicated that으로 간접 인용임을 드러냅니다.",
+        "alts": [
+          "on a monthly instead of weekly basis",
+          "asking prices skew the data",
+          "a few high-priced deals"
+        ]
+      },
+      {
+        "no": 9,
+        "ko": "그러면서 \"전월세는 현상적으로는 어려운 게 사실이기 때문에 실무 부처에서 안을 좀 만들어 보라고 했는데, 저는 장기적으로 보면 안정이 될 것이라고 본다\"고 말했다. 이어 \"전세의 월세화는 시대적 추세다\"라고 덧붙였다.",
+        "ultra": "Rents are tough now, but should stabilize; the shift to monthly rent is a trend.",
+        "biz": "Acknowledging that the rental market is tight for now, Lee said he had asked the relevant ministries to draw up measures but expects it to stabilize over the long term, adding that the shift from jeonse to monthly rent is a structural trend.",
+        "note": "‘실무 부처’는 the relevant ministries, ‘안을 만들다’는 draw up measures / come up with a plan. ‘전세’는 영어 기사에서도 jeonse (lump-sum deposit lease)로 음차합니다. ‘시대적 추세’는 structural / secular trend.",
+        "alts": [
+          "over the long run",
+          "the conversion of jeonse to monthly rent",
+          "a sign of the times"
+        ]
+      }
+    ],
+    "translation": [
+      "※ 저작권 보호를 위해 원문 전체를 옮기지 않고, 기사 핵심을 비즈니스 영어로 압축 정리한 요약 번역입니다. 원문은 아래 ‘원문 기사’ 링크에서 확인하세요.",
+      "President Lee Jae-myung said on November 29 that home prices in so-called prime areas were falling by a surprising amount. He made the remarks during a hike on Bugaksan with the presidential press corps and at a roughly two-hour press meeting at Chunchugwan that afternoon.",
+      "Lee reiterated his view that Korean real estate is overvalued, likening the market to a dangerous game of passing around a ticking bomb. Prices are falling “absurdly” fast, he said, by billions of won per home, even if the decline is being hushed up. Listings are rising, transaction volume has plunged, and auctions are reportedly increasing.",
+      "Pointing to the pain households would suffer and the burden on the economy, Lee said price swings should be kept as small as possible, and he stressed the need to use public housing as a buffer against market shocks. If prices fall below a certain threshold, he said, the public sector could buy homes and significantly expand its purchase-and-lease program. He said he had ordered an internal review to prepare for such a scenario.",
+      "Lee also said the share of public housing, currently around 8%, should be raised to 20%.",
+      "Criticizing housing statistics, he said a few high-end transactions are taken as the market price and asking prices are reflected in the data, which, in his view, fuels anxiety and stimulates buying even when prices are flat. He suggested releasing the data monthly rather than weekly.",
+      "On the rental market, Lee said supply of jeonse and monthly-rent homes is increasing. Permits and construction starts dropped sharply from 2022, he noted, but the government is now using every available means to boost them. While acknowledging that rents are tight for now and that he had asked the relevant ministries to draw up measures, he said he expects the market to stabilize over the long term, adding that the shift from jeonse to monthly rent is a structural trend."
+    ],
+    "expressions": [
+      [
+        "1",
+        "핵심 지역",
+        "prime area / prime location",
+        "Office rents in prime locations held up despite the downturn."
+      ],
+      [
+        "2",
+        "고평가되다",
+        "be overvalued / be overpriced",
+        "Analysts warn that the REIT is overvalued relative to its NAV."
+      ],
+      [
+        "3",
+        "폭탄 돌리기",
+        "a game of hot potato / pass around a ticking bomb",
+        "Leveraged buyers are playing a game of hot potato with these assets."
+      ],
+      [
+        "4",
+        "쉬쉬하다",
+        "hush up / keep quiet about",
+        "The lender tried to keep quiet about its rising delinquency rate."
+      ],
+      [
+        "5",
+        "매물",
+        "listings / properties for sale",
+        "Listings in the district have doubled since the rate hike."
+      ],
+      [
+        "6",
+        "거래량",
+        "transaction volume / trading volume",
+        "Transaction volume fell to a five-year low in the third quarter."
+      ],
+      [
+        "7",
+        "경매 물건",
+        "auction listings / properties going to auction",
+        "A surge in properties going to auction signals distress among borrowers."
+      ],
+      [
+        "8",
+        "진폭을 줄이다",
+        "dampen volatility / minimize price swings",
+        "The fund uses hedges to dampen volatility in its returns."
+      ],
+      [
+        "9",
+        "완충 수단",
+        "buffer / shock absorber",
+        "Excess capital serves as a buffer against credit losses."
+      ],
+      [
+        "10",
+        "일정 수준 이하로",
+        "below a certain threshold / below a set level",
+        "Margin calls are triggered when collateral value falls below a set level."
+      ],
+      [
+        "11",
+        "매입임대",
+        "purchase-and-lease program / public rental purchase",
+        "The agency plans to expand its purchase-and-lease program next year."
+      ],
+      [
+        "12",
+        "내부 검토 중이다",
+        "be under internal review",
+        "The proposed acquisition is still under internal review."
+      ],
+      [
+        "13",
+        "공공주택 비중",
+        "share of public housing",
+        "Raising the share of public housing could ease rental pressure."
+      ],
+      [
+        "14",
+        "호가",
+        "asking price",
+        "Asking prices remain well above recent transaction prices."
+      ],
+      [
+        "15",
+        "시세",
+        "market price / prevailing price",
+        "The shares were placed at a 5% discount to the market price."
+      ],
+      [
+        "16",
+        "불안감을 조성하다",
+        "fuel anxiety / stoke fears",
+        "Speculative reports stoked fears of a liquidity crunch."
+      ],
+      [
+        "17",
+        "매수를 자극하다",
+        "stimulate buying / spur demand",
+        "Lower mortgage rates could spur demand from first-time buyers."
+      ],
+      [
+        "18",
+        "인허가·착공 물량",
+        "permits and construction starts / housing starts",
+        "Housing starts dropped sharply as financing costs rose."
+      ],
+      [
+        "19",
+        "대책을 마련하다",
+        "draw up measures / come up with a plan",
+        "Regulators were asked to draw up measures to stabilize the market."
+      ],
+      [
+        "20",
+        "시대적 추세",
+        "structural trend / secular trend",
+        "The move to digital banking is a structural trend, not a fad."
+      ]
+    ]
+  },
+  {
     "id": "d20261129",
     "date": "2026-11-29",
     "dateLabel": "2026년 11월 29일 (일)",
