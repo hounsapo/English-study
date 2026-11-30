@@ -4,6 +4,254 @@
  */
 window.ARTICLES = [
   {
+    "id": "d20261201",
+    "date": "2026-12-01",
+    "dateLabel": "2026년 12월 1일 (화)",
+    "title": "증안펀드 규모 확대한다…코스피 6%대 급등에 5천피 회복",
+    "outlet": "한국경제 (The Korea Economic Daily)",
+    "url": "https://www.hankyung.com/article/202611309420i",
+    "published": "2026년 11월 30일 16:03 (KST, 한국경제 입력 기준 · 16:15 수정)",
+    "field": "경제 · 금융정책/증시",
+    "basis": "이번 실행에서는 네이버 ‘많이 본 뉴스’ 언론사별 랭킹 페이지(권한 응답 시간 초과)와 네이트 랭킹 페이지(robots 차단)가 열리지 않아 언론사별 순위는 직접 확인하지 못했고, WebSearch(extended)와 주요 언론 보도로 대신 판단했습니다(12/1 07시 KST경). ‘증안펀드 규모 확대·코스피 6% 급등’ 이슈를 한국경제·아주경제·디지털타임스·MTN·한국경제TV·디지털데일리 등이 일제히 보도했고, 네이트 뉴스에도 관련 기사가 여러 건 올라 11/30 가장 넓게 읽힌 경제 이슈로 봤습니다. 미국 쪽은 ‘S&P500·나스닥, 2008년 이후 최악의 11월’ 증시 기사가 11/30 주요 화제여서 ‘글로벌 증시 급락’이라는 큰 흐름은 한·미 공통이지만, Yahoo·Reuters·AP 많이 읽힌 기사 순위로 직접 확인하지는 못했습니다. 증안펀드 ‘가동 준비’는 11/23에 다뤘지만 최근 7일 범위 밖이고, 이번엔 펀드 증액·실제 자금 납입이라는 새 국면이라 후속 기사로 골랐습니다. (정확한 클릭 수는 비공개라 보도 범위로 대신 판단)",
+    "summary": "정부와 금융권이 현재 10조원대인 증권시장안정펀드(증안펀드) 규모를 늘리기로 했습니다. 이억원 금융위원장이 30일 주요 금융지주 회장단·금융협회장들과 긴급 점검회의를 열었고, 2020년 10조7600억원 조성 이후 첫 증액으로 시장에서는 20조~40조원 규모를 점칩니다. 기존 약정액 납입도 곧바로 시작됐고, 이 소식에 코스피는 6.21% 오른 5221.17로 마감하며 4거래일 만에 5000선을 되찾았습니다.",
+    "titleCard": {
+      "no": 1,
+      "ko": "증안펀드 규모 확대한다…코스피 6%대 급등에 5천피 회복",
+      "ultra": "Korea to Enlarge Market Stabilization Fund; KOSPI Soars 6%, Reclaims 5,000",
+      "biz": "Korea will expand its stock market stabilization fund, sending the KOSPI up more than 6% and back above the 5,000 mark.",
+      "note": "‘증안펀드’는 (stock) market stabilization fund, ‘규모 확대’는 expand / enlarge / scale up the fund입니다. ‘5천피 회복’은 지수가 5,000선을 되찾았다는 뜻이라 reclaim / return above the 5,000 mark로 옮깁니다. 두 사건을 sending ~ (결과 분사구문)으로 이어 원인·결과를 한 문장에 담았습니다."
+    },
+    "cards": [
+      {
+        "no": 2,
+        "ko": "정부는 현재 10조원대인 증권시장안정펀드(증안펀드) 규모를 확대하기로 했다.",
+        "ultra": "The government will enlarge the KRW 10T-plus stabilization fund.",
+        "biz": "The government has decided to scale up the stock market stabilization fund, which currently stands at just over KRW 10T.",
+        "note": "‘~하기로 했다’는 has decided to / will로 결정 사실을 전합니다. ‘10조원대’는 정확한 액수가 아니라 범위이므로 just over KRW 10T / in the KRW 10T range로 표현합니다. 관계절 which currently stands at ~ 은 펀드·자산 규모를 말할 때 자주 쓰는 구문입니다.",
+        "alts": [
+          "expand the size of the fund",
+          "boost the fund’s firepower",
+          "in the KRW 10T range"
+        ]
+      },
+      {
+        "no": 3,
+        "ko": "현재 펀드 규모로는 증시 변동성에 효과적으로 대응하기 어렵다는 지적이 잇따랐다.",
+        "ultra": "Critics said the fund was too small to tame volatility.",
+        "biz": "Critics had repeatedly warned that the fund, at its current size, was too small to respond effectively to market volatility.",
+        "note": "‘~라는 지적이 잇따랐다’는 critics repeatedly warned / there were mounting concerns that로 주어를 살려 능동문으로 씁니다. ‘~하기 어렵다’는 too small to ~ 구문이 간결합니다. ‘변동성에 대응하다’는 respond to / cope with / tame volatility.",
+        "alts": [
+          "concerns mounted that",
+          "lacked the firepower to",
+          "cope with market swings"
+        ]
+      },
+      {
+        "no": 4,
+        "ko": "증안펀드 확대 소식에 코스피는 6% 이상 올라 4거래일 만에 5000선을 넘어섰다.",
+        "ultra": "On the news, the KOSPI jumped over 6%, topping 5,000 for the first time in four sessions.",
+        "biz": "The news lifted the KOSPI by more than 6%, pushing the benchmark back above 5,000 for the first time in four trading sessions.",
+        "note": "‘~소식에’는 the news lifted ~ / on the news처럼 뉴스를 주어로 세우면 인과가 분명해집니다. ‘4거래일 만에’는 for the first time in four trading sessions. ‘5000선을 넘어서다’는 top / break above / climb back above the 5,000 mark.",
+        "alts": [
+          "on news of the fund’s expansion",
+          "climbed back above the 5,000 mark",
+          "in four trading days"
+        ]
+      },
+      {
+        "no": 5,
+        "ko": "이억원 금융위원장은 30일 정부서울청사에서 주요 금융지주 회장단 및 금융협회장 등과 '금융권 시장안정 긴급 점검회의'를 열었다.",
+        "ultra": "FSC chief Lee Eog-weon held an emergency meeting with top bank and association heads.",
+        "biz": "On November 30, Financial Services Commission Chairman Lee Eog-weon convened an emergency market stabilization meeting with the heads of major financial holding companies and industry associations at the Government Complex Seoul.",
+        "note": "‘회의를 열다’는 hold보다 격식 있는 convene이 보고서 톤에 맞습니다. ‘금융지주 회장단’은 the heads/chairmen of major financial holding companies, ‘금융협회장’은 heads of financial industry associations. 긴 회의 명칭은 an emergency market stabilization meeting으로 성격만 살려 줍니다.",
+        "alts": [
+          "called an emergency meeting",
+          "financial group chairmen",
+          "an emergency market-stability review meeting"
+        ]
+      },
+      {
+        "no": 6,
+        "ko": "금융기관들은 증안펀드 규모를 추가로 늘리기로 결정했으며, 2020년 10조7600억원 조성 이후 첫 증액이다.",
+        "ultra": "Lenders agreed to add capital — the first increase since the KRW 10.76T fund was set up in 2020.",
+        "biz": "Financial institutions agreed to increase their contributions to the fund, marking the first top-up since it was established with KRW 10.76T in 2020.",
+        "note": "‘증액’은 increase / top-up, ‘조성하다’는 set up / establish / raise a fund입니다. 10조7600억원은 KRW 10.76T로 표기합니다. ‘~이후 첫 ~이다’는 marking the first ~ since 분사구문으로 덧붙이면 자연스럽습니다.",
+        "alts": [
+          "boost their commitments",
+          "the first capital increase since",
+          "was launched with KRW 10.76T"
+        ]
+      },
+      {
+        "no": 7,
+        "ko": "구체적인 증액 규모는 공개되지 않았지만 시장에서는 20조~40조원으로 늘어날 것이라는 관측이 나온다.",
+        "ultra": "The size wasn’t disclosed; the market expects KRW 20T–40T.",
+        "biz": "While the exact size of the increase was not disclosed, market participants expect the fund to grow to between KRW 20T and KRW 40T.",
+        "note": "‘공개되지 않았다’는 was not disclosed / undisclosed. ‘~라는 관측이 나온다’는 market participants expect / the market is betting that으로 주체를 밝힙니다. 범위는 between A and B 또는 KRW 20T–40T로 씁니다.",
+        "alts": [
+          "details were not made public",
+          "market watchers project",
+          "could swell to as much as KRW 40T"
+        ]
+      },
+      {
+        "no": 8,
+        "ko": "금융사들은 기존 약정된 10조7600억원에 대해 자금 납입을 바로 시작했으며, 이는 지난 29일 증안펀드 투자관리위원회에서 출자기관에 캐피털 콜이 들어온 데 따른 것이다.",
+        "ultra": "Firms began paying in the KRW 10.76T already pledged after a Nov. 29 capital call.",
+        "biz": "Financial firms immediately began paying in the KRW 10.76T they had already committed, following a capital call issued to contributors by the fund’s investment management committee on November 29.",
+        "note": "‘약정된 자금’은 committed / pledged capital, ‘납입하다’는 pay in / fund입니다. ‘캐피털 콜’은 영어 그대로 capital call(약정액 납입 요청)이며 issue a capital call로 씁니다. ‘~에 따른 것이다’는 following / triggered by로 연결합니다.",
+        "alts": [
+          "began funding their commitments",
+          "triggered by a capital call",
+          "the previously pledged KRW 10.76T"
+        ]
+      },
+      {
+        "no": 9,
+        "ko": "코스피지수는 직전거래일 대비 6.21% 오른 5221.17에 마감했고, 삼성전자(6.59%), SK하이닉스(8.11%), SK스퀘어(12.23%) 등 시가총액 상위 종목이 일제히 급등했다.",
+        "ultra": "KOSPI closed up 6.21% at 5,221.17; Samsung, SK hynix and SK Square surged.",
+        "biz": "The KOSPI closed up 6.21% from the previous session at 5,221.17, with heavyweights rallying across the board — Samsung Electronics gained 6.59%, SK hynix 8.11% and SK Square 12.23%.",
+        "note": "‘~에 마감하다’는 closed at, 등락률은 closed up 6.21%처럼 closed 뒤에 바로 붙입니다. ‘시가총액 상위 종목’은 heavyweights / large-cap stocks / top market-cap names. ‘일제히 급등’은 rallied across the board / surged in unison.",
+        "alts": [
+          "ended the day up 6.21%",
+          "large-cap stocks",
+          "surged in unison"
+        ]
+      }
+    ],
+    "translation": [
+      "※ 저작권 보호를 위해 원문 전체를 옮기지 않고, 기사 핵심을 비즈니스 영어로 압축 정리한 요약 번역입니다. 원문은 아래 ‘원문 기사’ 링크에서 확인하세요.",
+      "Korea will scale up its stock market stabilization fund, which currently stands at just over KRW 10T. Critics had repeatedly warned that the fund, at its current size, was too small to respond effectively to market volatility.",
+      "The news lifted the KOSPI by more than 6%, pushing the benchmark back above the 5,000 mark for the first time in four trading sessions.",
+      "On November 30, Financial Services Commission Chairman Lee Eog-weon convened an emergency market stabilization meeting with the heads of major financial holding companies and financial industry associations at the Government Complex Seoul. Financial institutions agreed to increase the fund’s size further — the first top-up since it was set up with KRW 10.76T in 2020.",
+      "The exact size of the increase was not disclosed, but market participants expect the fund to grow to between KRW 20T and KRW 40T. At present, the fund amounts to only about 0.3% of the combined market capitalization of the KOSPI and KOSDAQ.",
+      "Financial firms immediately began paying in the KRW 10.76T they had already committed, following a capital call issued to contributors by the fund’s investment management committee on November 29. It is the first time in six years that the financial sector has actually injected money into the fund, after a KRW 1T pay-in in 2020.",
+      "The KOSPI closed up 6.21% from the previous session at 5,221.17. Market heavyweights rallied across the board, with Samsung Electronics up 6.59%, SK hynix up 8.11% and SK Square up 12.23%."
+    ],
+    "expressions": [
+      [
+        "1",
+        "규모를 확대하다",
+        "scale up / expand the size of (something)",
+        "The bank plans to scale up its private credit business next year."
+      ],
+      [
+        "2",
+        "10조원대",
+        "in the KRW 10T range / just over KRW 10T",
+        "The deal is valued in the KRW 10T range, according to people familiar with the matter."
+      ],
+      [
+        "3",
+        "~라는 지적이 잇따르다",
+        "critics repeatedly warn that / concerns mount that",
+        "Concerns mounted that the reserve was too small to absorb a major shock."
+      ],
+      [
+        "4",
+        "변동성에 대응하다",
+        "respond to volatility / cope with volatility",
+        "The fund uses options overlays to cope with volatility."
+      ],
+      [
+        "5",
+        "~소식에",
+        "on the news / on news of (something)",
+        "Shares jumped 9% on news of the buyback."
+      ],
+      [
+        "6",
+        "~선을 회복하다",
+        "reclaim the (5,000) mark / climb back above (5,000)",
+        "The index reclaimed the 5,000 mark after four sessions of losses."
+      ],
+      [
+        "7",
+        "4거래일 만에",
+        "for the first time in four trading sessions",
+        "The won strengthened for the first time in four trading sessions."
+      ],
+      [
+        "8",
+        "회의를 소집하다",
+        "convene a meeting / call a meeting",
+        "The board convened an emergency meeting to review the offer."
+      ],
+      [
+        "9",
+        "금융지주 회장단",
+        "heads of financial holding companies / financial group chairmen",
+        "Regulators met the heads of financial holding companies to discuss capital buffers."
+      ],
+      [
+        "10",
+        "증액",
+        "top-up / increase",
+        "The sponsor agreed to a KRW 500B top-up of the fund."
+      ],
+      [
+        "11",
+        "펀드를 조성하다",
+        "set up a fund / establish a fund / raise a fund",
+        "The ministry set up a KRW 3T fund to support chip startups."
+      ],
+      [
+        "12",
+        "공개되지 않다",
+        "be undisclosed / not be disclosed",
+        "Financial terms of the transaction were not disclosed."
+      ],
+      [
+        "13",
+        "~라는 관측이 나오다",
+        "market participants expect / market watchers project",
+        "Market watchers project two more rate cuts next year."
+      ],
+      [
+        "14",
+        "약정하다",
+        "commit / pledge",
+        "LPs have committed USD 2B to the new vintage."
+      ],
+      [
+        "15",
+        "자금을 납입하다",
+        "pay in / fund a commitment",
+        "Investors must pay in 25% of their commitments at the first close."
+      ],
+      [
+        "16",
+        "캐피털 콜",
+        "capital call / issue a capital call",
+        "The GP issued a capital call to finance the acquisition."
+      ],
+      [
+        "17",
+        "출자기관",
+        "contributor / contributing institution",
+        "Each contributing institution will share losses pro rata."
+      ],
+      [
+        "18",
+        "시가총액 대비",
+        "relative to market capitalization / as a share of market cap",
+        "The buyback is small relative to the company’s market capitalization."
+      ],
+      [
+        "19",
+        "~에 마감하다",
+        "close at / end the day at",
+        "The KOSPI closed at 5,221.17, up 6.21%."
+      ],
+      [
+        "20",
+        "일제히 급등하다",
+        "rally across the board / surge in unison",
+        "Bank stocks rallied across the board after the policy announcement."
+      ]
+    ]
+  },
+  {
     "id": "d20261130",
     "date": "2026-11-30",
     "dateLabel": "2026년 11월 30일 (월)",
