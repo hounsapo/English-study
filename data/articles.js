@@ -4,6 +4,254 @@
  */
 window.ARTICLES = [
   {
+    "id": "d20261202",
+    "date": "2026-12-02",
+    "dateLabel": "2026년 12월 2일 (수)",
+    "title": "11월 수출 1216억弗 '사상 최대'… 반도체가 절반 넘었다",
+    "outlet": "파이낸셜뉴스 (The Financial News)",
+    "url": "https://www.fnnews.com/news/202612011825587659",
+    "published": "2026년 12월 1일 18:26 (KST, 파이낸셜뉴스 입력 기준)",
+    "field": "경제 · 무역/반도체 산업",
+    "basis": "이번 실행에서도 네이버 ‘많이 본 뉴스’ 언론사별 랭킹 페이지가 권한 응답 시간 초과로 열리지 않아 언론사별 순위는 직접 확인하지 못했고, WebSearch(extended)와 주요 언론 보도로 대신 판단했습니다(12/2 07시 KST경). ‘11월 수출 1216억달러 역대 최대·반도체 비중 절반 돌파’ 이슈는 파이낸셜뉴스·한국경제·아이뉴스24·뉴스1·시사저널e 등이 일제히 보도했고 네이트 뉴스에도 관련 기사가 여러 건 올라 12/1 가장 넓게 읽힌 경제 이슈로 봤습니다. 미국 쪽은 Yahoo Finance 메인에서 ‘엔비디아가 이끈 AI 반도체 랠리로 S&P500·나스닥 3일째 상승’ 기사가 화제여서 ‘AI 반도체 수요’라는 흐름이 한·미 공통이지만, Yahoo·Reuters·AP 많이 읽힌 기사 순위로 직접 확인하지는 못했습니다. 최근 7일 안에 수출입 동향을 다룬 적은 없습니다. (정확한 클릭 수는 비공개라 보도 범위로 대신 판단)",
+    "summary": "한국의 11월 수출이 1216억4000만달러로 1년 전보다 100.2% 늘며 9월(1213억달러)을 넘어 월간 사상 최대를 기록했습니다. 반도체 수출이 629억8000만달러로 264.9% 급증해 전체 수출의 51.8%를 차지했고, 무역수지는 486억1000만달러 흑자로 3개월 연속 400억달러를 넘었습니다. 1~11월 누적 수출은 1조518억달러이며, 정부는 반도체 호황이 적어도 내년 상반기까지 이어질 것으로 봅니다.",
+    "titleCard": {
+      "no": 1,
+      "ko": "11월 수출 1216억弗 '사상 최대'… 반도체가 절반 넘었다",
+      "ultra": "Nov. Exports Hit Record USD 121.6B; Chips Top Half of Total",
+      "biz": "Korea’s November exports hit an all-time high of USD 121.6B, with semiconductors accounting for more than half of the total.",
+      "note": "‘사상 최대’는 record / all-time high로, hit a record ~가 가장 흔한 헤드라인 구문입니다. ‘1216억弗’은 억 단위를 B(billion)로 바꿔 USD 121.6B로 적습니다(1억 달러 = USD 0.1B). ‘절반 넘었다’는 account for more than half of / top half of로 비중을 표현합니다."
+    },
+    "cards": [
+      {
+        "no": 2,
+        "ko": "11월 수출은 1216억4000만달러로 전년 동월 대비 100.2% 증가하며 9월(1213억달러)의 기존 최고 기록을 넘어섰다.",
+        "ultra": "Exports doubled to USD 121.64B, beating September’s record.",
+        "biz": "Exports in November rose 100.2% year on year to USD 121.64B, surpassing the previous record of USD 121.3B set in September.",
+        "note": "‘전년 동월 대비’는 year on year(YoY)로 짧게 씁니다. ‘A로 B% 증가’는 rose B% to A 순서가 영어 관례이니 숫자 순서에 주의하세요. ‘기존 최고 기록을 넘어서다’는 surpass / break / eclipse the previous record.",
+        "alts": [
+          "more than doubled from a year earlier",
+          "eclipsed the previous record",
+          "up 100.2% YoY"
+        ]
+      },
+      {
+        "no": 3,
+        "ko": "수입은 42.4% 늘어난 730억3000만달러였고, 무역수지는 486억1000만달러 흑자를 기록했다.",
+        "ultra": "Imports rose 42.4%; trade surplus hit USD 48.61B.",
+        "biz": "Imports climbed 42.4% to USD 73.03B, leaving a trade surplus of USD 48.61B.",
+        "note": "‘무역수지 흑자’는 trade surplus, 적자는 trade deficit입니다. 수입과 흑자를 leaving a surplus of ~ 분사구문으로 이으면 ‘그 결과 흑자가 남았다’는 인과가 자연스럽게 전달됩니다. post / run / log a surplus도 자주 씁니다.",
+        "alts": [
+          "posted a trade surplus of",
+          "resulting in a surplus of",
+          "inbound shipments rose 42.4%"
+        ]
+      },
+      {
+        "no": 4,
+        "ko": "1~11월 누적 수출은 1조518억달러로, 한국은 지난달 19일 세계 네 번째로 연간 수출 1조달러를 돌파했다.",
+        "ultra": "Year-to-date exports: USD 1.0518T; Korea became the 4th nation to top USD 1T.",
+        "biz": "Cumulative exports for January through November reached USD 1.0518T, after Korea became only the fourth country in the world to surpass USD 1T in annual exports on November 19.",
+        "note": "‘누적’은 cumulative / year-to-date(YTD), ‘1~11월’은 January through November입니다. ‘세계 네 번째로’는 become the fourth country to ~ 구문이 자연스럽고, only를 넣으면 희소성이 강조됩니다. ‘1조달러’는 USD 1T(trillion).",
+        "alts": [
+          "year-to-date exports",
+          "joined an exclusive club of",
+          "crossed the USD 1T mark"
+        ]
+      },
+      {
+        "no": 5,
+        "ko": "반도체 수출은 264.9% 증가한 629억8000만달러로 역대 최대를 기록하며 3개월 연속 500억달러를 넘었다.",
+        "ultra": "Chip exports soared 264.9% to a record USD 62.98B.",
+        "biz": "Semiconductor exports surged 264.9% to a record USD 62.98B, exceeding USD 50B for the third consecutive month.",
+        "note": "‘~% 증가한 A로 역대 최대’는 surged X% to a record A처럼 record를 금액 앞 형용사로 붙이면 간결합니다. ‘3개월 연속’은 for the third consecutive / straight month. 반도체는 기사·보고서에서 chips로 줄여 쓰기도 합니다.",
+        "alts": [
+          "chip shipments",
+          "for a third straight month",
+          "an all-time high of USD 62.98B"
+        ]
+      },
+      {
+        "no": 6,
+        "ko": "고부가 HBM과 eSSD 수요 확대가 반도체 수출 증가를 견인했다.",
+        "ultra": "Strong HBM and eSSD demand drove the gains.",
+        "biz": "The growth was driven by expanding demand for high-value HBM and eSSD products.",
+        "note": "‘~이 견인했다’는 be driven by / be fueled by / be led by가 대표 표현입니다. ‘고부가’는 high-value / high-margin / premium으로 옮깁니다. 원인을 주어로 세워 HBM demand drove the growth로 능동문을 써도 좋습니다.",
+        "alts": [
+          "was fueled by",
+          "premium memory products",
+          "robust demand for"
+        ]
+      },
+      {
+        "no": 7,
+        "ko": "대중국 수출은 154.3% 늘어난 306억2000만달러로 처음으로 300억달러를 넘었고, 대미 수출도 153.3% 증가한 262억2000만달러를 기록했다.",
+        "ultra": "Exports to China topped USD 30B for the first time; U.S. shipments up 153.3%.",
+        "biz": "Exports to China jumped 154.3% to USD 30.62B, topping USD 30B for the first time, while shipments to the U.S. rose 153.3% to USD 26.22B.",
+        "note": "‘대중국 수출’은 exports to China, ‘대미’는 to the U.S.로 전치사 to를 씁니다. ‘처음으로 ~를 넘다’는 top / exceed ~ for the first time. 두 지역 실적을 while로 대조·병렬하면 한 문장에 깔끔하게 담깁니다.",
+        "alts": [
+          "outbound shipments to China",
+          "broke the USD 30B barrier",
+          "U.S.-bound exports"
+        ]
+      },
+      {
+        "no": 8,
+        "ko": "11월 전체 수출에서 반도체가 차지한 비중은 51.8%로, 처음으로 50%를 넘어선 것으로 보인다.",
+        "ultra": "Chips made up 51.8% of exports, likely a first above 50%.",
+        "biz": "Semiconductors accounted for 51.8% of total November exports, likely the first time their share has exceeded 50%.",
+        "note": "‘비중을 차지하다’는 account for / make up / represent X% of입니다. ‘~인 것으로 보인다’는 likely / is believed to be로 단정을 피합니다. 지나치게 한 품목에 의존한다는 맥락은 concentration risk로 이어서 설명할 수 있습니다.",
+        "alts": [
+          "made up 51.8% of",
+          "represented more than half of",
+          "is believed to be the first time"
+        ]
+      },
+      {
+        "no": 9,
+        "ko": "정부는 반도체 업황 호조가 적어도 내년 상반기까지 이어질 것으로 전망했다.",
+        "ultra": "The chip upcycle should last at least through 1H next year.",
+        "biz": "The government expects the semiconductor upcycle to continue at least through the first half of next year.",
+        "note": "‘업황 호조’는 upcycle / boom / favorable industry conditions로 옮깁니다. ‘~까지 이어지다’는 continue / last through, ‘상반기’는 the first half(1H)입니다. expect A to B 구문으로 전망을 담백하게 전달했습니다.",
+        "alts": [
+          "the chip boom will persist",
+          "through 1H 2027",
+          "projects the upturn to last"
+        ]
+      }
+    ],
+    "translation": [
+      "※ 저작권 보호를 위해 원문 전체를 옮기지 않고, 기사 핵심을 비즈니스 영어로 압축 정리한 요약 번역입니다. 원문은 아래 ‘원문 기사’ 링크에서 확인하세요.",
+      "Korea’s exports in November rose 100.2% year on year to USD 121.64B, the highest monthly figure on record, surpassing the previous high of USD 121.3B set in September. Semiconductors accounted for more than half of the total.",
+      "Imports climbed 42.4% to USD 73.03B, leaving a trade surplus of USD 48.61B — the third straight month in which the surplus exceeded USD 40B. Average daily exports, adjusted for working days, rose 96% to USD 5.29B.",
+      "Cumulative exports for January through November reached USD 1.0518T. On November 19, Korea became only the fourth country in the world to surpass USD 1T in annual exports. The cumulative trade surplus stood at USD 343.6B, up USD 278.3B from a year earlier.",
+      "Semiconductor exports surged 264.9% to a record USD 62.98B, topping USD 50B for the third consecutive month on strong demand for high-value HBM and eSSD products. Computer exports jumped 410.3% to USD 7.13B. Non-chip exports also rose 35%, with 17 of 20 major items posting gains, although auto exports slipped 2.8% to USD 6.23B.",
+      "By region, exports increased to seven of nine major markets. Shipments to China jumped 154.3% to USD 30.62B, exceeding USD 30B for the first time, while exports to the U.S. rose 153.3% to USD 26.22B and those to ASEAN hit a monthly record of USD 22.35B. On the import side, energy imports rose 69.0% to USD 14.72B as crude oil prices climbed 73.0%.",
+      "Chips made up 51.8% of November exports, likely the first time their share has exceeded 50%. A ministry official said the semiconductor upcycle is expected to continue at least through the first half of next year, adding that Korea’s total trade volume could reach about USD 1.9T by the end of December."
+    ],
+    "expressions": [
+      [
+        "1",
+        "사상 최대를 기록하다",
+        "hit a record high / hit an all-time high",
+        "Bank deposits hit a record high as investors fled risk assets."
+      ],
+      [
+        "2",
+        "전년 동월 대비",
+        "year on year / from a year earlier",
+        "Net interest income rose 12% year on year in the third quarter."
+      ],
+      [
+        "3",
+        "기존 최고 기록을 넘어서다",
+        "surpass the previous record / break the previous record",
+        "Quarterly revenue surpassed the previous record set in 2021."
+      ],
+      [
+        "4",
+        "무역수지 흑자",
+        "trade surplus",
+        "The trade surplus supported the won against the dollar."
+      ],
+      [
+        "5",
+        "흑자를 기록하다",
+        "post a surplus / log a surplus",
+        "The fund posted a surplus for the fifth consecutive year."
+      ],
+      [
+        "6",
+        "조업일수를 고려한 일평균 수출",
+        "average daily exports adjusted for working days",
+        "Average daily exports adjusted for working days rose 8%."
+      ],
+      [
+        "7",
+        "누적 수출",
+        "cumulative exports / year-to-date exports",
+        "Year-to-date exports already exceed last year’s full-year total."
+      ],
+      [
+        "8",
+        "세계 네 번째로 ~한 나라가 되다",
+        "become the fourth country to (do something)",
+        "Korea became the fourth country to surpass USD 1T in annual exports."
+      ],
+      [
+        "9",
+        "1조달러를 돌파하다",
+        "surpass USD 1T / cross the USD 1T mark",
+        "The asset manager’s AUM crossed the USD 1T mark this year."
+      ],
+      [
+        "10",
+        "3개월 연속",
+        "for the third consecutive month / for a third straight month",
+        "Inflation eased for the third consecutive month."
+      ],
+      [
+        "11",
+        "~이 견인하다",
+        "be driven by / be fueled by",
+        "Earnings growth was driven by higher memory prices."
+      ],
+      [
+        "12",
+        "고부가 제품",
+        "high-value products / high-margin products",
+        "The company is shifting its mix toward high-value products."
+      ],
+      [
+        "13",
+        "수요 확대",
+        "expanding demand / rising demand",
+        "Rising demand for AI servers lifted the supplier’s order book."
+      ],
+      [
+        "14",
+        "처음으로 ~를 넘다",
+        "top (an amount) for the first time / exceed (an amount) for the first time",
+        "Monthly sales topped KRW 1T for the first time."
+      ],
+      [
+        "15",
+        "비중을 차지하다",
+        "account for / make up",
+        "Overseas sales account for 70% of the group’s revenue."
+      ],
+      [
+        "16",
+        "~인 것으로 보인다",
+        "likely / be believed to be",
+        "It is believed to be the largest deal in the sector this year."
+      ],
+      [
+        "17",
+        "업황 호조",
+        "upcycle / industry boom",
+        "Investors are pricing in a prolonged memory upcycle."
+      ],
+      [
+        "18",
+        "상반기",
+        "the first half / 1H",
+        "The company plans to list its subsidiary in the first half of next year."
+      ],
+      [
+        "19",
+        "~할 것으로 전망하다",
+        "expect (something) to / project (something) to",
+        "Analysts expect margins to improve in the second half."
+      ],
+      [
+        "20",
+        "주요 품목",
+        "major items / key product categories",
+        "Fifteen of 20 key product categories posted gains."
+      ]
+    ]
+  },
+  {
     "id": "d20261201",
     "date": "2026-12-01",
     "dateLabel": "2026년 12월 1일 (화)",
