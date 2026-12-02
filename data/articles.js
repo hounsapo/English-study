@@ -4,6 +4,254 @@
  */
 window.ARTICLES = [
   {
+    "id": "d20261203",
+    "date": "2026-12-03",
+    "dateLabel": "2026년 12월 3일 (목)",
+    "title": "'투자 전설' 워렌 버핏 별세…가치투자 대부 96세로 영면",
+    "outlet": "지디넷코리아 (ZDNet Korea)",
+    "url": "https://zdnet.co.kr/view/?no=20261202081514",
+    "published": "2026년 12월 2일 08:18 (KST, 지디넷코리아 입력 기준)",
+    "field": "경제 · 기업/투자·지배구조",
+    "basis": "이번 실행에서도 네이버 ‘많이 본 뉴스’ 언론사별 랭킹 페이지가 권한 응답 시간 초과로 열리지 않았고, 네이트 랭킹 페이지도 자동 접근이 차단돼 언론사별 순위는 직접 확인하지 못했습니다. 대신 WebSearch(extended)와 주요 언론 보도로 판단했습니다(12/3 07시 KST경). ‘워런 버핏 별세(향년 96세)’는 12/2 아침 지디넷코리아·아주경제·이투데이·서울경제·인사이트 등이 속보와 종합 기사로 일제히 다뤘고 네이트 뉴스에도 같은 제목의 기사가 여러 건 올라 12/2 가장 넓게 읽힌 경제 이슈로 봤습니다. 미국 쪽에서도 Yahoo News ‘Today’s top stories (12/2)’ 첫 꼭지, Reuters의 WSJ 프레스 다이제스트, Washington Post·AP(US News 게재) 등이 버핏 별세를 머리기사로 다뤄 한·미 공통 최대 화제입니다. 최근 7일 안에 버핏·버크셔를 다룬 적은 없습니다. 정확한 클릭 수는 공개되지 않아 보도 범위로 대신 판단했습니다.",
+    "summary": "버크셔 해서웨이는 1일(현지시간) 워렌 버핏 명예회장이 향년 96세로 평온히 별세했다고 밝혔습니다. 버핏은 1965년 쇠락하던 섬유회사 버크셔를 인수해 60여 년간 연평균 약 20%의 복리 수익률(S&P500의 두 배)로 시가총액 1조2000억 달러의 복합기업으로 키웠습니다. 경영 승계는 생전에 그렉 에이블 CEO와 장남 하워드 버핏 회장 체제로 이미 마무리됐습니다.",
+    "titleCard": {
+      "no": 1,
+      "ko": "'투자 전설' 워렌 버핏 별세…가치투자 대부 96세로 영면",
+      "ultra": "Investing Legend Warren Buffett Dies at 96",
+      "biz": "Warren Buffett, the investing legend widely regarded as the godfather of value investing, has died at the age of 96.",
+      "note": "‘별세’·‘영면’은 영어 기사에서 die가 가장 표준이고, 부드럽게는 pass away를 씁니다. ‘향년 96세’는 at the age of 96 / at 96로 짧게 붙입니다. ‘대부’는 godfather 또는 father of value investing처럼 옮기면 자연스럽습니다."
+    },
+    "cards": [
+      {
+        "no": 2,
+        "ko": "버크셔 해서웨이는 1일(현지시간) 오후 6시 공식 성명을 내고 \"워렌 버핏 명예회장이 오늘 향년 96세의 나이로 평온히 별세했다\"고 밝혔다.",
+        "ultra": "Berkshire: Buffett died peacefully today, aged 96.",
+        "biz": "In an official statement issued at 6 p.m. local time on December 1, Berkshire Hathaway announced that Chairman Emeritus Warren Buffett had passed away peacefully at the age of 96.",
+        "note": "‘공식 성명을 내다’는 issue / release a statement가 기본 콜로케이션입니다. ‘평온히 별세하다’는 pass away peacefully로 부사를 동사 뒤에 둡니다. ‘(현지시간)’은 local time으로 시간 바로 뒤에 붙이세요.",
+        "alts": [
+          "said in a statement",
+          "died peacefully",
+          "aged 96"
+        ]
+      },
+      {
+        "no": 3,
+        "ko": "버크셔와 유족은 다음 연례 주주총회에서 고인의 삶을 기리는 추모 행사를 열 계획이다.",
+        "ultra": "A memorial is planned at the next annual meeting.",
+        "biz": "Berkshire and the Buffett family plan to hold a memorial honoring his life at the company’s next annual shareholders’ meeting.",
+        "note": "‘추모 행사를 열다’는 hold a memorial (service)이고, ‘고인의 삶을 기리는’은 honoring / celebrating his life로 분사구를 뒤에 붙입니다. ‘연례 주주총회’는 annual shareholders’ meeting 또는 AGM(annual general meeting)입니다.",
+        "alts": [
+          "pay tribute to his life",
+          "at the next AGM",
+          "in light of his passing"
+        ]
+      },
+      {
+        "no": 4,
+        "ko": "버핏은 1965년 쇠락하던 뉴잉글랜드의 섬유회사 버크셔 해서웨이를 인수해 코카콜라·아메리칸익스프레스·보험·철도·에너지·애플 등에 걸친 거대 복합기업으로 키웠다.",
+        "ultra": "He turned a failing textile mill into a giant conglomerate.",
+        "biz": "After acquiring Berkshire Hathaway, a declining New England textile maker, in 1965, Buffett built it into a sprawling conglomerate spanning Coca-Cola, American Express, insurance, railroads, energy and Apple.",
+        "note": "‘A를 B로 키우다’는 build / turn A into B가 핵심 구문입니다. ‘쇠락하던’은 declining / struggling, ‘~에 걸친’은 spanning으로 분야를 나열합니다. 인수 시점은 After acquiring ~ in 1965로 앞에 빼면 문장이 깔끔해집니다.",
+        "alts": [
+          "transformed it into",
+          "a struggling textile company",
+          "with holdings across"
+        ]
+      },
+      {
+        "no": 5,
+        "ko": "60년 넘게 버크셔를 이끄는 동안 버핏은 연평균 약 20%의 복리 수익률을 기록했는데, 이는 같은 기간 S&P500 지수 상승률의 두 배다.",
+        "ultra": "~20% a year for 60+ years: double the S&P 500.",
+        "biz": "Over more than six decades at the helm of Berkshire, Buffett delivered a compound annual return of about 20%, twice the gain of the S&P 500 over the same period.",
+        "note": "‘연평균 복리 수익률’은 compound annual return(=CAGR)입니다. ‘~을 이끄는 동안’은 at the helm of가 경영 기사에서 자주 쓰입니다. ‘두 배’는 twice / double the gain of처럼 비교 대상을 명확히 적으세요.",
+        "alts": [
+          "an annualized return of roughly 20%",
+          "outpaced the S&P 500 twofold",
+          "during his tenure"
+        ]
+      },
+      {
+        "no": 6,
+        "ko": "버크셔는 2024년 8월 기술주가 아닌 미국 기업 최초로 시가총액 1조 달러를 넘어섰고, 1일 종가 기준 시가총액은 1조2000억 달러(약 1600조원대)다.",
+        "ultra": "First non-tech US firm past USD 1T; now USD 1.2T.",
+        "biz": "In August 2024, Berkshire became the first non-tech U.S. company to top USD 1T in market capitalization, and its market value stood at USD 1.2T as of the December 1 close.",
+        "note": "‘조 달러’는 trillion이므로 1조2000억 달러는 USD 1.2T입니다. ‘시총 ~을 넘어서다’는 top / surpass USD 1T in market cap, ‘종가 기준’은 as of the close로 씁니다. ‘최초로’는 became the first ~ to 구문이 자연스럽습니다.",
+        "alts": [
+          "crossed the USD 1T mark",
+          "a market cap of USD 1.2T",
+          "at the close of trading"
+        ]
+      },
+      {
+        "no": 7,
+        "ko": "경영 승계는 생전에 이미 마무리돼, 버핏은 2025년 말 CEO직을 그렉 에이블에게, 올해 9월에는 56년간 맡아온 회장직을 장남 하워드 버핏에게 넘겼다.",
+        "ultra": "Succession done: Abel CEO, Howard Buffett chairman.",
+        "biz": "Leadership succession had already been completed in his lifetime: Buffett handed the CEO role to Greg Abel at the end of 2025 and, this September, passed the chairmanship he had held for 56 years to his eldest son, Howard Buffett.",
+        "note": "‘경영 승계’는 leadership / CEO succession, ‘~에게 자리를 넘기다’는 hand (the role) to / pass the baton to입니다. 콜론(:)으로 ‘승계 완료 → 구체 내용’을 이어 주면 보고서 톤이 됩니다. ‘56년간 맡아온’은 he had held for 56 years로 과거완료를 씁니다.",
+        "alts": [
+          "passed the baton to",
+          "succession was already in place",
+          "stepped down as chairman"
+        ]
+      },
+      {
+        "no": 8,
+        "ko": "버핏은 2006년 재산의 99%를 사회에 환원하겠다고 약속한 뒤 지금까지 600억 달러 이상을 기부했다.",
+        "ultra": "Pledged 99% of his wealth; gave away USD 60B+.",
+        "biz": "Having pledged in 2006 to give away 99% of his wealth, Buffett had since donated more than USD 60B.",
+        "note": "‘사회에 환원하다’는 give away (one’s wealth) / donate가 자연스럽고, ‘약속하다’는 pledge to do입니다. 600억 달러는 USD 60B로 적습니다. 분사구문 Having pledged ~로 시간 순서를 압축했습니다.",
+        "alts": [
+          "committed to donating",
+          "gave away more than USD 60B",
+          "philanthropic pledge"
+        ]
+      },
+      {
+        "no": 9,
+        "ko": "에이블 CEO는 추모사에서 버핏의 추수감사절 서한 중 \"친절은 찰리와 내가 산 그 어떤 자산보다 높은 수익률로 복리 성장한다\"는 구절을 인용했다.",
+        "ultra": "Abel: “Kindness compounds faster than any asset.”",
+        "biz": "In his tribute, CEO Greg Abel quoted a line from Buffett’s Thanksgiving letter: kindness compounds at a higher rate of return than any asset Charlie and I ever bought.",
+        "note": "‘추모사’는 tribute, ‘~을 인용하다’는 quote a line from ~입니다. ‘복리로 불어나다’는 동사 compound 하나로 표현되며, at a higher rate of return than ~으로 비교를 붙입니다. 따옴표 속 인용은 한국어 기사를 다시 영어로 옮긴 것이므로 원문 표현과 다를 수 있습니다.",
+        "alts": [
+          "paid tribute to",
+          "cited a passage from",
+          "grows at a compound rate"
+        ]
+      }
+    ],
+    "translation": [
+      "※ 저작권 보호를 위해 원문 전체를 옮기지 않고, 기사 핵심을 비즈니스 영어로 압축 정리한 요약 번역입니다. 원문은 아래 ‘원문 기사’ 링크에서 확인하세요.",
+      "Warren Buffett, the legendary investor known as the “Oracle of Omaha,” has died at the age of 96. In an official statement issued at 6 p.m. local time on December 1, Berkshire Hathaway said its chairman emeritus had passed away peacefully. The company and the family plan to hold a memorial honoring his life at the next annual shareholders’ meeting.",
+      "Born in Omaha, Nebraska, in 1930, Buffett studied under value-investing pioneer Benjamin Graham at Columbia University. In 1965 he acquired Berkshire Hathaway, then a declining New England textile maker, and built it into a conglomerate spanning Coca-Cola, American Express, insurance, railroads, energy and Apple.",
+      "Over more than six decades at the helm, Buffett delivered a compound annual return of about 20%, twice the gain of the S&P 500 over the same period. In August 2024, Berkshire became the first non-tech U.S. company to top USD 1T in market capitalization; its market value stood at USD 1.2T as of the December 1 close.",
+      "Together with his longtime partner Charlie Munger, who died in November 2023, Buffett earned global respect for his long-term value-investing principles. Tens of thousands of shareholders gathered in Omaha every year for Berkshire’s annual meeting, dubbed the “Woodstock of Capitalism.”",
+      "Succession had already been completed during his lifetime. Buffett handed the CEO role to Greg Abel at the end of 2025 and, this September, passed the chairmanship he had held for 56 years to his eldest son, Howard Buffett, becoming chairman emeritus. Howard Buffett said his father loved Berkshire second only to family and friends and hoped it would keep thriving after he was gone.",
+      "Known for his frugal lifestyle, Buffett amassed a personal fortune of about USD 160B. After pledging in 2006 to give away 99% of his wealth, he had donated more than USD 60B. In July this year he moved to transfer all his remaining Berkshire shares to four family foundations by 2034, and last Thanksgiving he donated stock worth about USD 5.5B. In his tribute, Abel quoted Buffett’s Thanksgiving letter: kindness compounds at a higher rate of return than any asset he and Charlie ever bought."
+    ],
+    "expressions": [
+      [
+        "1",
+        "별세하다",
+        "pass away / die",
+        "The company's founder passed away last week, prompting questions about succession."
+      ],
+      [
+        "2",
+        "향년 ~세로",
+        "at the age of (number) / aged (number)",
+        "The former chairman died at the age of 88, the board said."
+      ],
+      [
+        "3",
+        "공식 성명을 내다",
+        "issue a statement / release a statement",
+        "The bank issued a statement denying any liquidity concerns."
+      ],
+      [
+        "4",
+        "추모 행사를 열다",
+        "hold a memorial / hold a memorial service",
+        "The firm will hold a memorial for its late CEO at headquarters."
+      ],
+      [
+        "5",
+        "연례 주주총회",
+        "annual shareholders' meeting / annual general meeting",
+        "The dividend increase will be put to a vote at the annual shareholders' meeting."
+      ],
+      [
+        "6",
+        "쇠락하던 기업",
+        "declining company / struggling company",
+        "The fund specializes in turning around struggling companies."
+      ],
+      [
+        "7",
+        "A를 B로 키우다",
+        "build (A) into (B) / turn (A) into (B)",
+        "She built a regional lender into a national banking group."
+      ],
+      [
+        "8",
+        "복합기업",
+        "conglomerate",
+        "Investors often apply a discount to diversified conglomerates."
+      ],
+      [
+        "9",
+        "~을 이끄는 동안",
+        "at the helm of (something) / during (someone's) tenure",
+        "At the helm of the fund, he doubled assets under management."
+      ],
+      [
+        "10",
+        "연평균 복리 수익률",
+        "compound annual return / compound annual growth rate",
+        "The portfolio posted a compound annual return of 12% over a decade."
+      ],
+      [
+        "11",
+        "~의 두 배",
+        "twice (something) / double (something)",
+        "Our revenue growth was twice the industry average last year."
+      ],
+      [
+        "12",
+        "시가총액",
+        "market capitalization / market cap",
+        "The chipmaker's market capitalization topped USD 2T this year."
+      ],
+      [
+        "13",
+        "~을 넘어서다",
+        "top / surpass",
+        "Quarterly sales topped analyst expectations by a wide margin."
+      ],
+      [
+        "14",
+        "종가 기준",
+        "as of the close / at the close",
+        "The stock was up 3% as of the close on Friday."
+      ],
+      [
+        "15",
+        "경영 승계",
+        "leadership succession / CEO succession",
+        "The board is under pressure to clarify its CEO succession plan."
+      ],
+      [
+        "16",
+        "~에게 자리를 넘기다",
+        "hand over (the role) to (someone) / pass the baton to (someone)",
+        "The founder will pass the baton to his deputy next year."
+      ],
+      [
+        "17",
+        "명예회장",
+        "chairman emeritus / honorary chairman",
+        "After retiring, he remained on as chairman emeritus."
+      ],
+      [
+        "18",
+        "재산을 사회에 환원하다",
+        "give away (one's wealth) / donate (one's fortune)",
+        "The billionaire pledged to give away most of his wealth to charity."
+      ],
+      [
+        "19",
+        "가치투자",
+        "value investing",
+        "Value investing came back into favor as interest rates rose."
+      ],
+      [
+        "20",
+        "복리로 불어나다",
+        "compound",
+        "Small efficiency gains compound over time into a large cost advantage."
+      ]
+    ]
+  },
+  {
     "id": "d20261202",
     "date": "2026-12-02",
     "dateLabel": "2026년 12월 2일 (수)",
