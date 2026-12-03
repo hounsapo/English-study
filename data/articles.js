@@ -4,6 +4,254 @@
  */
 window.ARTICLES = [
   {
+    "id": "d20261204",
+    "date": "2026-12-04",
+    "dateLabel": "2026년 12월 4일 (금)",
+    "title": "원달러 환율 2년 2개월 만에 최저…원엔도 19년 만 가장 낮아",
+    "outlet": "서울신문 (Seoul Shinmun)",
+    "url": "https://www.seoul.co.kr/news/economy/finance/2026/12/03/20261203500248",
+    "published": "2026년 12월 3일 16:53 (KST, 서울신문 입력 기준)",
+    "field": "경제 · 금융/외환시장",
+    "basis": "이번 실행에서는 네이버 ‘많이 본 뉴스’ 언론사별 랭킹 페이지가 권한 응답 시간 초과로 열리지 않았고, 네이트 랭킹 페이지도 자동 접근이 차단돼 언론사별 순위는 직접 확인하지 못했습니다. 대신 WebSearch(extended)와 주요 언론 보도로 판단했습니다(12/4 07시 KST경). ‘원·달러 환율 1321.3원, 2년 2개월(26개월) 만에 최저’는 12/3 오후 서울신문·뉴스1(종합)·이투데이·서울경제 등이 일제히 마감 기사로 다뤘고 네이트 뉴스에도 같은 이슈 기사가 여러 건 올라 12/3 가장 넓게 다뤄진 경제·금융 이슈로 봤습니다. 미국 쪽 많이 읽힌 뉴스(AP Top Stories 12/3: 젠슨 황 상원 증언, 포트후드 사형 집행 일정 등)와 겹치는 이슈는 아니었습니다. 최근 7일 안에 환율 자체를 다룬 적은 없습니다(12/1 증안펀드·코스피, 12/2 수출 기사와는 별개 이슈). 정확한 클릭 수는 공개되지 않아 보도 범위로 대신 판단했습니다.",
+    "summary": "3일 서울 외환시장에서 원·달러 환율은 전 거래일보다 4.9원 내린 1321.3원(오후 3시 30분 기준)으로 마감해, 장중 저가(1318.5원)와 함께 2024년 10월 2일 이후 2년 2개월 만에 가장 낮은 수준을 기록했습니다. 글로벌 달러 강세에도 수출업체의 달러 매도 물량과 코스피 상승(3.17% 오른 5518.27)이 원화 강세를 이끌었습니다. 원·엔 재정환율도 100엔당 820.53원으로 19년 만의 최저치를 연일 경신했는데, 일본 재정 건전성 악화 우려가 배경으로 꼽힙니다.",
+    "titleCard": {
+      "no": 1,
+      "ko": "원달러 환율 2년 2개월 만에 최저…원엔도 19년 만 가장 낮아",
+      "ultra": "Won Hits 26-Month High vs Dollar; Yen at 19-Year Low vs Won",
+      "biz": "The dollar-won exchange rate fell to its lowest level in two years and two months, while the won-yen rate also dropped to a 19-year low.",
+      "note": "‘환율이 최저’는 곧 ‘원화 가치가 최고’라는 뜻이라 헤드라인에서는 Won hits 26-month high처럼 통화를 주어로 뒤집어 쓰는 경우가 많습니다. 비즈니스 문장에서는 the dollar-won exchange rate fell to its lowest level처럼 원문 구조를 살려도 됩니다. ‘2년 2개월 만에’는 in two years and two months 또는 a 26-month low로 압축합니다."
+    },
+    "cards": [
+      {
+        "no": 2,
+        "ko": "3일 원달러 환율이 장중 한때 1318원대까지 떨어지며 2년 2개월 만에 최저를 기록했다.",
+        "ultra": "Dollar-won dips to 1,318 intraday, a 26-month low.",
+        "biz": "On December 3, the dollar-won exchange rate briefly fell into the KRW 1,318 range during the session, marking its lowest level in two years and two months.",
+        "note": "‘장중 한때’는 briefly ~ during the session / intraday로 옮깁니다. ‘1318원대’는 the KRW 1,318 range 또는 the low 1,310s처럼 range를 써서 ‘~대’를 표현합니다. ‘최저를 기록하다’는 marking its lowest level처럼 분사구로 뒤에 붙이면 문장이 매끄럽습니다.",
+        "alts": [
+          "hit a 26-month low intraday",
+          "touched KRW 1,318 at one point",
+          "the weakest level for the dollar since October 2024"
+        ]
+      },
+      {
+        "no": 3,
+        "ko": "이날 서울 외환시장에서 원·달러 환율은 전 거래일 대비 4.9원 내린 1321.3원(오후 3시 30분 기준)이다.",
+        "ultra": "Closed at KRW 1,321.3, down 4.9.",
+        "biz": "In the Seoul foreign exchange market, the won traded at KRW 1,321.3 per dollar as of 3:30 p.m., down KRW 4.9 from the previous session.",
+        "note": "‘전 거래일 대비 ~원 내린’은 down KRW 4.9 from the previous session으로 숫자 뒤에 붙입니다. 환율은 KRW 1,321.3 per dollar처럼 ‘per dollar’를 넣으면 오해가 없습니다. ‘오후 3시 30분 기준’은 as of 3:30 p.m.(주간 거래 종가)입니다.",
+        "alts": [
+          "ended the day at KRW 1,321.3",
+          "lower by KRW 4.9 than the prior close",
+          "at the 3:30 p.m. close"
+        ]
+      },
+      {
+        "no": 4,
+        "ko": "이날 1326.5원에 거래를 시작한 원달러 환율은 내림세를 지속해 오후 한때 1318.5원까지 내렸다가 1320원대 초반에서 등락했다.",
+        "ultra": "Opened 1,326.5, slid to 1,318.5, then hovered near 1,320.",
+        "biz": "After opening at KRW 1,326.5, the exchange rate extended its decline to as low as KRW 1,318.5 in the afternoon before fluctuating in the low KRW 1,320s.",
+        "note": "‘~에 거래를 시작하다’는 open at, ‘내림세를 지속하다’는 extend its decline / keep falling입니다. ‘~까지 내렸다가’는 to as low as가 시장 기사의 정형 표현이고, ‘등락하다’는 fluctuate / hover / trade in a range로 옮깁니다.",
+        "alts": [
+          "kept sliding through the session",
+          "dropped to an intraday low of KRW 1,318.5",
+          "hovered in the low 1,320s"
+        ]
+      },
+      {
+        "no": 5,
+        "ko": "오후 3시 30분 기준가와 장중 저가 모두 연중 최저를 경신했으며, 둘 다 2024년 10월 2일 이후 최저치다.",
+        "ultra": "Both close and low: new yearly lows, weakest dollar since Oct 2, 2024.",
+        "biz": "Both the 3:30 p.m. close and the intraday low set new lows for the year, the lowest levels since October 2, 2024.",
+        "note": "‘연중 최저를 경신하다’는 set a new low for the year / hit a fresh year-to-date low입니다. ‘~ 이후 최저치’는 the lowest since + 날짜로 간단히 처리합니다. ‘둘 다’는 Both A and B로 주어를 묶어 주면 깔끔합니다.",
+        "alts": [
+          "hit fresh year-to-date lows",
+          "the lowest since early October 2024",
+          "the weakest reading in over two years"
+        ]
+      },
+      {
+        "no": 6,
+        "ko": "원엔 재정환율은 100엔당 820.53원(하나은행 3시 30분 고시 기준)으로 전날보다 4.84원 내렸다.",
+        "ultra": "Won-yen: KRW 820.53 per 100 yen, down 4.84.",
+        "biz": "The won-yen cross rate stood at KRW 820.53 per 100 yen as of Hana Bank’s 3:30 p.m. quote, down KRW 4.84 from the previous day.",
+        "note": "‘재정환율’은 두 통화를 달러 환율로 간접 계산한 환율이라 cross rate / arbitrated rate로 씁니다. ‘100엔당’은 per 100 yen, ‘고시 기준’은 as of (bank)’s quote / posted rate입니다. ‘전날보다 ~ 내렸다’는 down ~ from the previous day로 숫자 뒤에 붙입니다.",
+        "alts": [
+          "the yen-won cross rate",
+          "based on Hana Bank’s posted rate",
+          "fell by KRW 4.84 day-on-day"
+        ]
+      },
+      {
+        "no": 7,
+        "ko": "글로벌 달러 강세에도 원달러 환율이 내린 것은 수출업체의 달러 매도 물량과 최근 연이은 코스피 상승 영향이다.",
+        "ultra": "Despite a strong dollar, exporter selling and KOSPI gains lifted the won.",
+        "biz": "The won strengthened despite broad dollar strength, supported by dollar sales from exporters and the KOSPI’s recent string of gains.",
+        "note": "‘~에도’는 despite, ‘~의 영향이다’는 supported by / driven by로 원인을 뒤에 붙입니다. ‘달러 매도 물량’은 dollar sales / dollar selling (by exporters)이고, 외환시장에서는 수출업체 네고 물량을 exporters’ dollar selling이라고 합니다. ‘연이은 상승’은 a string of gains / a winning streak입니다.",
+        "alts": [
+          "even as the dollar firmed globally",
+          "driven by exporters’ dollar selling",
+          "the KOSPI’s winning streak"
+        ]
+      },
+      {
+        "no": 8,
+        "ko": "이날 코스피는 전장보다 3.17% 오른 5518.27에 거래를 마쳤다.",
+        "ultra": "KOSPI closed up 3.17% at 5,518.27.",
+        "biz": "The KOSPI closed at 5,518.27, up 3.17% from the previous session.",
+        "note": "주가지수 마감 문장은 close at + 지수, up + 등락률 순서가 표준입니다. ‘전장보다’는 from the previous session / on the day로 처리합니다. 지수는 원화 단위가 아니므로 KRW를 붙이지 않고 숫자만 씁니다.",
+        "alts": [
+          "ended 3.17% higher at 5,518.27",
+          "finished the day at 5,518.27",
+          "rallied 3.17%"
+        ]
+      },
+      {
+        "no": 9,
+        "ko": "원엔 재정환율은 일본의 재정 건전성 악화 장기화 우려가 지속되면서 하락한 것으로 풀이된다.",
+        "ultra": "Yen weak on lingering Japan fiscal worries.",
+        "biz": "The decline in the won-yen rate is attributed to persistent concerns that Japan’s fiscal health will continue to deteriorate.",
+        "note": "‘~한 것으로 풀이된다’는 is attributed to / is seen as reflecting로 분석 주체를 숨긴 채 원인을 제시합니다. ‘재정 건전성’은 fiscal health / fiscal soundness, ‘악화 장기화 우려’는 concerns that ~ will continue to deteriorate 또는 prolonged fiscal deterioration으로 풀어 줍니다.",
+        "alts": [
+          "is seen as reflecting",
+          "lingering worries over Japan’s public finances",
+          "prolonged fiscal deterioration"
+        ]
+      }
+    ],
+    "translation": [
+      "※ 저작권 보호를 위해 원문 전체를 옮기지 않고, 기사 핵심을 비즈니스 영어로 압축 정리한 요약 번역입니다. 원문은 아래 ‘원문 기사’ 링크에서 확인하세요.",
+      "The dollar-won exchange rate fell to its lowest level in two years and two months on December 3, briefly dipping into the KRW 1,318 range during the session. The won-yen cross rate also weakened, with the yen falling into the KRW 810s per 100 yen intraday and hitting a 19-year low for a second straight day.",
+      "In the Seoul foreign exchange market, the won traded at KRW 1,321.3 per dollar as of 3:30 p.m., down KRW 4.9 from the previous session.",
+      "After opening at KRW 1,326.5, the rate extended its decline to as low as KRW 1,318.5 in the afternoon before fluctuating in the low KRW 1,320s. Both the 3:30 p.m. close and the intraday low set new lows for the year—the lowest levels since October 2, 2024 (KRW 1,319.3 and KRW 1,317.1, respectively).",
+      "The yen’s weakness persisted. The won-yen cross rate stood at KRW 820.53 per 100 yen as of Hana Bank’s 3:30 p.m. quote, down KRW 4.84 from the previous day, after briefly falling to KRW 819.92.",
+      "The won strengthened despite broad dollar strength, supported by dollar sales from exporters and the KOSPI’s recent string of gains. The benchmark index closed at 5,518.27, up 3.17% on the day.",
+      "The slide in the won-yen rate, for its part, is attributed to persistent concerns over a prolonged deterioration in Japan’s fiscal health."
+    ],
+    "expressions": [
+      [
+        "1",
+        "환율",
+        "exchange rate / FX rate",
+        "A lower exchange rate cut our dollar-denominated import costs this quarter."
+      ],
+      [
+        "2",
+        "2년 2개월 만에 최저",
+        "a 26-month low / the lowest in two years and two months",
+        "The currency pair fell to a 26-month low on strong export inflows."
+      ],
+      [
+        "3",
+        "장중 한때",
+        "briefly / at one point during the session",
+        "Shares briefly fell 5% during the session before recovering."
+      ],
+      [
+        "4",
+        "전 거래일 대비",
+        "from the previous session / from the prior close",
+        "The stock ended down 2% from the previous session."
+      ],
+      [
+        "5",
+        "거래를 시작하다",
+        "open at",
+        "The won opened at KRW 1,326.5 per dollar."
+      ],
+      [
+        "6",
+        "내림세를 지속하다",
+        "extend (one's) decline / keep falling",
+        "Bond yields extended their decline after the soft inflation print."
+      ],
+      [
+        "7",
+        "~까지 내리다",
+        "fall to as low as",
+        "The rate fell to as low as KRW 1,318.5 in afternoon trading."
+      ],
+      [
+        "8",
+        "등락하다",
+        "fluctuate / trade in a range / hover",
+        "The index hovered near 5,500 for most of the afternoon."
+      ],
+      [
+        "9",
+        "연중 최저를 경신하다",
+        "set a new low for the year / hit a fresh year-to-date low",
+        "The dollar hit a fresh year-to-date low against the won."
+      ],
+      [
+        "10",
+        "원화 강세",
+        "won strength / a stronger won",
+        "A stronger won could weigh on exporters' overseas earnings."
+      ],
+      [
+        "11",
+        "재정환율",
+        "cross rate / arbitrated rate",
+        "We hedge our yen exposure based on the won-yen cross rate."
+      ],
+      [
+        "12",
+        "100엔당",
+        "per 100 yen",
+        "The rate stood at KRW 820.53 per 100 yen."
+      ],
+      [
+        "13",
+        "고시 기준",
+        "as of (someone)'s quote / posted rate",
+        "All conversions use the bank's posted rate as of 3:30 p.m."
+      ],
+      [
+        "14",
+        "글로벌 달러 강세",
+        "broad dollar strength / a firm dollar globally",
+        "Emerging-market currencies held up despite broad dollar strength."
+      ],
+      [
+        "15",
+        "~에도 불구하고",
+        "despite / even as",
+        "Margins improved even as input costs rose."
+      ],
+      [
+        "16",
+        "달러 매도 물량",
+        "dollar selling / dollar sales",
+        "Heavy dollar selling by exporters capped the rate's upside."
+      ],
+      [
+        "17",
+        "수출업체",
+        "exporter",
+        "Exporters converted their year-end dollar receipts into won."
+      ],
+      [
+        "18",
+        "연이은 상승",
+        "a string of gains / a winning streak",
+        "The KOSPI's string of gains drew foreign inflows back into Korean equities."
+      ],
+      [
+        "19",
+        "~한 것으로 풀이되다",
+        "be attributed to (something) / be seen as reflecting (something)",
+        "The rally is attributed to stronger-than-expected chip exports."
+      ],
+      [
+        "20",
+        "재정 건전성",
+        "fiscal health / fiscal soundness",
+        "Rating agencies are watching Japan's fiscal health closely."
+      ]
+    ]
+  },
+  {
     "id": "d20261203",
     "date": "2026-12-03",
     "dateLabel": "2026년 12월 3일 (목)",
