@@ -4,6 +4,254 @@
  */
 window.ARTICLES = [
   {
+    "id": "d20261205",
+    "date": "2026-12-05",
+    "dateLabel": "2026년 12월 5일 (토)",
+    "title": "'검은 금요일' 코스피, 5% 급락…7거래일만에 상승세 꺾여(종합)",
+    "outlet": "연합뉴스 (Yonhap News)",
+    "url": "https://www.fnnews.com/news/202612041625571055",
+    "published": "2026년 12월 4일 16:25 (KST, 파이낸셜뉴스 게재 연합뉴스 기사 기준)",
+    "field": "경제 · 금융/증시 · AI·반도체",
+    "basis": "이번 실행에서도 네이버 ‘많이 본 뉴스’ 언론사별 랭킹 페이지가 권한 응답 시간 초과로 열리지 않아 언론사별 순위는 직접 확인하지 못했습니다. 대신 WebSearch(extended)와 주요 언론 보도로 판단했습니다(12/5 07시 KST경). 12/4 오후 ‘오픈AI 매출 정체 보도에 코스피 5% 급락(5,241.55), 7거래일 만에 하락’은 연합뉴스(종합)를 비롯해 파이낸셜뉴스·아주경제·서울신문·한국경제TV·비즈니스워치 등이 일제히 다뤘고, 네이트 뉴스에도 같은 이슈 기사가 여러 건 올라 12/4 가장 넓게 다뤄진 경제 이슈로 봤습니다. 미국 쪽에서도 같은 날 AP가 ‘엔비디아 등 AI주가 월가를 끌어내렸다’(엔비디아 약 9% 하락)고 보도하는 등 AI주 급락이 주요 경제 뉴스여서 한·미 공통 화제로 판단했습니다. 최근 7일 중 12/1 기사(증안펀드·코스피 급등)와 시장은 같지만, 이번은 오픈AI 쇼크에 따른 급락이라는 별개 이슈입니다. 원문은 네이버 링크를 찾지 못해 연합뉴스 기사를 그대로 실은 파이낸셜뉴스 게재본으로 연결했습니다. 정확한 클릭 수는 공개되지 않아 보도 범위로 대신 판단했습니다.",
+    "summary": "4일 코스피는 276.72포인트(5.01%) 내린 5,241.55로 마감해 7거래일 만에 상승세가 꺾였습니다. 장 초반 3% 가까이 올랐지만, 월스트리트저널(WSJ)이 오픈AI의 11월 말 연환산 매출이 500억달러로 두 달째 정체돼 내부 전망치보다 약 20% 낮다고 보도하자 정오께부터 외국인이 매도로 돌아섰고, 오후에는 코스피·코스닥에 동시에 매도 사이드카가 발동됐습니다. 삼성전자(-6.07%)와 SK하이닉스(-6.28%)가 급락했고 코스닥도 5.92% 내린 711.39에 마감했습니다.",
+    "titleCard": {
+      "no": 1,
+      "ko": "'검은 금요일' 코스피, 5% 급락…7거래일만에 상승세 꺾여(종합)",
+      "ultra": "'Black Friday': KOSPI Plunges 5%, Snapping 7-Day Winning Streak",
+      "biz": "The KOSPI plunged 5% on what traders dubbed a “Black Friday,” ending a seven-session winning streak.",
+      "note": "‘상승세가 꺾이다’는 연승이 끝났다는 뜻이므로 snap / end a winning streak가 가장 자연스럽습니다. ‘급락’은 헤드라인에서 plunge·tumble·slump처럼 강한 동사로 씁니다. ‘검은 금요일’은 따옴표를 살려 ‘Black Friday’로 옮기되, 미국 쇼핑 시즌 용어와 헷갈리지 않게 비즈니스 문장에서는 what traders dubbed처럼 별칭임을 밝혀 주면 좋습니다."
+    },
+    "cards": [
+      {
+        "no": 2,
+        "ko": "4일 코스피는 전 거래일보다 276.72포인트(5.01%) 내린 5,241.55에 거래를 마치며 7거래일 만에 상승세가 꺾였다.",
+        "ultra": "KOSPI closes at 5,241.55, down 5.01%.",
+        "biz": "On December 4, the KOSPI closed at 5,241.55, down 276.72 points, or 5.01%, from the previous session, snapping a seven-session winning streak.",
+        "note": "‘~포인트(~%) 내린’은 down 276.72 points, or 5.01%처럼 or로 퍼센트를 덧붙이는 것이 시황 기사의 정형 표현입니다. ‘7거래일 만에 상승세가 꺾이다’는 분사구 snapping a seven-session winning streak로 뒤에 붙이면 한 문장으로 깔끔하게 정리됩니다.",
+        "alts": [
+          "ended the day 5.01% lower at 5,241.55",
+          "broke a seven-day rally",
+          "its first decline in eight sessions"
+        ]
+      },
+      {
+        "no": 3,
+        "ko": "지수는 1.83% 오른 5,619.51로 출발해 장중 5,682.55(2.98%)까지 올랐으나, 이후 하락 전환해 5,226.87(-5.28%)까지 밀리기도 했다.",
+        "ultra": "Up nearly 3% intraday, then down over 5%.",
+        "biz": "The index opened 1.83% higher at 5,619.51 and climbed as high as 5,682.55, up 2.98%, before reversing course and sliding to an intraday low of 5,226.87, down 5.28%.",
+        "note": "‘~로 출발하다’는 open higher at, ‘~까지 올랐으나’는 climb as high as, ‘하락 전환하다’는 reverse course / turn negative로 옮깁니다. 고점과 저점을 모두 보여 주는 문장은 as high as ~ before sliding to ~ 구문으로 흐름을 살리면 좋습니다.",
+        "alts": [
+          "rose as much as 2.98% in early trade",
+          "turned negative before noon",
+          "fell to a session low of 5,226.87"
+        ]
+      },
+      {
+        "no": 4,
+        "ko": "월스트리트저널(WSJ)은 복수의 소식통을 인용해 오픈AI의 11월 말 연환산 매출이 500억달러(약 66조1천억원)로 9월 말과 비슷한 수준에 머물렀으며, 4분기 내부 전망치보다 20%가량 낮다고 보도했다.",
+        "ultra": "WSJ: OpenAI revenue flat at USD 50B run rate.",
+        "biz": "Citing multiple sources, The Wall Street Journal reported that OpenAI’s annualized revenue stood at USD 50 billion (about KRW 66.1 trillion) at the end of November—roughly flat from late September and about 20% below its internal fourth-quarter forecast.",
+        "note": "‘연환산 매출’은 annualized revenue 또는 annual revenue run rate입니다. ‘비슷한 수준에 머물렀다’는 roughly flat / largely unchanged, ‘내부 전망치보다 20% 낮다’는 about 20% below its internal forecast로 옮깁니다. 출처를 밝히는 ‘복수의 소식통을 인용해’는 Citing multiple sources를 문두에 두는 것이 기사체입니다.",
+        "alts": [
+          "according to people familiar with the matter",
+          "an annual run rate of USD 50 billion",
+          "fell about 20% short of internal projections"
+        ]
+      },
+      {
+        "no": 5,
+        "ko": "그 원인으로 소식통들은 최신 모델 'GPT-6.2'의 부진한 성적을 꼽았다고 매체는 전했다.",
+        "ultra": "Sources blame weak GPT-6.2 uptake.",
+        "biz": "The sources attributed the slowdown to the lackluster reception of its latest model, GPT-6.2, according to the report.",
+        "note": "‘원인으로 ~을 꼽다’는 attribute A to B / blame B for A로 옮기면 간결합니다. ‘부진한 성적’은 모델에 대해 말할 때 lackluster reception / weak uptake가 자연스럽습니다. ‘매체는 전했다’는 according to the report로 문장 끝에 붙입니다.",
+        "alts": [
+          "pointed to the weak performance of GPT-6.2",
+          "cited soft demand for its newest model",
+          "the report said"
+        ]
+      },
+      {
+        "no": 6,
+        "ko": "외국인이 전날까지 5거래일 연속 순매수세였으나 이날 9천330억원 순매도했다.",
+        "ultra": "Foreigners dump KRW 933B, ending 5-day buying run.",
+        "biz": "Foreign investors, who had been net buyers for five consecutive sessions through the previous day, turned net sellers, offloading KRW 933 billion worth of shares.",
+        "note": "‘순매도하다’는 be net sellers / net sell, ‘순매수세’는 net buying입니다. 9천330억원은 KRW 933 billion(KRW 933B)으로 단위를 바꿔 씁니다. 관계절 who had been ~으로 ‘전날까지의 흐름’을 넣고 turned net sellers로 반전을 보여 주면 대비가 분명해집니다.",
+        "alts": [
+          "snapped a five-day buying streak",
+          "net sold KRW 933 billion",
+          "switched to selling"
+        ]
+      },
+      {
+        "no": 7,
+        "ko": "이날 오후 유가증권시장과 코스닥시장에서는 지난달 20일 이후 2주 만에 동시에 매도 사이드카가 발동됐다.",
+        "ultra": "Sell sidecars hit both markets.",
+        "biz": "In the afternoon, sell-side sidecars were triggered on both the main KOSPI market and the KOSDAQ—the first time both had been activated on the same day since November 20, two weeks earlier.",
+        "note": "‘사이드카가 발동되다’는 a sidecar is triggered / activated로 수동태를 씁니다. 사이드카는 프로그램 매매 호가 효력을 5분간 정지시키는 장치라서, 처음 소개할 때 sell-side sidecar처럼 방향을 밝혀 주는 것이 좋습니다. ‘2주 만에’는 the first time since ~ 구문이 자연스럽습니다.",
+        "alts": [
+          "a sell sidecar was activated",
+          "program selling was halted for five minutes",
+          "for the first time in two weeks"
+        ]
+      },
+      {
+        "no": 8,
+        "ko": "삼성전자는 6.07% 내린 18만8천800원, SK하이닉스는 6.28% 내린 125만3천원에 마감, 각각 '20만전자'와 '130닉스' 자리를 하루 만에 내어줬다.",
+        "ultra": "Samsung -6.07%, SK hynix -6.28%.",
+        "biz": "Samsung Electronics fell 6.07% to KRW 188,800 and SK hynix dropped 6.28% to KRW 1,253,000, slipping back below the KRW 200,000 and KRW 1.3 million marks, respectively, just a day after reaching them.",
+        "note": "‘20만전자’, ‘130닉스’ 같은 별칭은 영어로 그대로 옮기기 어려우니 the KRW 200,000 mark처럼 가격대(mark/level)로 풀어 줍니다. ‘자리를 내어주다’는 slip back below / lose the ~ level입니다. ‘각각’은 respectively를 문장 끝에 둡니다.",
+        "alts": [
+          "gave up the KRW 200,000 level",
+          "chip heavyweights led the decline",
+          "fell more than 6% each"
+        ]
+      },
+      {
+        "no": 9,
+        "ko": "코스닥은 전장보다 44.74포인트(5.92%) 내린 711.39에 장을 마쳤다.",
+        "ultra": "KOSDAQ falls 5.92% to 711.39.",
+        "biz": "The tech-heavy KOSDAQ ended the session at 711.39, down 44.74 points, or 5.92%.",
+        "note": "‘전장보다’는 from the previous session이지만, 앞에서 이미 기준을 밝혔다면 생략해도 됩니다. 코스닥은 처음 언급할 때 the tech-heavy KOSDAQ처럼 성격을 덧붙이면 해외 독자가 이해하기 쉽습니다. ‘장을 마치다’는 end the session / close입니다.",
+        "alts": [
+          "closed 5.92% lower at 711.39",
+          "the secondary KOSDAQ index",
+          "underperformed the main board"
+        ]
+      }
+    ],
+    "translation": [
+      "※ 저작권 보호를 위해 원문 전체를 옮기지 않고, 기사 핵심을 비즈니스 영어로 압축 정리한 요약 번역입니다. 원문은 아래 ‘원문 기사’ 링크에서 확인하세요.",
+      "The KOSPI plunged 5% on December 4, closing at 5,241.55, down 276.72 points, or 5.01%, from the previous session and snapping a seven-session winning streak. After opening 1.83% higher at 5,619.51, the index climbed as high as 5,682.55 before reversing course and falling to an intraday low of 5,226.87. The day’s 455.68-point trading range was the widest since July 31.",
+      "Sell-side sidecars were triggered on both the KOSPI and KOSDAQ markets in the afternoon, the first time both had been activated on the same day since November 20.",
+      "Foreign investors, who had been net buyers for five straight sessions, turned net sellers of KRW 933 billion. Individual investors sold a net KRW 432.6 billion, their seventh consecutive day of net selling, while institutions bought a net KRW 458.7 billion, including KRW 257 billion from pension funds. The won weakened slightly to KRW 1,322.7 per dollar as of 3:30 p.m., up KRW 1.4.",
+      "Chip heavyweights led the decline. Samsung Electronics fell 6.07% to KRW 188,800 and SK hynix dropped 6.28% to KRW 1,253,000, giving up the KRW 200,000 and KRW 1.3 million marks just a day after reaching them. Samsung Electro-Mechanics sank 8.96%, while food and tobacco was the only sector to finish higher.",
+      "The selloff was triggered by a Wall Street Journal report, citing multiple sources, that OpenAI’s annualized revenue stood at USD 50 billion (about KRW 66.1 trillion) at the end of November—roughly flat from late September and about 20% below its internal fourth-quarter forecast. The sources attributed the slowdown to the lackluster reception of its latest model, GPT-6.2. Foreign selling accelerated from around noon.",
+      "The tech-heavy KOSDAQ closed 5.92% lower at 711.39. Trading value reached KRW 33.94 trillion on the KOSPI and KRW 8.85 trillion on the KOSDAQ. Analysts said the market appeared to have priced in the OpenAI concerns, but pointed to a more than 10% drop in bitcoin, profit-taking after the recent rally, and risks such as a possible U.S. government shutdown and next week’s Fed dot plot as factors to watch."
+    ],
+    "expressions": [
+      [
+        "1",
+        "급락하다",
+        "plunge / tumble",
+        "Bank shares plunged after the regulator announced tougher capital rules."
+      ],
+      [
+        "2",
+        "상승세가 꺾이다 / 연승을 마감하다",
+        "snap a winning streak / end a winning streak",
+        "The index snapped a seven-day winning streak as investors locked in gains."
+      ],
+      [
+        "3",
+        "장중",
+        "intraday / during the session",
+        "The stock hit an intraday high of USD 152 before closing flat."
+      ],
+      [
+        "4",
+        "하락 전환하다",
+        "turn negative / reverse course",
+        "Futures turned negative after the inflation data came in hotter than expected."
+      ],
+      [
+        "5",
+        "상승분을 반납하다",
+        "give up (its) gains / pare gains",
+        "Tech stocks gave up their early gains as bond yields rose."
+      ],
+      [
+        "6",
+        "복수의 소식통을 인용해",
+        "citing multiple sources / according to people familiar with the matter",
+        "Citing multiple sources, the paper reported that the merger talks had stalled."
+      ],
+      [
+        "7",
+        "연환산 매출",
+        "annualized revenue / annual revenue run rate",
+        "The startup's annualized revenue reached USD 2 billion last quarter."
+      ],
+      [
+        "8",
+        "(목표·전망치)에 못 미치다",
+        "fall short of (something) / miss (something)",
+        "Third-quarter sales fell short of our internal forecast by about 8%."
+      ],
+      [
+        "9",
+        "정체되다",
+        "stall / plateau",
+        "Subscription growth has stalled over the past two months."
+      ],
+      [
+        "10",
+        "~을 원인으로 꼽다",
+        "attribute (something) to (something) / blame (something) for (something)",
+        "Management attributed the margin decline to higher input costs."
+      ],
+      [
+        "11",
+        "부진한 반응/성적",
+        "lackluster reception / weak uptake",
+        "The new product met with a lackluster reception from enterprise clients."
+      ],
+      [
+        "12",
+        "순매도하다",
+        "net sell / be net sellers",
+        "Foreign investors were net sellers of Korean equities for the third straight day."
+      ],
+      [
+        "13",
+        "순매수하다",
+        "net buy / be net buyers",
+        "Pension funds were net buyers, helping cushion the market's fall."
+      ],
+      [
+        "14",
+        "~거래일 연속",
+        "for (N) consecutive sessions / for (N) straight sessions",
+        "The won has strengthened for five consecutive sessions."
+      ],
+      [
+        "15",
+        "매도 사이드카가 발동되다",
+        "a sell-side sidecar is triggered / a sidecar is activated",
+        "A sell-side sidecar was triggered after KOSPI 200 futures fell more than 5%."
+      ],
+      [
+        "16",
+        "차익 실현",
+        "profit-taking",
+        "Analysts described the pullback as healthy profit-taking after a strong rally."
+      ],
+      [
+        "17",
+        "(가격대)를 내주다",
+        "slip below (something) / lose the (something) level",
+        "The stock slipped below the KRW 200,000 mark for the first time this month."
+      ],
+      [
+        "18",
+        "대형주 / 시가총액 상위 종목",
+        "heavyweights / large caps",
+        "Chip heavyweights accounted for most of the index's decline."
+      ],
+      [
+        "19",
+        "거래대금",
+        "trading value / turnover",
+        "Daily trading value on the KOSPI topped KRW 30 trillion amid the volatility."
+      ],
+      [
+        "20",
+        "선반영하다 / 소화하다",
+        "price in (something) / digest (something)",
+        "The market appears to have already priced in the rate cut."
+      ]
+    ]
+  },
+  {
     "id": "d20261204",
     "date": "2026-12-04",
     "dateLabel": "2026년 12월 4일 (금)",
