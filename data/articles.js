@@ -4,6 +4,254 @@
  */
 window.ARTICLES = [
   {
+    "id": "d20261206",
+    "date": "2026-12-06",
+    "dateLabel": "2026년 12월 6일 (일)",
+    "title": "美 11월 고용, 예상 밖 6천명 감소…실업률은 4.0%로 하락(종합)",
+    "outlet": "연합뉴스 (Yonhap News)",
+    "url": "https://www.newstong.co.kr/view3.aspx?seq=14862311",
+    "published": "2026년 12월 4일 23:19 (KST, 뉴스통 게재 연합뉴스 기사 기준)",
+    "field": "경제 · 거시경제/미국 고용 · 통화정책",
+    "basis": "이번 실행에서도 네이버 ‘많이 본 뉴스’ 언론사별 랭킹 페이지가 권한 응답 시간 초과로 열리지 않았고, 네이트 경제 랭킹 페이지도 자동 접근이 차단돼 언론사별 순위는 직접 확인하지 못했습니다. 대신 WebSearch(extended)와 보도 범위로 판단했습니다(12/6 07시 KST경). 미국 11월 고용이 예상(+8만6천명)과 달리 6천명 감소했다는 소식은 연합뉴스가 [2보]·(종합)으로 잇달아 송고했고 세계일보·미주한국일보 등이 받아 썼으며, 네이트 뉴스에도 같은 이슈 기사가 여러 건 올라 주말 사이 가장 넓게 다뤄진 경제 이슈 가운데 하나로 봤습니다. 미국에서는 AP의 ‘연준이 금리 인상을 저울질하는 가운데 고용보고서’ 기사가 ABC 지역 방송 등에 일제히 실렸고, 고용 지표와 월가 하락이 12/4~5 미국 경제 뉴스의 톱으로 다뤄져 한·미 공통 화제로 판단했습니다. 같은 날 코스피 5% 급락은 12/5에 이미 다뤘으므로 제외했습니다. 원문은 네이버 링크를 찾지 못해 연합뉴스 기사를 그대로 실은 뉴스통 게재본으로 연결했습니다. 정확한 클릭 수는 공개되지 않아 보도 범위로 대신 판단했습니다.",
+    "summary": "미국 노동부가 4일(현지시간) 발표한 11월 비농업 일자리는 전월보다 6천명 줄어 예상치(8만6천명 증가)를 크게 밑돌았고, 7월 이후 4개월 만에 감소로 돌아섰습니다. 9~10월 증가폭도 모두 7만8천명 하향 조정됐지만 실업률은 4.0%로 오히려 0.1%포인트 낮아졌습니다. 발표 뒤 2년물 국채 금리는 4.81%로 내렸고, 시장은 8~9일 FOMC의 0.25%포인트 인상 전망은 유지하면서도 내년 공격적 추가 인상 우려는 다소 덜었습니다.",
+    "titleCard": {
+      "no": 1,
+      "ko": "美 11월 고용, 예상 밖 6천명 감소…실업률은 4.0%로 하락(종합)",
+      "ultra": "US Payrolls Unexpectedly Shrink by 6,000 in November; Jobless Rate Dips to 4.0%",
+      "biz": "U.S. nonfarm payrolls unexpectedly fell by 6,000 in November, even as the unemployment rate edged down to 4.0%.",
+      "note": "‘고용 감소’는 헤드라인에서 payrolls shrink / fall로 씁니다. ‘예상 밖’은 unexpectedly 한 단어로 충분합니다. 두 지표가 반대로 움직였으므로 비즈니스 문장에서는 even as(~인데도)로 대비를 살리고, ‘하락’은 0.1%포인트의 작은 변화라 edge down / dip이 자연스럽습니다."
+    },
+    "cards": [
+      {
+        "no": 2,
+        "ko": "미국 노동부는 4일(현지시간) 11월 비농업 일자리가 전월 대비 6천명 감소했다고 발표했다.",
+        "ultra": "US: November payrolls down 6,000.",
+        "biz": "The U.S. Labor Department reported on December 4 that nonfarm payrolls declined by 6,000 in November from the previous month.",
+        "note": "‘비농업 일자리’는 nonfarm payrolls가 고정 표현입니다. ‘~라고 발표했다’는 reported / said that으로, ‘전월 대비’는 from the previous month 또는 month over month로 옮깁니다. ‘(현지시간)’은 영어 기사에서는 날짜만 쓰면 되므로 생략합니다.",
+        "alts": [
+          "the economy shed 6,000 jobs in November",
+          "according to the Bureau of Labor Statistics",
+          "on a month-over-month basis"
+        ]
+      },
+      {
+        "no": 3,
+        "ko": "이는 전문가 예상치(8만6천명 증가)를 크게 밑도는 수치로, 지난 7월 이후 4개월 만의 감소다.",
+        "ultra": "Far below the +86,000 forecast; first drop since July.",
+        "biz": "The figure fell well short of economists’ expectations for a gain of 86,000 and marked the first decline since July.",
+        "note": "‘예상치를 크게 밑돌다’는 fall well short of expectations / come in well below forecasts가 정석입니다. ‘4개월 만의 감소’는 영어로 ‘7월 이후 처음’이라는 the first decline since July로 바꾸면 더 자연스럽습니다.",
+        "alts": [
+          "missed the consensus estimate by a wide margin",
+          "versus a forecast increase of 86,000",
+          "the first drop in four months"
+        ]
+      },
+      {
+        "no": 4,
+        "ko": "실업률은 4.0%로 전월(4.1%)보다 0.1%포인트 내려 예상치(4.1%)를 밑돌았다.",
+        "ultra": "Jobless rate: 4.0%, down from 4.1%.",
+        "biz": "The unemployment rate edged down 0.1 percentage point to 4.0%, below both the prior month’s 4.1% and the consensus forecast of 4.1%.",
+        "note": "%끼리의 차이는 percentage point로 써야 합니다(10 basis points도 가능). ‘0.1%포인트 내려 4.0%’는 edged down 0.1 percentage point to 4.0%처럼 by/to 구조로 정리합니다. 전월치와 예상치를 함께 비교할 때는 below both A and B가 간결합니다.",
+        "alts": [
+          "ticked down to 4.0% from 4.1%",
+          "came in lower than the expected 4.1%",
+          "fell by 10 basis points"
+        ]
+      },
+      {
+        "no": 5,
+        "ko": "9월과 10월 일자리 증가폭은 각각 6만명에서 3천명, 16만5천명에서 14만4천명으로 하향 조정돼 두 달간 7만8천명 줄었다.",
+        "ultra": "Sept–Oct revised down by a combined 78,000.",
+        "biz": "Job gains for September and October were revised down to 3,000 from 60,000 and to 144,000 from 165,000, respectively, for a combined downward revision of 78,000.",
+        "note": "‘하향 조정되다’는 be revised down / downward revision입니다. ‘A에서 B로’는 영어에서 to B from A 순서가 기사체 관례이고, 두 항목을 짝지을 때는 respectively를 문장 끝에 둡니다. ‘두 달간 합계’는 a combined ~로 압축합니다.",
+        "alts": [
+          "downward revisions totaling 78,000",
+          "were marked down sharply",
+          "the two prior months were revised lower"
+        ]
+      },
+      {
+        "no": 6,
+        "ko": "업종별로는 헬스케어(1만7천명)와 제조업(1만3천명)에서 일자리가 늘었지만 운송·창고(-1만3천명), 소매(-6천명), 금융(-5천명)에서는 줄었다.",
+        "ultra": "Health care, manufacturing up; transport, retail, finance down.",
+        "biz": "By sector, health care added 17,000 jobs and manufacturing 13,000, while transportation and warehousing shed 13,000, retail 6,000 and financial activities 5,000.",
+        "note": "‘업종별로는’은 By sector / By industry로 문두에 둡니다. 고용이 ‘늘다/줄다’는 add jobs / shed jobs라는 짝 표현을 쓰면 문장이 살아납니다. 반복되는 동사는 생략(manufacturing 13,000)해 리듬을 맞춥니다.",
+        "alts": [
+          "gains in health care were offset by losses in transportation",
+          "cut 6,000 positions",
+          "payrolls in finance fell by 5,000"
+        ]
+      },
+      {
+        "no": 7,
+        "ko": "시간당 평균 임금은 전월보다 0.2%, 1년 전보다 3.0% 올랐다.",
+        "ultra": "Hourly pay: +0.2% m/m, +3.0% y/y.",
+        "biz": "Average hourly earnings rose 0.2% from the previous month and 3.0% from a year earlier.",
+        "note": "‘시간당 평균 임금’은 BLS 공식 용어인 average hourly earnings를 씁니다. ‘전월 대비/전년 동월 대비’는 month over month / year over year, 약어로 m/m, y/y입니다. 임금 상승률은 인플레이션 압력을 가늠하는 지표라 wage growth로도 자주 표현합니다.",
+        "alts": [
+          "wage growth slowed to 3.0% year over year",
+          "a 0.2% monthly gain in pay",
+          "on an annual basis"
+        ]
+      },
+      {
+        "no": 8,
+        "ko": "고용 지표 발표 후 2년물 국채 금리는 0.05%포인트 내린 4.81%를 기록했다.",
+        "ultra": "2-year yield falls 5 bp to 4.81%.",
+        "biz": "Following the release, the two-year Treasury yield fell 5 basis points to 4.81%.",
+        "note": "금리 변화는 basis point(bp)로 말하는 것이 시장 관행으로, 0.05%포인트는 5 basis points입니다. ‘2년물 국채’는 the two-year Treasury (note)이고, 금리는 yield로 표현합니다. ‘발표 후’는 Following the release / After the data로 문두에 둡니다.",
+        "alts": [
+          "Treasury yields declined after the data",
+          "slipped 5 bp to 4.81%",
+          "short-dated yields eased"
+        ]
+      },
+      {
+        "no": 9,
+        "ko": "시장은 8~9일 FOMC에서 0.25%포인트 금리 인상을 여전히 예상하지만, 이번 지표로 내년 공격적 추가 인상에 대한 우려는 다소 누그러졌다.",
+        "ultra": "Dec hike still expected; fears of aggressive 2027 hikes ease.",
+        "biz": "Markets still expect the Fed to raise rates by 25 basis points at its December 8–9 meeting, but the report eased concerns about more aggressive tightening in 2027.",
+        "note": "‘금리 인상’은 rate hike / raise rates, ‘공격적 긴축’은 aggressive tightening입니다. ‘우려가 누그러지다’는 eased concerns / allayed fears로 주어를 the report로 바꾸면 인과가 분명해집니다. 0.25%포인트는 25 basis points 또는 a quarter-point로 씁니다.",
+        "alts": [
+          "a quarter-point hike remains priced in",
+          "tempered expectations of further hikes",
+          "allayed fears of an overly hawkish Fed"
+        ]
+      }
+    ],
+    "translation": [
+      "※ 저작권 보호를 위해 원문 전체를 옮기지 않고, 기사 핵심을 비즈니스 영어로 압축 정리한 요약 번역입니다. 원문은 아래 ‘원문 기사’ 링크에서 확인하세요.",
+      "U.S. nonfarm payrolls unexpectedly fell by 6,000 in November from the previous month, the Labor Department’s Bureau of Labor Statistics reported on December 4. The figure fell well short of economists’ expectations for a gain of 86,000 and marked the first decline in four months, since July.",
+      "The labor market also looked weaker in hindsight. Job gains for September were revised down to 3,000 from 60,000, and October’s to 144,000 from 165,000, for a combined downward revision of 78,000.",
+      "The unemployment rate, however, edged down 0.1 percentage point to 4.0%, below both the prior month’s 4.1% and the consensus forecast of 4.1%. Weekly initial jobless claims, released a day earlier, had dropped to their lowest level in more than 57 years, sending mixed signals about the strength of the job market.",
+      "By sector, health care added 17,000 jobs and manufacturing 13,000, while transportation and warehousing shed 13,000, retail 6,000 and financial activities 5,000.",
+      "Average hourly earnings rose 0.2% month over month and 3.0% year over year, suggesting that wage pressures remain contained.",
+      "Following the release, the two-year Treasury yield fell 5 basis points to 4.81%. Markets still expect the Federal Reserve to raise rates by 25 basis points at its December 8–9 FOMC meeting, but the weaker-than-expected report eased concerns about more aggressive tightening in 2027."
+    ],
+    "expressions": [
+      [
+        "1",
+        "비농업 일자리 / 비농업 고용",
+        "nonfarm payrolls",
+        "Nonfarm payrolls rose by 120,000, beating the consensus estimate."
+      ],
+      [
+        "2",
+        "예상 밖으로",
+        "unexpectedly / surprisingly",
+        "Exports unexpectedly contracted in the third quarter."
+      ],
+      [
+        "3",
+        "예상치를 크게 밑돌다",
+        "fall well short of expectations / come in well below forecasts",
+        "Quarterly earnings fell well short of expectations, sending the shares lower."
+      ],
+      [
+        "4",
+        "시장 예상치 / 컨센서스",
+        "consensus estimate / consensus forecast",
+        "Revenue topped the consensus estimate by 4%."
+      ],
+      [
+        "5",
+        "일자리를 늘리다",
+        "add jobs",
+        "The logistics sector added 8,000 jobs last month."
+      ],
+      [
+        "6",
+        "일자리를 줄이다",
+        "shed jobs / cut jobs",
+        "The bank plans to shed 2,000 jobs as part of its restructuring."
+      ],
+      [
+        "7",
+        "하향 조정되다",
+        "be revised down / be revised lower",
+        "Last year's GDP growth was revised down to 1.8%."
+      ],
+      [
+        "8",
+        "하향 조정폭",
+        "downward revision",
+        "The downward revision to the earnings forecast weighed on the stock."
+      ],
+      [
+        "9",
+        "각각",
+        "respectively",
+        "Sales in Korea and Japan grew 5% and 3%, respectively."
+      ],
+      [
+        "10",
+        "(소폭) 하락하다",
+        "edge down / tick down",
+        "The jobless rate edged down to 3.6% in October."
+      ],
+      [
+        "11",
+        "%포인트",
+        "percentage point / basis point",
+        "The central bank raised its policy rate by 25 basis points."
+      ],
+      [
+        "12",
+        "전월 대비",
+        "month over month / from the previous month",
+        "Retail sales rose 0.4% month over month."
+      ],
+      [
+        "13",
+        "전년 동월 대비",
+        "year over year / from a year earlier",
+        "Consumer prices climbed 2.7% year over year in November."
+      ],
+      [
+        "14",
+        "시간당 평균 임금",
+        "average hourly earnings",
+        "Average hourly earnings grew faster than inflation for the sixth straight month."
+      ],
+      [
+        "15",
+        "신규 실업수당 청구 건수",
+        "initial jobless claims",
+        "Initial jobless claims fell to their lowest level since 1969."
+      ],
+      [
+        "16",
+        "엇갈린 신호를 보내다",
+        "send mixed signals",
+        "The latest data send mixed signals about the strength of consumer demand."
+      ],
+      [
+        "17",
+        "2년물 국채 금리",
+        "two-year Treasury yield / 2-year yield",
+        "The two-year Treasury yield is highly sensitive to Fed policy expectations."
+      ],
+      [
+        "18",
+        "금리를 인상하다",
+        "raise rates / hike rates",
+        "The Fed is widely expected to raise rates at its next meeting."
+      ],
+      [
+        "19",
+        "공격적 긴축",
+        "aggressive tightening / hawkish stance",
+        "Investors are worried that aggressive tightening could tip the economy into recession."
+      ],
+      [
+        "20",
+        "우려를 누그러뜨리다",
+        "ease concerns / allay fears",
+        "The strong cash flow figures helped ease concerns about the company's liquidity."
+      ]
+    ]
+  },
+  {
     "id": "d20261205",
     "date": "2026-12-05",
     "dateLabel": "2026년 12월 5일 (토)",
