@@ -4,6 +4,254 @@
  */
 window.ARTICLES = [
   {
+    "id": "d20261207",
+    "date": "2026-12-07",
+    "dateLabel": "2026년 12월 7일 (월)",
+    "title": "美 연준, 이번 주 금리 인상 유력…고용 충격에 내년 긴축 경로 안갯속",
+    "outlet": "뉴스1 (News1)",
+    "url": "https://www.news1.kr/world/international-economy/6377348",
+    "published": "2026년 12월 6일 09:49 (KST, 뉴스1 게재 기준 · 13:30 업데이트)",
+    "field": "경제 · 통화정책/미국 연준(FOMC)",
+    "basis": "이번 실행에서도 네이버 ‘많이 본 뉴스’ 언론사별 랭킹 페이지는 권한 응답 시간 초과로 열리지 않았고, 네이트 경제 랭킹 페이지도 자동 접근이 차단돼 언론사별 순위는 직접 확인하지 못했습니다(12/7 07시 KST경). 대신 WebSearch(extended)와 보도 범위로 판단했습니다. 이번 주 8~9일(현지시간) 올해 마지막 FOMC의 금리 인상 전망은 주말 사이 뉴스1·이투데이·재경일보 등이 잇달아 다뤘고, 네이트 뉴스에도 ‘연말 금리인상 릴레이’, ‘뉴욕증시 주간전망: 올해 마지막 FOMC와 CPI’ 등 같은 이슈 기사가 여러 건 올라 가장 넓게 다뤄진 경제 이슈로 봤습니다. 미국에서도 로이터의 ‘Wall St Week Ahead: 연준 금리 결정이 증시의 불안한 반등을 시험대에 올린다’가 주말 대표 시장 기사로 여러 매체에 실려 한·미 공통 화제로 판단했습니다. 12/6 기사(美 11월 고용 감소)와 연결된 흐름이지만, 오늘은 고용 지표가 아니라 이번 주 금리 결정과 내년 긴축 경로(점도표·워시 의장 진단)가 중심이라 새 이슈로 골랐습니다. 뉴스1 본문은 리드·요약만 확인돼, 증시·물가 수치(카드 8~9)는 같은 이슈의 로이터 기사로 보완했습니다. 네이버 링크는 찾지 못해 뉴스1 원문으로 연결했습니다. 정확한 클릭 수는 공개되지 않아 보도 범위로 대신 판단했습니다.",
+    "summary": "미국 연방준비제도(Fed)가 8~9일(현지시간) 올해 마지막 FOMC에서 기준금리를 0.25%포인트 올릴 것이 유력합니다. 로이터 설문에 응한 93명 전원이 인상을 예상해 기준금리는 4%대에 들어설 전망입니다. 다만 11월 고용이 6천명 감소하고 AI주가 급락하면서 시장의 내년 추가 인상 전망은 3회에서 2회로 줄어, 점도표와 케빈 워시 의장의 경기 진단이 내년 긴축 경로를 가를 변수로 꼽힙니다.",
+    "titleCard": {
+      "no": 1,
+      "ko": "美 연준, 이번 주 금리 인상 유력…고용 충격에 내년 긴축 경로 안갯속",
+      "ultra": "Fed Set to Hike This Week; Jobs Shock Clouds 2027 Path",
+      "biz": "The Fed is widely expected to raise rates this week, but a surprise drop in jobs has clouded the outlook for further tightening in 2027.",
+      "note": "‘유력하다’는 is widely expected to / is set to로 옮기는 것이 금융 기사 관례입니다. ‘안갯속’은 직역(in the fog)보다 clouded the outlook / is shrouded in uncertainty가 자연스럽습니다. ‘고용 충격’은 원인이므로 비즈니스 문장에서는 a surprise drop in jobs를 주어로 세워 인과를 분명히 했습니다."
+    },
+    "cards": [
+      {
+        "no": 2,
+        "ko": "미국 연방준비제도(Fed)가 오는 8~9일(현지시간) 올해 마지막 연방공개시장위원회(FOMC)에서 기준금리를 인상할 것이 유력하다.",
+        "ultra": "Fed likely to hike at final 2026 meeting, Dec 8–9.",
+        "biz": "The Federal Reserve is widely expected to raise its benchmark interest rate at its final policy meeting of the year on December 8–9.",
+        "note": "‘기준금리’는 benchmark (interest) rate / policy rate입니다. ‘올해 마지막 FOMC’는 its final policy meeting of the year처럼 풀어 쓰면 FOMC를 모르는 독자도 이해합니다. ‘(현지시간)’은 날짜만 쓰면 되므로 생략합니다.",
+        "alts": [
+          "is poised to lift rates",
+          "at its last FOMC meeting of 2026",
+          "a rate hike is all but certain"
+        ]
+      },
+      {
+        "no": 3,
+        "ko": "로이터 설문에 응한 이코노미스트 93명 전원이 0.25%포인트 인상을 전망했다.",
+        "ultra": "Reuters poll: all 93 see a quarter-point hike.",
+        "biz": "All 93 economists polled by Reuters expect a 25-basis-point increase.",
+        "note": "‘설문에 응한 ~명 전원’은 All 93 economists polled by Reuters처럼 과거분사 polled로 압축합니다. 0.25%포인트는 25 basis points 또는 a quarter-point가 시장 표준이며, 형용사로 쓸 때는 a 25-basis-point hike처럼 하이픈으로 연결합니다.",
+        "alts": [
+          "were unanimous in forecasting a quarter-point hike",
+          "every respondent in the Reuters poll",
+          "a 25 bp rate increase"
+        ]
+      },
+      {
+        "no": 4,
+        "ko": "인상이 단행되면 기준금리는 4%대에 진입할 것으로 예상된다.",
+        "ultra": "Hike would lift the rate into the 4% range.",
+        "biz": "A hike would push the policy rate into the 4% range.",
+        "note": "‘~하면 ~할 것이다’는 조건절 대신 A hike would ~처럼 명사 주어 + would로 간결하게 씁니다. ‘4%대에 진입하다’는 move into / push into the 4% range입니다. (참고: 로이터에 따르면 현재 범위는 3.75~4%입니다.)",
+        "alts": [
+          "take the federal funds rate to 4%–4.25%",
+          "lift borrowing costs above 4%",
+          "breach the 4% threshold"
+        ]
+      },
+      {
+        "no": 5,
+        "ko": "11월 고용이 6천명 감소하고 AI주가 급락하면서 시장의 경계감이 커졌다.",
+        "ultra": "Jobs fell 6,000; AI stocks tumbled.",
+        "biz": "Caution has grown in the market after November payrolls fell by 6,000 and AI stocks tumbled.",
+        "note": "‘~하면서 경계감이 커졌다’는 결과(Caution has grown)를 먼저 쓰고 원인을 after절로 붙이면 영어답습니다. 주가 ‘급락’은 tumble / plunge / slump 등 강한 동사를 씁니다.",
+        "alts": [
+          "a sharp sell-off in AI shares",
+          "nonfarm payrolls unexpectedly shrank",
+          "rattled investor sentiment"
+        ]
+      },
+      {
+        "no": 6,
+        "ko": "고용 감소 이후 시장이 예상하는 내년 금리 인상 횟수는 3회에서 2회로 줄었다.",
+        "ultra": "2027 hike bets cut to two from three.",
+        "biz": "Following the jobs report, markets scaled back their expectations for rate hikes next year to two from three.",
+        "note": "‘전망이 줄다’는 scale back / pare back expectations가 정석입니다. ‘A에서 B로’는 to B from A 순서가 기사체 관례입니다. 시장이 가격에 반영했다는 뜻을 살리려면 price in two hikes도 쓸 수 있습니다.",
+        "alts": [
+          "pared back bets on further tightening",
+          "now price in two hikes for 2027",
+          "trimmed rate-hike expectations"
+        ]
+      },
+      {
+        "no": 7,
+        "ko": "점도표와 케빈 워시 의장의 경기 진단이 내년 긴축 경로를 가를 것으로 보인다.",
+        "ultra": "Dot plot, Warsh's view to shape 2027 path.",
+        "biz": "The Fed's dot plot and Chair Kevin Warsh's assessment of the economy are likely to determine the path of tightening in 2027.",
+        "note": "‘점도표’는 the dot plot(위원들의 금리 전망을 점으로 표시한 표)입니다. ‘~을 가르다’는 determine / shape / set the course for로 옮깁니다. ‘경기 진단’은 assessment of the economy / economic outlook입니다.",
+        "alts": [
+          "will set the course for policy next year",
+          "the Fed's updated economic projections",
+          "Warsh's post-meeting press conference"
+        ]
+      },
+      {
+        "no": 8,
+        "ko": "로이터에 따르면 S&P500 지수는 지난 5일 10월 6일 최고치보다 약 7% 낮은 수준에서 마감했지만, 연초 대비로는 약 7% 올라 있다.",
+        "ultra": "S&P 500: ~7% off Oct 6 record, ~7% up YTD.",
+        "biz": "According to Reuters, the S&P 500 closed on Friday about 7% below its October 6 record high, though it remains up about 7% for the year.",
+        "note": "‘최고치보다 ~% 낮다’는 ~% below its record high / ~% off its peak로 씁니다. ‘연초 대비’는 for the year / year to date(YTD)입니다. 대비되는 두 사실은 though로 이어 균형 있게 전달합니다.",
+        "alts": [
+          "about 7% off its all-time high",
+          "up roughly 7% year to date",
+          "still in positive territory for 2026"
+        ]
+      },
+      {
+        "no": 9,
+        "ko": "10월 근원 개인소비지출(PCE) 물가는 전년 대비 3.3% 올라 인플레이션이 여전히 연준 목표치(2%)를 웃돌고 있다.",
+        "ultra": "Core PCE +3.3% y/y in Oct, above 2% goal.",
+        "biz": "Core PCE prices rose 3.3% year over year in October, keeping inflation above the Fed's 2% target.",
+        "note": "‘근원 PCE 물가’는 core PCE (price index)로, 식품·에너지를 뺀 연준의 핵심 물가 지표입니다. ‘목표치를 웃돌다’는 run above / overshoot the target입니다. keeping 분사구문으로 결과를 이어 붙이면 문장이 간결해집니다.",
+        "alts": [
+          "inflation continues to overshoot the 2% goal",
+          "the Fed's preferred inflation gauge",
+          "remains stubbornly above target"
+        ]
+      }
+    ],
+    "translation": [
+      "※ 저작권 보호를 위해 원문 전체를 옮기지 않고, 기사 핵심을 비즈니스 영어로 압축 정리한 요약 번역입니다. 원문은 아래 ‘원문 기사’ 링크에서 확인하세요.",
+      "The U.S. Federal Reserve is widely expected to raise its benchmark interest rate at its final Federal Open Market Committee (FOMC) meeting of the year on December 8–9. All 93 economists polled by Reuters expect a 25-basis-point increase, which would push the policy rate into the 4% range.",
+      "The decision comes at a delicate moment. November nonfarm payrolls unexpectedly fell by 6,000, and a sharp sell-off in AI stocks has rattled investors, heightening caution across markets.",
+      "In the wake of the jobs report, markets scaled back their expectations for rate hikes in 2027 to two from three, leaving the path of tightening beyond this week shrouded in uncertainty.",
+      "Investors will therefore focus on the Fed's updated dot plot and on Chair Kevin Warsh's assessment of the economy, both of which are likely to determine how far and how fast policy tightens next year.",
+      "According to Reuters, the S&P 500 closed on Friday about 7% below its October 6 record high, though it remains up about 7% for the year. The Fed raised rates in September for the first time in three years and held them at 3.75%–4% in October.",
+      "Inflation remains the key concern: core PCE prices rose 3.3% year over year in October, still well above the Fed's 2% target. November CPI data, due later in the week, will offer a further test for markets."
+    ],
+    "expressions": [
+      [
+        "1",
+        "~할 것이 유력하다",
+        "be widely expected to / be set to",
+        "The central bank is widely expected to hold rates steady next month."
+      ],
+      [
+        "2",
+        "기준금리",
+        "benchmark rate / policy rate",
+        "The bank raised its benchmark rate to 3.5% to curb inflation."
+      ],
+      [
+        "3",
+        "금리를 인상하다",
+        "raise rates / hike rates",
+        "Higher inflation could force the Fed to raise rates again."
+      ],
+      [
+        "4",
+        "0.25%포인트 인상",
+        "quarter-point hike / 25-basis-point hike",
+        "Markets have fully priced in a quarter-point hike."
+      ],
+      [
+        "5",
+        "설문에 응한 이코노미스트",
+        "economists polled",
+        "Most economists polled expect GDP growth to slow next year."
+      ],
+      [
+        "6",
+        "만장일치로 ~하다",
+        "be unanimous in (doing something)",
+        "Analysts were unanimous in forecasting a dividend increase."
+      ],
+      [
+        "7",
+        "4%대에 진입하다",
+        "move into the 4% range / push into the 4% range",
+        "The ten-year yield moved into the 4% range for the first time since March."
+      ],
+      [
+        "8",
+        "경계감이 커지다",
+        "caution grows / caution builds",
+        "Caution is building among investors ahead of the earnings season."
+      ],
+      [
+        "9",
+        "(주가가) 급락하다",
+        "tumble / plunge",
+        "Chip stocks tumbled after the company cut its sales guidance."
+      ],
+      [
+        "10",
+        "매도세 / 투매",
+        "sell-off",
+        "The sell-off in tech shares wiped out the index's monthly gains."
+      ],
+      [
+        "11",
+        "전망을 낮추다 / 축소하다",
+        "scale back expectations / pare back expectations",
+        "Investors scaled back expectations for a rebound in exports."
+      ],
+      [
+        "12",
+        "가격에 반영하다",
+        "price in (something)",
+        "The bond market has already priced in two rate cuts."
+      ],
+      [
+        "13",
+        "긴축 경로",
+        "path of tightening / tightening path",
+        "Uncertainty over the tightening path weighed on bank stocks."
+      ],
+      [
+        "14",
+        "불확실성에 휩싸이다 / 안갯속이다",
+        "be shrouded in uncertainty / be clouded",
+        "The merger timeline remains shrouded in uncertainty."
+      ],
+      [
+        "15",
+        "점도표",
+        "dot plot",
+        "The latest dot plot signals two more hikes next year."
+      ],
+      [
+        "16",
+        "경기 진단",
+        "assessment of the economy / economic assessment",
+        "The governor's assessment of the economy was more upbeat than expected."
+      ],
+      [
+        "17",
+        "~을 가르다 / 좌우하다",
+        "determine / set the course for (something)",
+        "Next quarter's results will set the course for our expansion plans."
+      ],
+      [
+        "18",
+        "사상 최고치",
+        "record high / all-time high",
+        "The stock closed 3% below its record high."
+      ],
+      [
+        "19",
+        "연초 대비",
+        "year to date / for the year",
+        "The fund is up 12% year to date."
+      ],
+      [
+        "20",
+        "목표치를 웃돌다",
+        "run above the target / overshoot the target",
+        "Inflation has run above the 2% target for three straight years."
+      ]
+    ]
+  },
+  {
     "id": "d20261206",
     "date": "2026-12-06",
     "dateLabel": "2026년 12월 6일 (일)",
