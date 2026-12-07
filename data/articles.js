@@ -4,6 +4,254 @@
  */
 window.ARTICLES = [
   {
+    "id": "d20261208",
+    "date": "2026-12-08",
+    "dateLabel": "2026년 12월 8일 (화)",
+    "title": "LG엔솔, 사이버공격에 초유의 공장 셧다운 후 재가동 수순(종합3보)",
+    "outlet": "연합뉴스 (Yonhap News)",
+    "url": "https://supple.kr/news/cmxdbuuksm7csdgw0367h5yf5",
+    "published": "2026년 12월 7일 22:50 (KST, 연합뉴스 게재 기준)",
+    "field": "경제 · 기업/산업(배터리)·사이버보안",
+    "basis": "이번 실행에서도 네이버 ‘많이 본 뉴스’ 언론사별 랭킹 페이지는 권한 응답 시간 초과로 열리지 않았고, 네이트 랭킹 페이지도 자동 접근이 차단돼 언론사별 상위 5위 순위는 직접 확인하지 못했습니다(12/8 07시 KST경). 대신 WebSearch(extended)와 보도 범위로 판단했습니다. LG에너지솔루션이 6일 새벽 외부 사이버공격으로 전 세계 공장 생산을 멈춘 사건은 7일 연합뉴스(종합3보까지)·SBS Biz·중앙이코노미뉴스 등이 잇달아 다뤘고, 뉴스핌 7일 뉴스레터에서도 머리기사로 올라 이날 가장 넓게 다뤄진 기업·산업 이슈로 봤습니다. 미국에서도 AP가 ‘LG Energy Solution shuts down global production after cyberattack’를 송고해 여러 지역 매체에 실렸고 알자지라도 별도 해설을 내, 한·미 공통 화제로 판단했습니다(테슬라·GM 공급사이며 미국 공장 7곳이 먼저 재가동). 최근 7일간 다룬 연준·고용·코스피·환율 이슈와 겹치지 않아 골랐습니다. 연합뉴스 원문·네이버 링크는 찾지 못해, 연합뉴스 기사를 그대로 실은 서플(supple.kr) 페이지로 연결했습니다. 정확한 클릭 수는 공개되지 않아 보도 범위로 대신 판단했습니다.",
+    "summary": "LG에너지솔루션이 6일 새벽 랜섬웨어로 추정되는 외부 사이버공격을 받아 6개국 15곳 생산공장 가동을 전부 멈췄습니다. 약 32시간 만에 미국 공장 7곳을 시작으로 7일 밤까지 10곳이 재가동됐고, 회사는 현재까지 기술·정보 탈취나 공장 제어권 상실은 없다고 밝혔습니다. 공시한 생산 중단 관련 매출은 7조6천616억원(2025년 연결 매출의 32.4%)이며, 주가는 2.74% 내린 30만2천원에 마감했습니다.",
+    "titleCard": {
+      "no": 1,
+      "ko": "LG엔솔, 사이버공격에 초유의 공장 셧다운 후 재가동 수순(종합3보)",
+      "ultra": "LGES Restarts Plants After Unprecedented Cyberattack Shutdown",
+      "biz": "LG Energy Solution is bringing its factories back online after an unprecedented, cyberattack-driven shutdown of its global production.",
+      "note": "‘초유의’는 unprecedented가 정석입니다. ‘셧다운’은 영어에서도 shutdown(명사)이며, ‘재가동 수순’은 ‘다시 켜는 단계에 들어갔다’는 뜻이므로 is bringing ~ back online / is moving to restart로 진행형을 쓰면 뉘앙스가 살아납니다. 원인(사이버공격)은 cyberattack-driven처럼 복합 형용사로 압축했습니다."
+    },
+    "cards": [
+      {
+        "no": 2,
+        "ko": "LG에너지솔루션은 6일 새벽 외부 사이버공격을 받아 전 세계 생산공장 가동을 전면 중단했다.",
+        "ultra": "Cyberattack hits LGES; global output halted.",
+        "biz": "LG Energy Solution suspended production at all of its plants worldwide after detecting an external cyberattack in the early hours of December 6.",
+        "note": "‘가동을 전면 중단하다’는 suspend / halt production at all (of its) plants가 기업 공시 영어의 표준입니다. ‘새벽’은 dawn보다 in the early hours of가 기사체에 자연스럽고, ‘공격을 받아’는 detecting an attack처럼 회사 입장의 동사로 풀면 공시 톤이 됩니다.",
+        "alts": [
+          "halted output across its global footprint",
+          "was hit by a cyberattack early Sunday",
+          "took its systems offline as a precaution"
+        ]
+      },
+      {
+        "no": 3,
+        "ko": "업계에서는 이번 공격이 랜섬웨어로 추정된다는 관측이 나온다.",
+        "ultra": "Industry suspects ransomware.",
+        "biz": "Industry sources believe the incident was a ransomware attack.",
+        "note": "‘~로 추정된다는 관측이 나온다’는 확인되지 않은 정보이므로 is suspected to be / Industry sources believe처럼 출처와 불확실성을 함께 밝혀야 합니다. 투자 문서에서는 alleged / suspected 같은 헤지 표현이 필수입니다.",
+        "alts": [
+          "is suspected to have been ransomware",
+          "a suspected ransomware attack",
+          "according to industry sources"
+        ]
+      },
+      {
+        "no": 4,
+        "ko": "현재까지 기술·정보 탈취나 공장 제어권 상실 등 직접적인 해킹 피해는 없는 것으로 파악됐다.",
+        "ultra": "No data theft or loss of plant control so far.",
+        "biz": "So far, there has been no direct damage from the breach, such as theft of technology or data or loss of control over plant operations.",
+        "note": "‘현재까지 ~로 파악됐다’는 So far, there has been no ~ / The company has found no evidence of ~로 씁니다. ‘제어권 상실’은 loss of control over operations, ‘탈취’는 theft / exfiltration(보안 용어)입니다.",
+        "alts": [
+          "no evidence of data exfiltration to date",
+          "operational control was not compromised",
+          "no sensitive information appears to have been stolen"
+        ]
+      },
+      {
+        "no": 5,
+        "ko": "회사가 공시한 생산 중단 관련 매출액은 7조6천616억원으로, 2025년 연결 매출(23조6천718억원)의 32.4%에 해당한다.",
+        "ultra": "Affected sales: KRW 7.66T, 32.4% of 2025 revenue.",
+        "biz": "The company disclosed that the affected operations account for KRW 7.66T in sales, or 32.4% of its 2025 consolidated revenue of KRW 23.67T.",
+        "note": "7조6천616억원은 KRW 7.66 trillion(KRW 7.66T)으로 소수점 둘째 자리까지 줄입니다. ‘~에 해당한다’는 account for / represent / equivalent to가 자연스럽고, ‘연결 매출’은 consolidated revenue입니다.",
+        "alts": [
+          "representing nearly a third of annual revenue",
+          "equivalent to 32.4% of consolidated sales",
+          "according to a regulatory filing"
+        ]
+      },
+      {
+        "no": 6,
+        "ko": "셧다운 약 32시간 만에 미국 공장 7곳을 시작으로 생산이 재개됐다.",
+        "ultra": "Restart begins after ~32 hours, led by 7 US plants.",
+        "biz": "Production resumed about 32 hours after the shutdown, starting with seven plants in the United States.",
+        "note": "‘~ 만에’는 about 32 hours after ~로, ‘~을 시작으로’는 starting with / beginning with로 옮깁니다. 시간 경과를 강조하려면 within 32 hours도 가능합니다.",
+        "alts": [
+          "came back online within roughly 32 hours",
+          "led by its U.S. facilities",
+          "began a phased restart"
+        ]
+      },
+      {
+        "no": 7,
+        "ko": "7일 밤까지 전 세계 15곳 생산공장 중 10곳이 가동을 재개했으며, 나머지 5곳은 안전성 점검을 거쳐 순차적으로 재가동할 예정이다.",
+        "ultra": "10 of 15 plants back; 5 to follow after checks.",
+        "biz": "By the night of December 7, 10 of its 15 production sites had resumed operations, with the remaining five set to restart in stages after safety inspections.",
+        "note": "‘A곳 중 B곳’은 B of its A sites로 간결하게 씁니다. ‘순차적으로’는 in stages / in phases / sequentially, ‘안전성 점검을 거쳐’는 after safety inspections / pending safety checks입니다. with + 명사 + to부정사 구문으로 두 정보를 한 문장에 묶었습니다.",
+        "alts": [
+          "the rest will come back online in phases",
+          "pending safety checks",
+          "two-thirds of its sites are now operational"
+        ]
+      },
+      {
+        "no": 8,
+        "ko": "회사는 당국에 신고하고 정확한 공격 경로와 피해 범위를 함께 조사하고 있다.",
+        "ultra": "Reported to authorities; probe under way.",
+        "biz": "The company has reported the incident to the authorities and is working with them to determine the exact attack vector and the scope of the damage.",
+        "note": "‘공격 경로’는 보안 분야에서 attack vector / point of entry라고 합니다. ‘피해 범위’는 the scope / extent of the damage, ‘함께 조사하다’는 is working with (authorities) to investigate로 풀면 협조 관계가 분명해집니다.",
+        "alts": [
+          "a joint investigation is under way",
+          "the full extent of the damage",
+          "how the attackers gained access"
+        ]
+      },
+      {
+        "no": 9,
+        "ko": "LG에너지솔루션 주가는 이날 2.74% 내린 30만2천원에 마감했다.",
+        "ultra": "LGES shares close 2.74% lower at KRW 302,000.",
+        "biz": "LG Energy Solution shares closed down 2.74% at KRW 302,000.",
+        "note": "주가 마감은 closed down / lower ~% at + 가격 순서가 증시 기사의 관용 구문입니다. 30만2천원은 KRW 302,000처럼 원 단위를 그대로 씁니다. ‘이날’은 문맥상 분명하면 생략하거나 on the day / on Monday로 씁니다.",
+        "alts": [
+          "fell 2.74% to end at KRW 302,000",
+          "shed 2.74% on the news",
+          "the stock slid 2.74%"
+        ]
+      }
+    ],
+    "translation": [
+      "※ 저작권 보호를 위해 원문 전체를 옮기지 않고, 기사 핵심을 비즈니스 영어로 압축 정리한 요약 번역입니다. 원문은 아래 ‘원문 기사’ 링크에서 확인하세요.",
+      "LG Energy Solution, a supplier to Tesla and General Motors, suspended production at all of its plants worldwide after detecting an external cyberattack in the early hours of December 6. Industry sources believe the incident was a ransomware attack.",
+      "The shutdown covered 15 production sites across six countries operated by 12 production subsidiaries. The company said that, so far, there has been no direct damage such as theft of technology or data or loss of control over plant operations.",
+      "Production resumed about 32 hours after the shutdown, starting with seven plants in the United States, including its Michigan facilities and joint ventures with GM, Honda and Hyundai. By the night of December 7, three more sites in China and Poland had come back online, bringing the total to 10 of 15. The remaining five, including Ochang in Korea, are set to restart in stages after safety inspections.",
+      "In a regulatory filing, the company disclosed that the affected operations account for KRW 7.66T in sales, or 32.4% of its 2025 consolidated revenue of KRW 23.67T. It has reported the incident to the authorities and is working with them to determine the exact attack vector and the scope of the damage, while maintaining a 24-hour emergency response system.",
+      "Analysts said the impact on earnings should be limited if operations normalize within a week, noting that pouch and EV batteries have an inventory cushion, while the large-scale ESS business would be the most exposed to a prolonged halt.",
+      "Separately, LG CNS said it had detected a suspected intrusion into a cloud PC management server used by some LG affiliates, though no link to LG Energy Solution has been confirmed. LG Energy Solution shares closed down 2.74% at KRW 302,000."
+    ],
+    "expressions": [
+      [
+        "1",
+        "초유의",
+        "unprecedented",
+        "The bank faced an unprecedented wave of withdrawals after the rumor spread."
+      ],
+      [
+        "2",
+        "생산을 전면 중단하다",
+        "suspend production / halt production",
+        "The automaker had to suspend production at three plants due to a parts shortage."
+      ],
+      [
+        "3",
+        "사이버공격",
+        "cyberattack / cyber attack",
+        "Financial institutions are boosting budgets to defend against cyberattacks."
+      ],
+      [
+        "4",
+        "랜섬웨어로 추정되는",
+        "suspected ransomware",
+        "The insurer disclosed a suspected ransomware incident in its quarterly filing."
+      ],
+      [
+        "5",
+        "시스템을 선제적으로 차단하다",
+        "take systems offline as a precaution / proactively shut down systems",
+        "The exchange took its systems offline as a precaution while it investigated the breach."
+      ],
+      [
+        "6",
+        "기술·정보 탈취",
+        "data theft / data exfiltration",
+        "There was no evidence of data exfiltration from the trading platform."
+      ],
+      [
+        "7",
+        "제어권 상실",
+        "loss of control",
+        "The board was concerned about a loss of control over the overseas subsidiary."
+      ],
+      [
+        "8",
+        "공시하다",
+        "disclose (something) in a regulatory filing / disclose",
+        "The company disclosed the impairment in a regulatory filing on Monday."
+      ],
+      [
+        "9",
+        "연결 매출",
+        "consolidated revenue / consolidated sales",
+        "Consolidated revenue rose 12% year over year to KRW 5.2T."
+      ],
+      [
+        "10",
+        "~에 해당하다",
+        "account for / represent",
+        "Overseas sales account for more than 60% of the group's revenue."
+      ],
+      [
+        "11",
+        "가동을 재개하다",
+        "resume operations / come back online",
+        "The refinery is expected to resume operations by the end of the month."
+      ],
+      [
+        "12",
+        "순차적으로",
+        "in stages / in phases",
+        "The new pricing will be rolled out in phases across all regions."
+      ],
+      [
+        "13",
+        "안전성 점검",
+        "safety inspection / safety check",
+        "The plant passed its safety inspection and restarted on schedule."
+      ],
+      [
+        "14",
+        "공격 경로",
+        "attack vector / point of entry",
+        "Investigators traced the attack vector to a compromised vendor account."
+      ],
+      [
+        "15",
+        "피해 범위",
+        "scope of the damage / extent of the damage",
+        "The company has yet to assess the full extent of the damage."
+      ],
+      [
+        "16",
+        "당국에 신고하다",
+        "report (something) to the authorities",
+        "The bank reported the suspicious transactions to the authorities."
+      ],
+      [
+        "17",
+        "비상 대응 체계",
+        "emergency response system / contingency plan",
+        "The insurer activated its emergency response system after the outage."
+      ],
+      [
+        "18",
+        "실적 영향이 제한적이다",
+        "the impact on earnings is limited / have a limited impact on earnings",
+        "Analysts expect the strike to have a limited impact on earnings."
+      ],
+      [
+        "19",
+        "재고 완충",
+        "inventory cushion / inventory buffer",
+        "A healthy inventory cushion helped the retailer weather the supply disruption."
+      ],
+      [
+        "20",
+        "~% 내린 ~에 마감하다",
+        "close down ~% at / close lower at",
+        "The stock closed down 3.1% at USD 48.20 after the earnings miss."
+      ]
+    ]
+  },
+  {
     "id": "d20261207",
     "date": "2026-12-07",
     "dateLabel": "2026년 12월 7일 (월)",
