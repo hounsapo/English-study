@@ -4,6 +4,253 @@
  */
 window.ARTICLES = [
   {
+    "id": "d20261209",
+    "date": "2026-12-09",
+    "dateLabel": "2026년 12월 9일 (수)",
+    "title": "테슬라·스페이스X 합병 무산…4천조원대 '머스크 제국' 제동(종합2보)",
+    "outlet": "연합뉴스 (Yonhap News)",
+    "url": "https://supple.kr/news/cmxdtd5dx4lohdgw0tfsmc6y0",
+    "published": "2026년 12월 8일 07:00 (KST, 연합뉴스 게재 기준)",
+    "field": "경제 · 기업/M&A·증시",
+    "basis": "이번 실행에서도 네이버 ‘많이 본 뉴스’ 언론사별 랭킹 페이지는 권한 응답 시간 초과로 열리지 않았고, 네이트 랭킹 페이지는 robots.txt로 자동 접근이 막혀 언론사별 상위 5위 순위는 직접 확인하지 못했습니다(12/9 07시 KST경). 대신 WebSearch(extended)와 보도 범위로 판단했습니다. 테슬라·스페이스X 합병 협상 결렬은 SBS ‘오늘의 주요뉴스’(12/8) 두 번째 항목으로 올랐고, 연합뉴스(종합2보)·서울경제(속보)·파이낸셜뉴스·오마이뉴스 등이 잇달아 다뤘습니다. 미국에서도 Yahoo 메인 ‘Top Stories’에 ‘Tesla-SpaceX merger called off’가 올랐고 CNBC·NPR·알자지라·Yahoo Finance(테슬라 시총 하루 1,680억 달러 증발, 역대 최대)가 크게 보도해 한·미 공통 화제로 판단했습니다. 최근 7일간 다룬 LG엔솔·연준·고용·코스피·환율·버핏·수출 이슈와 겹치지 않아 골랐습니다. 연합뉴스 원문·네이버 링크는 찾지 못해 연합뉴스 기사를 그대로 실은 서플(supple.kr) 페이지로 연결했습니다. 정확한 클릭 수는 공개되지 않아 보도 범위로 대신 판단했습니다.",
+    "summary": "테슬라와 스페이스X가 기업가치 평가 등 조건에 합의하지 못해 7일(현지시간) 합병 협상을 끝냈고, 양사는 특별위원회도 해산했습니다. 테슬라 주가는 장중 12.9%까지 빠졌다가 10.4% 내린 368.12달러에 마감했고, 스페이스X도 2.9% 하락했습니다. 머스크가 테슬라 의결권은 약 20%만 쥐고 있어 다른 주주 동의가 필요했던 데다 최근 2주간 테슬라 주가가 19% 오른 점이 가격 산정을 어렵게 했으며, 시장에서는 추후 재협상 가능성도 거론됩니다.",
+    "titleCard": {
+      "no": 1,
+      "ko": "테슬라·스페이스X 합병 무산…4천조원대 '머스크 제국' 제동(종합2보)",
+      "ultra": "Tesla-SpaceX Merger Collapses, Halting $3.5T 'Musk Empire'",
+      "biz": "Tesla and SpaceX have called off their merger talks, putting the brakes on a combined 'Musk empire' valued at over KRW 4,000T.",
+      "note": "‘합병 무산’은 merger collapses / is called off가 헤드라인 표준입니다. ‘제동이 걸리다’는 put the brakes on / stall로 옮기며, 4천조원대는 영어권 독자에게 익숙한 달러 기준($3.5T)으로 바꾸면 더 와닿습니다. 비즈니스 문장에서는 call off merger talks처럼 ‘협상’을 목적어로 두는 것이 정확합니다."
+    },
+    "cards": [
+      {
+        "no": 2,
+        "ko": "테슬라와 스페이스X가 7일(현지시간) 합병 협상을 종료했다고 테슬라가 미 증권거래위원회(SEC)에 제출한 공시를 통해 밝혔다.",
+        "ultra": "Tesla, SpaceX end merger talks: SEC filing.",
+        "biz": "Tesla and SpaceX terminated their merger negotiations on December 7, according to a filing Tesla submitted to the U.S. Securities and Exchange Commission.",
+        "note": "‘협상을 종료하다’는 terminate / end negotiations가 공시 영어의 표준입니다. ‘공시를 통해 밝혔다’는 according to a filing / said in a regulatory filing으로 출처를 뒤에 붙이는 것이 기사체의 관례입니다.",
+        "alts": [
+          "said in a regulatory filing",
+          "ended talks on a potential combination",
+          "the deal is off for now"
+        ]
+      },
+      {
+        "no": 3,
+        "ko": "양사는 기업가치 평가를 포함한 거래 조건에 합의하지 못했다.",
+        "ultra": "No deal on valuation.",
+        "biz": "The two companies failed to agree on deal terms, including valuation.",
+        "note": "‘합의하지 못하다’는 fail to agree on / could not reach agreement on입니다. ‘기업가치 평가’는 valuation 한 단어로 충분하며, M&A 문서에서 가장 자주 쓰이는 핵심 용어입니다.",
+        "alts": [
+          "could not reach agreement on terms",
+          "a valuation impasse",
+          "the two sides were apart on price"
+        ]
+      },
+      {
+        "no": 4,
+        "ko": "양사는 합병 검토를 위해 꾸렸던 특별위원회도 해산했다.",
+        "ultra": "Special committees disbanded.",
+        "biz": "Both companies also dissolved the special committees they had set up to evaluate the transaction.",
+        "note": "이사회 산하 ‘특별위원회’는 special committee, ‘해산하다’는 dissolve / disband입니다. 이해상충 거래에서 독립 이사로 구성된 special committee는 지배구조 영어의 필수 개념입니다.",
+        "alts": [
+          "disbanded their special committees",
+          "formed to review the deal",
+          "wound down the review process"
+        ]
+      },
+      {
+        "no": 5,
+        "ko": "테슬라 주가는 장중 한때 12.9% 급락했다가 10.4% 내린 368.12달러에 거래를 마쳤다.",
+        "ultra": "TSLA closes down 10.4% at $368.12.",
+        "biz": "Tesla shares plunged as much as 12.9% intraday before closing down 10.4% at USD 368.12.",
+        "note": "‘장중 한때 ~% 급락’은 plunged as much as ~% intraday, ‘~에 거래를 마치다’는 closed down ~% at ~입니다. 장중 저점과 종가를 before로 한 문장에 연결하는 것이 증시 기사의 정형 구문입니다.",
+        "alts": [
+          "fell as much as 12.9% during the session",
+          "ended the day 10.4% lower",
+          "pared some losses to close at USD 368.12"
+        ]
+      },
+      {
+        "no": 6,
+        "ko": "스페이스X 주가도 2.9% 내린 128.20달러에 마감했다.",
+        "ultra": "SpaceX ends 2.9% lower at $128.20.",
+        "biz": "SpaceX shares also closed 2.9% lower at USD 128.20.",
+        "note": "같은 구문을 반복할 때는 closed down 대신 closed lower로 변주를 주면 문장이 단조롭지 않습니다. ‘~도’는 also로 처리합니다.",
+        "alts": [
+          "slipped 2.9% to USD 128.20",
+          "shed 2.9% on the day",
+          "SpaceX stock also ended in the red"
+        ]
+      },
+      {
+        "no": 7,
+        "ko": "머스크는 스페이스X 의결권은 80% 이상 갖고 있지만 테슬라 의결권은 약 20%에 그쳐, 합병에는 다른 테슬라 주주들의 동의가 필요했다.",
+        "ultra": "Musk: 80%+ of SpaceX votes, ~20% of Tesla's.",
+        "biz": "While Musk controls more than 80% of SpaceX's voting power, he holds only about 20% of Tesla's, meaning any deal required the support of other Tesla shareholders.",
+        "note": "‘의결권’은 voting power / voting rights입니다. ‘~에 그치다’는 only를 넣어 대비를 살리고, While A, B 구문으로 두 회사를 대조했습니다. ‘~가 필요했다’는 meaning ~ required로 결과를 이어 붙였습니다.",
+        "alts": [
+          "controls over 80% of the votes at SpaceX",
+          "needed buy-in from other shareholders",
+          "a minority voting stake in Tesla"
+        ]
+      },
+      {
+        "no": 8,
+        "ko": "블룸버그는 테슬라 주가가 지난 4일까지 2주간 약 19% 오른 것이 가격 산정을 어렵게 했다고 분석했다.",
+        "ultra": "Tesla's 19% two-week rally complicated pricing.",
+        "biz": "Bloomberg noted that Tesla's roughly 19% rally over the two weeks through December 4 made it harder to agree on a price.",
+        "note": "‘가격 산정을 어렵게 하다’는 made pricing harder / complicated the pricing입니다. ‘~까지 2주간’은 over the two weeks through ~로 기간과 종점을 함께 표시합니다. 분석 기사 인용에는 noted / said가 무난합니다.",
+        "alts": [
+          "complicated efforts to set an exchange ratio",
+          "the run-up made the deal too expensive",
+          "Tesla became too pricey"
+        ]
+      },
+      {
+        "no": 9,
+        "ko": "로이터 조사에서 애널리스트 13명 중 12명은 여전히 양사가 결국 합병할 것으로 내다봤다.",
+        "ultra": "12 of 13 analysts still see an eventual deal.",
+        "biz": "In a Reuters survey, 12 of 13 analysts still expect the two companies to merge eventually.",
+        "note": "‘A명 중 B명’은 B of A analysts로 씁니다. ‘내다보다’는 expect / see가 자연스럽고, ‘결국’은 eventually / ultimately입니다. 재협상 가능성을 시사하는 문장이므로 still이 뉘앙스의 핵심입니다.",
+        "alts": [
+          "talks could be revived later",
+          "a partial combination or joint venture",
+          "most analysts believe a deal will ultimately happen"
+        ]
+      }
+    ],
+    "translation": [
+      "※ 저작권 보호를 위해 원문 전체를 옮기지 않고, 기사 핵심을 비즈니스 영어로 압축 정리한 요약 번역입니다. 원문은 아래 ‘원문 기사’ 링크에서 확인하세요.",
+      "Tesla and SpaceX terminated their merger negotiations on December 7 (U.S. time), according to a filing Tesla submitted to the U.S. Securities and Exchange Commission. The two companies failed to agree on deal terms, including valuation, and both dissolved the special committees they had formed to evaluate the transaction. In its own filing, SpaceX said it would continue to focus on its own strategy and mission.",
+      "The market reaction was swift. Tesla shares fell more than 9% in pre-market trading and plunged as much as 12.9% to USD 357.70 intraday before closing down 10.4% at USD 368.12. SpaceX shares fell as much as 3.9% and closed 2.9% lower at USD 128.20.",
+      "The Financial Times had estimated that the combined company would be worth at least USD 3.5T (about KRW 4,624T), creating what the New York Times has called 'Elon Inc.' The talks followed earlier consolidation within Musk's group: X merged into xAI in March last year, and SpaceX acquired xAI this February.",
+      "Musk controls more than 80% of SpaceX's voting power but only about 20% of Tesla's, meaning any deal required the support of other Tesla shareholders. Bloomberg noted that Tesla's roughly 19% rally over the two weeks through December 4 made it harder to agree on a price. Tesla Chair Robyn Denholm had said at the December 3 annual meeting that the talks had progressed but that no agreement had been reached and none was guaranteed.",
+      "Despite the breakdown, the door has not been fully closed. In a Reuters survey, 12 of 13 analysts still expect the two companies to merge eventually, with options including renewed negotiations, a partial combination, or a joint venture. Tesla and SpaceX already collaborate on the 'Terafab' semiconductor project."
+    ],
+    "expressions": [
+      [
+        "1",
+        "합병이 무산되다",
+        "a merger collapses / a merger is called off",
+        "The merger collapsed after the two boards failed to agree on the exchange ratio."
+      ],
+      [
+        "2",
+        "합병 협상을 종료하다",
+        "terminate merger negotiations / end merger talks",
+        "The lender terminated merger negotiations after due diligence uncovered hidden liabilities."
+      ],
+      [
+        "3",
+        "제동을 걸다",
+        "put the brakes on (something)",
+        "Rising rates have put the brakes on leveraged buyout activity."
+      ],
+      [
+        "4",
+        "기업가치 평가",
+        "valuation",
+        "The two sides remain far apart on valuation."
+      ],
+      [
+        "5",
+        "거래 조건",
+        "deal terms / terms of the deal",
+        "The deal terms include a 20% premium to the last closing price."
+      ],
+      [
+        "6",
+        "~에 합의하지 못하다",
+        "fail to agree on (something)",
+        "The partners failed to agree on how to split the profits."
+      ],
+      [
+        "7",
+        "공시",
+        "regulatory filing / filing",
+        "The acquisition was disclosed in a regulatory filing late Monday."
+      ],
+      [
+        "8",
+        "특별위원회",
+        "special committee",
+        "A special committee of independent directors reviewed the related-party transaction."
+      ],
+      [
+        "9",
+        "해산하다",
+        "dissolve / disband",
+        "The board dissolved the committee once the review was complete."
+      ],
+      [
+        "10",
+        "장중 한때",
+        "intraday / at one point during the session",
+        "The stock fell as much as 8% intraday before recovering."
+      ],
+      [
+        "11",
+        "~% 내린 ~에 마감하다",
+        "close down ~% at / close lower at",
+        "The shares closed down 4.2% at USD 52.10."
+      ],
+      [
+        "12",
+        "시가총액이 증발하다",
+        "wipe out market value / erase market value",
+        "The sell-off wiped out about USD 168B in market value in a single day."
+      ],
+      [
+        "13",
+        "의결권",
+        "voting power / voting rights",
+        "The founder retains majority voting power through dual-class shares."
+      ],
+      [
+        "14",
+        "주주 동의",
+        "shareholder approval / shareholder support",
+        "The transaction is subject to shareholder approval."
+      ],
+      [
+        "15",
+        "가격 산정",
+        "pricing",
+        "Volatile markets have complicated the pricing of new share offerings."
+      ],
+      [
+        "16",
+        "주가 급등",
+        "rally / run-up",
+        "The recent run-up in the stock made the acquisition more expensive."
+      ],
+      [
+        "17",
+        "합의가 보장되지 않다",
+        "there is no guarantee of an agreement",
+        "Talks are ongoing, but there is no guarantee of an agreement."
+      ],
+      [
+        "18",
+        "협상을 재개하다",
+        "resume talks / revive negotiations",
+        "Both sides signaled they could revive negotiations next year."
+      ],
+      [
+        "19",
+        "합작투자",
+        "joint venture (JV)",
+        "The two firms formed a joint venture to build a battery plant in Ohio."
+      ],
+      [
+        "20",
+        "자체 전략에 집중하다",
+        "focus on (its) own strategy",
+        "After the deal fell through, the company said it would focus on its own strategy."
+      ]
+    ]
+  },
+  {
     "id": "d20261208",
     "date": "2026-12-08",
     "dateLabel": "2026년 12월 8일 (화)",
