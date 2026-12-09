@@ -4,6 +4,254 @@
  */
 window.ARTICLES = [
   {
+    "id": "d20261210",
+    "date": "2026-12-10",
+    "dateLabel": "2026년 12월 10일 (목)",
+    "title": "삼성전자, 미 모덱서스에 19조원 베팅…AI인프라로 사업 확장(종합2보)",
+    "outlet": "연합뉴스 (Yonhap News)",
+    "url": "https://supple.kr/news/cmxfu8k851uqvffe8i2bgidgq",
+    "published": "2026년 12월 9일 17:00 (KST, 연합뉴스 게재 기준)",
+    "field": "경제 · 기업/M&A·AI 인프라",
+    "basis": "이번 실행에서도 네이버 ‘많이 본 뉴스’ 언론사별 랭킹 페이지는 권한 응답 시간 초과로 열리지 않았고, 네이트 랭킹 페이지는 robots.txt로 자동 접근이 막혀 언론사별 상위 5위 순위는 직접 확인하지 못했습니다(12/10 07시 KST경). 대신 WebSearch(extended)와 보도 범위로 판단했습니다. 오늘 아침 가장 크게 다뤄진 경제 이슈는 미 연준의 0.25%p 금리 인상 결정이지만, 12/7에 ‘연준 이번 주 금리 인상 유력’을 이미 다뤄 최근 7일 이슈와 겹치므로 다음 이슈를 골랐습니다. 삼성전자의 미국 모덱서스 19조원 인수는 연합뉴스(종합2보)·한국경제·비즈니스포스트 아침 주요기사 등이 일제히 다룬 ‘삼성 사상 최대 M&A’이고, 미국에서도 AP·Axios·The Register 등이 ‘Samsung to pay $14.5 billion for Wisconsin cooling company’로 보도하고 로이터가 수익성 의문을 제기하는 등 한·미 공통 화제로 판단했습니다. 연합뉴스 네이버 링크는 열리지 않아 연합뉴스 기사를 그대로 실은 서플(supple.kr) 페이지로 연결했습니다. 정확한 클릭 수는 공개되지 않아 보도 범위로 대신 판단했습니다.",
+    "summary": "삼성전자가 9일 임시 이사회에서 미국 뉴욕증시 상장사인 데이터센터 냉각·공조(HVAC) 기업 모덱서스 지분 100%를 144억6천만 달러(약 19조200억원)에 전액 자체 현금으로 인수하기로 했습니다. 2017년 하만(80억 달러)의 1.8배로 삼성 역대 최대 M&A이며, 주당 인수가 267.35달러는 보도 전 종가 대비 87.5% 프리미엄입니다. 삼성은 지난해 인수한 플랙트그룹과 모덱서스를 묶어 연 19% 성장이 예상되는 AI 데이터센터 냉각 시장을 공략할 계획이며, 거래는 주주 승인과 각국 반독점 심사를 거쳐 내년 3분기 마무리될 전망입니다.",
+    "titleCard": {
+      "no": 1,
+      "ko": "삼성전자, 미 모덱서스에 19조원 베팅…AI인프라로 사업 확장(종합2보)",
+      "ultra": "Samsung Bets $14.5B on Modexus in AI Infrastructure Push",
+      "biz": "Samsung Electronics has agreed to acquire U.S.-based Modexus for KRW 19T (USD 14.5B), expanding its business into AI infrastructure.",
+      "note": "‘~에 베팅하다’는 bet on / make a big bet on이 헤드라인에서 그대로 통합니다. 19조원은 영어권 독자에게 익숙한 달러 기준($14.5B)을 함께 쓰면 규모가 바로 와닿습니다. ‘사업 확장’은 push / expansion into로 짧게 처리합니다."
+    },
+    "cards": [
+      {
+        "no": 2,
+        "ko": "삼성전자는 9일 임시 이사회를 열어 미국 데이터센터 냉각·공조 기업 모덱서스 지분 100%를 144억6천만 달러(약 19조200억원)에 인수하기로 결정했다.",
+        "ultra": "Samsung board OKs 100% buyout of Modexus for $14.46B.",
+        "biz": "At an extraordinary board meeting on December 9, Samsung Electronics approved the acquisition of a 100% stake in Modexus, a U.S. data center cooling and HVAC company, for USD 14.46B (about KRW 19.02T).",
+        "note": "‘임시 이사회’는 extraordinary / special board meeting, ‘지분 100%를 인수하다’는 acquire a 100% stake / acquire outright입니다. 금액은 원화와 달러를 병기하되 공시 기준 통화(달러)를 앞에 두는 것이 관례입니다.",
+        "alts": [
+          "approved a deal to buy all of Modexus",
+          "agreed to acquire Modexus outright",
+          "in an all-cash, 100% acquisition"
+        ]
+      },
+      {
+        "no": 3,
+        "ko": "이는 2017년 하만 인수(80억 달러)의 1.8배 규모로, 삼성전자 역대 최대 인수합병(M&A)이다.",
+        "ultra": "Biggest deal ever: 1.8x the Harman buy.",
+        "biz": "The deal is 1.8 times the size of its 2017 acquisition of Harman (USD 8B), making it the largest M&A transaction in Samsung's history.",
+        "note": "‘~의 1.8배 규모’는 1.8 times the size of ~로 씁니다. ‘역대 최대’는 the largest ~ in its history / its biggest deal ever이며, making it ~ 분사구문으로 결과를 자연스럽게 이어 붙였습니다.",
+        "alts": [
+          "its biggest-ever acquisition",
+          "dwarfing the USD 8B Harman deal",
+          "a record deal for the company"
+        ]
+      },
+      {
+        "no": 4,
+        "ko": "인수 대금은 전액 자체 보유 현금으로 조달하며, 양사 이사회는 만장일치로 거래를 승인했다.",
+        "ultra": "All-cash deal, unanimous board approval.",
+        "biz": "Samsung will fund the purchase entirely with cash on hand, and the boards of both companies unanimously approved the transaction.",
+        "note": "‘자체 현금으로 조달하다’는 fund with cash on hand / finance from existing cash입니다. ‘만장일치로 승인하다’는 unanimously approve로, 거래의 확실성을 강조할 때 자주 쓰는 공시 표현입니다.",
+        "alts": [
+          "an all-cash transaction",
+          "financed from its own cash reserves",
+          "won unanimous board approval"
+        ]
+      },
+      {
+        "no": 5,
+        "ko": "주당 인수가는 267.35달러로, 인수 보도 전인 4일 종가(142.59달러)보다 87.5% 높다.",
+        "ultra": "$267.35/share: 87.5% premium.",
+        "biz": "The offer price of USD 267.35 per share represents an 87.5% premium to Modexus's December 4 closing price of USD 142.59, before reports of the deal emerged.",
+        "note": "‘~보다 87.5% 높다’는 M&A에서는 an 87.5% premium to ~로 표현하는 것이 정석입니다. ‘보도 전’은 before reports of the deal emerged / its undisturbed price로 옮기면 전문적입니다.",
+        "alts": [
+          "an 87.5% premium over the undisturbed share price",
+          "valuing each share at USD 267.35",
+          "a hefty takeover premium"
+        ]
+      },
+      {
+        "no": 6,
+        "ko": "모덱서스의 데이터센터 매출은 2024 회계연도 2억9천만 달러에서 2026 회계연도 약 11억 달러로 2년 만에 4배 가까이 늘었다.",
+        "ultra": "Data center sales nearly 4x in two years.",
+        "biz": "Modexus's data center revenue nearly quadrupled in two years, from USD 290M in FY2024 to about USD 1.1B in FY2026.",
+        "note": "‘4배 가까이 늘다’는 nearly quadruple 한 단어로 압축됩니다. ‘A에서 B로’는 from A to B, 회계연도는 FY2024처럼 표기합니다. 성장률을 먼저, 숫자를 뒤에 두면 투자 문서다운 문장이 됩니다.",
+        "alts": [
+          "grew almost fourfold",
+          "surged to roughly USD 1.1B",
+          "a near fourfold increase"
+        ]
+      },
+      {
+        "no": 7,
+        "ko": "삼성전자는 데이터센터 공조 시장이 2030년까지 연평균 19% 성장해 590억 달러(약 78조원) 규모에 이를 것으로 내다봤다.",
+        "ultra": "Market seen growing 19% a year to $59B by 2030.",
+        "biz": "Samsung expects the data center HVAC market to grow at a compound annual rate of 19% through 2030, reaching USD 59B (about KRW 78T).",
+        "note": "‘연평균 ~% 성장’은 grow at a CAGR of ~% / compound annual rate of ~%입니다. ‘~규모에 이르다’는 reach / be worth로 처리하며, through 2030은 ‘2030년까지’의 표준 표현입니다.",
+        "alts": [
+          "a 19% CAGR through 2030",
+          "projected to hit USD 59B",
+          "expand to a USD 59B market"
+        ]
+      },
+      {
+        "no": 8,
+        "ko": "삼성전자는 지난해 인수한 플랙트그룹의 환기·공조 기술과 모덱서스의 칠러·액체냉각 기술을 결합할 계획이다.",
+        "ultra": "Combining FläktGroup and Modexus tech.",
+        "biz": "Samsung plans to combine the ventilation and HVAC technology of FläktGroup, which it acquired last year, with Modexus's chiller and liquid-cooling capabilities.",
+        "note": "‘A와 B를 결합하다’는 combine A with B입니다. 인수 기업 간 시너지를 설명할 때 technology보다 capabilities를 쓰면 역량 전반을 아우르는 비즈니스 톤이 됩니다.",
+        "alts": [
+          "create synergies between the two units",
+          "pair FläktGroup with Modexus",
+          "build a full-stack cooling portfolio"
+        ]
+      },
+      {
+        "no": 9,
+        "ko": "거래는 모덱서스 주주총회 승인과 각국 반독점 심사를 거쳐 내년 3분기 마무리될 예정이다.",
+        "ultra": "Closing expected in Q3 next year.",
+        "biz": "The transaction is expected to close in the third quarter of next year, subject to Modexus shareholder approval and antitrust reviews in each jurisdiction.",
+        "note": "‘거래가 마무리되다’는 close가 M&A 표준 동사입니다. ‘~를 거쳐’는 subject to ~로 처리하면 계약서·공시 문체가 됩니다. ‘각국’은 each jurisdiction이 법률 영어에 맞습니다.",
+        "alts": [
+          "pending regulatory approvals",
+          "is slated to close in Q3",
+          "subject to customary closing conditions"
+        ]
+      }
+    ],
+    "translation": [
+      "※ 저작권 보호를 위해 원문 전체를 옮기지 않고, 기사 핵심을 비즈니스 영어로 압축 정리한 요약 번역입니다. 원문은 아래 ‘원문 기사’ 링크에서 확인하세요.",
+      "Samsung Electronics will acquire Modexus, a U.S. data center cooling and HVAC company, for KRW 19T. At an extraordinary board meeting on December 9, Samsung approved the purchase of a 100% stake in the NYSE-listed company, founded in 1916 and headquartered in Wisconsin, for USD 14.46B (about KRW 19.02T).",
+      "The deal is 1.8 times the size of Samsung's 2017 acquisition of Harman (USD 8B), making it the largest M&A transaction in the company's history. Samsung will fund it entirely with cash on hand, and the boards of both companies approved it unanimously. The offer price of USD 267.35 per share represents an 87.5% premium to Modexus's December 4 close of USD 142.59, before reports of the deal surfaced; the stock closed at USD 204.57 on December 8.",
+      "Modexus operates 29 production, sales and service sites across 10 countries and is particularly strong in chillers. Its data center revenue nearly quadrupled in two years, from USD 290M in FY2024 to about USD 1.1B in FY2026, and its customers include major North American AI data center operators such as global hyperscalers.",
+      "Samsung expects the data center HVAC market to grow at a compound annual rate of 19% through 2030, reaching USD 59B (about KRW 78T). It plans to combine the ventilation and HVAC technology of FläktGroup, acquired last year for EUR 1.5B, with Modexus's chiller and liquid-cooling capabilities, building two pillars for its global HVAC business. 'The AI infrastructure market will continue to grow,' said Roh Tae-moon, head of Samsung's DX division.",
+      "The deal comes as Samsung's DX division has posted operating losses of KRW 800B for two consecutive quarters, even as the company earned KRW 107.4T in operating profit in the third quarter. Samsung held KRW 90.8T in cash and cash equivalents at the end of the third quarter, or KRW 214.8T including short-term financial instruments.",
+      "The transaction is expected to close in the third quarter of next year, subject to Modexus shareholder approval and antitrust reviews in each jurisdiction. After closing, Modexus will operate as an independent subsidiary, retaining its management team, Wisconsin headquarters and sites. Industry observers see the deal as confirming the growth potential of AI data center cooling and strengthening Korean companies' position in the North American HVAC market over the long term."
+    ],
+    "expressions": [
+      [
+        "1",
+        "~에 베팅하다",
+        "bet on (something) / make a big bet on (something)",
+        "The fund is making a big bet on AI infrastructure assets."
+      ],
+      [
+        "2",
+        "임시 이사회",
+        "extraordinary board meeting / special board meeting",
+        "The deal was approved at an extraordinary board meeting on Tuesday."
+      ],
+      [
+        "3",
+        "지분 100%를 인수하다",
+        "acquire a 100% stake / acquire (a company) outright",
+        "The private equity firm agreed to acquire the target outright."
+      ],
+      [
+        "4",
+        "인수합병",
+        "mergers and acquisitions (M&A)",
+        "M&A activity in the tech sector picked up sharply this quarter."
+      ],
+      [
+        "5",
+        "역대 최대",
+        "the largest in (its) history / record",
+        "It was the largest acquisition in the group's history."
+      ],
+      [
+        "6",
+        "~의 1.8배 규모",
+        "1.8 times the size of (something)",
+        "The new fund is 1.8 times the size of its predecessor."
+      ],
+      [
+        "7",
+        "자체 보유 현금으로 조달하다",
+        "fund with cash on hand / finance from existing cash",
+        "The buyer will fund the deal with cash on hand rather than new debt."
+      ],
+      [
+        "8",
+        "만장일치로 승인하다",
+        "unanimously approve",
+        "Shareholders unanimously approved the dividend proposal."
+      ],
+      [
+        "9",
+        "주당 인수가",
+        "offer price per share / per-share offer price",
+        "The per-share offer price values the company at USD 12B."
+      ],
+      [
+        "10",
+        "인수 프리미엄",
+        "takeover premium / acquisition premium",
+        "The bid carries a 40% takeover premium to the last closing price."
+      ],
+      [
+        "11",
+        "보도 전 주가",
+        "undisturbed share price",
+        "The premium is calculated against the undisturbed share price."
+      ],
+      [
+        "12",
+        "냉난방공조",
+        "HVAC (heating, ventilation and air conditioning)",
+        "Data center HVAC demand is rising with AI workloads."
+      ],
+      [
+        "13",
+        "액체냉각",
+        "liquid cooling",
+        "Liquid cooling is becoming standard for high-density GPU racks."
+      ],
+      [
+        "14",
+        "4배 가까이 늘다",
+        "nearly quadruple / grow almost fourfold",
+        "Recurring revenue nearly quadrupled over three years."
+      ],
+      [
+        "15",
+        "연평균 성장률",
+        "compound annual growth rate (CAGR)",
+        "The market is forecast to grow at a CAGR of 15% through 2030."
+      ],
+      [
+        "16",
+        "~와 결합하다",
+        "combine (something) with (something)",
+        "We plan to combine our distribution network with their product portfolio."
+      ],
+      [
+        "17",
+        "독립 자회사로 운영하다",
+        "operate as an independent subsidiary",
+        "The target will operate as an independent subsidiary after closing."
+      ],
+      [
+        "18",
+        "반독점 심사",
+        "antitrust review / regulatory review",
+        "The merger is still under antitrust review in the EU."
+      ],
+      [
+        "19",
+        "거래를 마무리하다",
+        "close a deal / complete a transaction",
+        "The parties expect to close the deal by mid-year."
+      ],
+      [
+        "20",
+        "~을 조건으로",
+        "subject to (something)",
+        "The acquisition is subject to shareholder approval."
+      ]
+    ]
+  },
+  {
     "id": "d20261209",
     "date": "2026-12-09",
     "dateLabel": "2026년 12월 9일 (수)",
