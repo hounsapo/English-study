@@ -4,6 +4,254 @@
  */
 window.ARTICLES = [
   {
+    "id": "d20261211",
+    "date": "2026-12-11",
+    "dateLabel": "2026년 12월 11일 (금)",
+    "title": "“반도체가 끌었다”…3분기 성장률 1.1%로 속보치 상회",
+    "outlet": "중앙이코노미뉴스 (JoongAng Economy News)",
+    "url": "https://www.joongangenews.com/news/articleView.html?idxno=569820",
+    "published": "2026년 12월 9일 09:01 (KST, 중앙이코노미뉴스 게재 기준)",
+    "field": "경제 · 거시경제/GDP·반도체",
+    "basis": "이번 실행에서도 네이버 ‘많이 본 뉴스’ 언론사별 랭킹 페이지는 권한 응답 시간 초과로 열리지 않았고, 네이트 랭킹 페이지도 robots.txt로 자동 접근이 막혀 언론사별 상위 5위 순위는 직접 확인하지 못했습니다(12/11 07시 KST경). 대신 WebSearch(extended)와 보도 범위로 판단했습니다. 12/10~11 아침 브리핑(뉴스웍스·리더경제·비즈니스포스트)의 1순위 경제 이슈는 미 연준 금리 인상이었지만 12/7에 이미 다뤄 제외했고, 코스피 반등(12/5 급락 기사와 연결)·LG엔솔 재가동(12/8)·삼성 M&A(12/10)도 최근 7일 안에 다룬 이슈라 뺐습니다. 남은 경제 이슈 가운데 ‘3분기 성장률 잠정치 1.1%, 명목 GDP 증가율 47년 만에 최고’가 12/9 이후 이투데이·데일리한국·인더스트리뉴스·파이낸스투데이 등에서 일제히 다뤄지고 12/10 주요 뉴스 브리핑(리더경제 10선 5번째, 아침 뉴스레터 3번째)에도 올라 가장 넓게 다뤄진 국내 거시경제 이슈로 봤습니다. 미국 쪽 많이 읽힌 뉴스와 겹치는 이슈는 아닙니다. 연합뉴스 원문·네이버 링크는 확인하지 못해 수치가 가장 자세한 중앙이코노미뉴스 기사로 연결했습니다. 정확한 클릭 수는 공개되지 않아 보도 범위로 대신 판단했습니다.",
+    "summary": "한국은행에 따르면 올해 3분기 실질 국내총생산(GDP)은 전기 대비 1.1% 성장해 10월 속보치(1.0%)보다 0.1%포인트 높아졌습니다. 반도체 제조용 장비를 중심으로 한 설비투자(4.6%)와 반도체 수출(2.9%)이 성장을 이끌었지만, 민간소비는 0.2% 줄어 7분기 만에 감소했습니다. 반도체 호황으로 명목 GDP는 1년 전보다 29.7% 늘어 1979년 2분기 이후 47년 만에 가장 높은 증가율을 기록했고, 총저축률(47.4%)도 1970년 통계 공표 이후 최고치를 경신했습니다.",
+    "titleCard": {
+      "no": 1,
+      "ko": "“반도체가 끌었다”…3분기 성장률 1.1%로 속보치 상회",
+      "ultra": "Chips Lift Korea's Q3 Growth to 1.1%, Beating Flash Estimate",
+      "biz": "Driven by semiconductors, Korea's third-quarter GDP growth was revised up to 1.1%, exceeding the advance estimate.",
+      "note": "‘~가 끌었다’는 driven by ~ / lifted by ~로 처리하면 성장 동력이 바로 드러납니다. ‘속보치’는 advance estimate / flash estimate, ‘상회하다’는 beat / exceed / be revised up from이 경제 기사 관용 표현입니다."
+    },
+    "cards": [
+      {
+        "no": 2,
+        "ko": "올해 3분기 실질 GDP는 전기 대비 1.1% 성장해, 10월 발표된 속보치(1.0%)보다 0.1%포인트 높아졌다.",
+        "ultra": "Q3 GDP +1.1% q/q, up 0.1pp from flash.",
+        "biz": "Korea's real GDP grew 1.1% quarter-on-quarter in the third quarter, revised up by 0.1 percentage points from the advance estimate of 1.0% released in October.",
+        "note": "‘전기 대비’는 quarter-on-quarter(q/q), ‘전년 동기 대비’는 year-on-year(y/y)로 구분합니다. ‘속보치보다 높아졌다’는 be revised up from the advance estimate가 통계 발표의 정석 표현이며, %포인트는 percentage points로 씁니다.",
+        "alts": [
+          "an upward revision of 0.1 percentage points",
+          "expanded 1.1% from the previous quarter",
+          "came in above the preliminary reading"
+        ]
+      },
+      {
+        "no": 3,
+        "ko": "설비투자는 반도체 제조용 장비 등 기계류를 중심으로 4.6% 늘었고, 건설투자도 토목 건설 위주로 1.2% 증가했다.",
+        "ultra": "Capex +4.6% on chip tools; construction +1.2%.",
+        "biz": "Facilities investment rose 4.6%, led by machinery such as semiconductor manufacturing equipment, while construction investment increased 1.2% on the back of civil engineering.",
+        "note": "‘설비투자’는 facilities investment / capital expenditure(capex), ‘~를 중심으로’는 led by ~ / driven by ~입니다. 두 번째 동인은 on the back of ~로 받아 같은 구조의 반복을 피했습니다.",
+        "alts": [
+          "capex jumped 4.6%",
+          "driven by chipmaking equipment",
+          "supported by civil engineering projects"
+        ]
+      },
+      {
+        "no": 4,
+        "ko": "수출은 반도체와 기계 및 장비 등을 중심으로 2.9% 늘었다.",
+        "ultra": "Exports +2.9%, chips in the lead.",
+        "biz": "Exports grew 2.9%, led by semiconductors as well as machinery and equipment.",
+        "note": "GDP 통계의 수출은 실질 기준이므로 grew / rose처럼 담백한 동사가 적절합니다. ‘A와 B 등을 중심으로’는 led by A as well as B로 주력 품목을 앞에 세웁니다.",
+        "alts": [
+          "outbound shipments rose 2.9%",
+          "chip exports remained the key driver",
+          "powered by semiconductor sales abroad"
+        ]
+      },
+      {
+        "no": 5,
+        "ko": "반면 민간소비는 자동차·가전 등 재화와 금융·음식 서비스가 모두 줄면서 0.2% 감소해, 7분기 만에 뒷걸음질쳤다.",
+        "ultra": "Consumption −0.2%, first drop in 7 quarters.",
+        "biz": "Private consumption, by contrast, fell 0.2% as spending on both goods such as cars and home appliances and services such as finance and dining declined, marking its first contraction in seven quarters.",
+        "note": "대조는 by contrast로 문장 안에 넣어 흐름을 끊지 않습니다. ‘7분기 만에 감소’는 its first contraction in seven quarters로, ‘뒷걸음질치다’의 뉘앙스를 contraction 한 단어로 살렸습니다.",
+        "alts": [
+          "consumer spending slipped 0.2%",
+          "ending six straight quarters of growth",
+          "household spending lost momentum"
+        ]
+      },
+      {
+        "no": 6,
+        "ko": "성장 기여도를 보면 내수가 1.0%포인트, 순수출이 0.1%포인트였다.",
+        "ultra": "Domestic demand added 1.0pp; net exports 0.1pp.",
+        "biz": "By contribution to growth, domestic demand added 1.0 percentage point and net exports 0.1 percentage point.",
+        "note": "‘성장 기여도’는 contribution to growth이며, ‘내수가 1.0%포인트 기여했다’는 domestic demand added / contributed 1.0 percentage point로 씁니다. 두 번째 항목은 동사를 생략(ellipsis)해 간결하게 처리했습니다.",
+        "alts": [
+          "domestic demand contributed 1.0 percentage point",
+          "net exports added a modest 0.1 point",
+          "growth was mainly domestically driven"
+        ]
+      },
+      {
+        "no": 7,
+        "ko": "명목 GDP는 1년 전보다 29.7% 늘어, 1979년 2분기(30.0%) 이후 47년 만에 가장 높은 증가율을 기록했다.",
+        "ultra": "Nominal GDP +29.7% y/y, highest in 47 years.",
+        "biz": "Nominal GDP rose 29.7% year-on-year, the fastest pace in 47 years, since the second quarter of 1979 (30.0%).",
+        "note": "‘~이후 가장 높은’은 the fastest pace since ~ / the highest since ~로 씁니다. ‘47년 만에’는 in 47 years를 붙여 기록의 무게를 강조했고, 비교 시점 수치는 괄호로 덧붙였습니다.",
+        "alts": [
+          "the strongest growth since 1979",
+          "a 47-year high",
+          "posted its steepest rise in nearly half a century"
+        ]
+      },
+      {
+        "no": 8,
+        "ko": "실질 국민총소득(GNI)은 전기 대비 3.8% 늘었고, 전년 동기 대비로는 18.7% 증가해 1987년 1분기 이후 가장 높았다.",
+        "ultra": "Real GNI +3.8% q/q, +18.7% y/y.",
+        "biz": "Real gross national income (GNI) grew 3.8% from the previous quarter and 18.7% from a year earlier, the highest annual rate since the first quarter of 1987.",
+        "note": "‘국민총소득’은 gross national income(GNI)로 처음에 풀어 쓰고 약어를 병기합니다. ‘전기 대비/전년 동기 대비’를 from the previous quarter / from a year earlier로 나란히 배치하면 읽기 쉽습니다.",
+        "alts": [
+          "real national income jumped 18.7% on the year",
+          "the strongest income growth since 1987",
+          "boosted by improved terms of trade"
+        ]
+      },
+      {
+        "no": 9,
+        "ko": "총저축률은 47.4%로 전기보다 1.8%포인트 올라, 1970년 통계 공표 이후 가장 높은 수준을 기록했다.",
+        "ultra": "Savings rate hits record 47.4%.",
+        "biz": "The gross savings rate rose 1.8 percentage points to 47.4%, the highest level since the data were first published in 1970.",
+        "note": "‘~포인트 올라 ~%를 기록했다’는 rose X percentage points to Y%의 순서가 표준입니다. ‘통계 공표 이후’는 since the data were first published / on record로 처리하면 됩니다.",
+        "alts": [
+          "a record-high savings rate",
+          "the highest on record",
+          "climbed to an all-time high of 47.4%"
+        ]
+      }
+    ],
+    "translation": [
+      "※ 저작권 보호를 위해 원문 전체를 옮기지 않고, 기사 핵심을 비즈니스 영어로 압축 정리한 요약 번역입니다. 원문은 아래 ‘원문 기사’ 링크에서 확인하세요.",
+      "Korea's economy grew faster than initially estimated in the third quarter, powered by semiconductors. According to the Bank of Korea's preliminary estimate released on December 9, real GDP expanded 1.1% quarter-on-quarter, revised up by 0.1 percentage points from the advance estimate of 1.0% published on October 27. Growth has now stayed positive for three consecutive quarters, following 1.8% in the first quarter and 0.6% in the second.",
+      "Investment drove the upward revision. Facilities investment rose 4.6%, led by machinery such as semiconductor manufacturing equipment, and construction investment increased 1.2% on the back of civil engineering, revised up by 0.6 and 0.5 percentage points respectively. Exports grew 2.9%, led by semiconductors, machinery and electrical equipment, while imports rose 3.2%.",
+      "Private consumption, by contrast, fell 0.2% as spending on goods such as cars and home appliances and on services such as finance and dining declined, ending six straight quarters of growth. Government consumption rose 1.8%. By contribution to growth, domestic demand added 1.0 percentage point and net exports 0.1 percentage point.",
+      "On the production side, manufacturing grew 2.6%, while services were flat. Electricity, gas and water supply rose 4.3%, construction 3.3%, and agriculture, forestry and fisheries 5.7%.",
+      "The chip boom showed up most clearly in nominal terms. Nominal GDP rose 3.9% from the previous quarter and 29.7% year-on-year, the fastest pace in 47 years, since the second quarter of 1979 (30.0%). The GDP deflator climbed 25.3% year-on-year as the export deflator surged 60.5%, and real trading gains widened from KRW 58.5T in the second quarter to KRW 75.1T.",
+      "Income and savings also hit milestones. Real gross national income grew 3.8% from the previous quarter and 18.7% from a year earlier, the highest annual rate since the first quarter of 1987. The gross savings rate rose 1.8 percentage points to 47.4%, the highest since the data were first published in 1970, while the gross domestic investment rate edged down 0.1 percentage point to 24.1%."
+    ],
+    "expressions": [
+      [
+        "1",
+        "~가 성장을 이끌다",
+        "drive growth / be driven by (something)",
+        "Growth was driven by strong demand for AI memory chips."
+      ],
+      [
+        "2",
+        "속보치",
+        "advance estimate / flash estimate",
+        "The advance estimate showed GDP growth of 1.0%."
+      ],
+      [
+        "3",
+        "잠정치",
+        "preliminary estimate",
+        "The preliminary estimate will be released next month."
+      ],
+      [
+        "4",
+        "상향 조정되다",
+        "be revised up / be revised upward",
+        "Third-quarter growth was revised up to 1.1%."
+      ],
+      [
+        "5",
+        "전기 대비",
+        "quarter-on-quarter (q/q)",
+        "Revenue rose 8% quarter-on-quarter."
+      ],
+      [
+        "6",
+        "전년 동기 대비",
+        "year-on-year (y/y) / from a year earlier",
+        "Operating profit doubled year-on-year."
+      ],
+      [
+        "7",
+        "%포인트",
+        "percentage point(s)",
+        "Margins improved by two percentage points."
+      ],
+      [
+        "8",
+        "설비투자",
+        "facilities investment / capital expenditure (capex)",
+        "The company plans to raise capex by 20% next year."
+      ],
+      [
+        "9",
+        "~를 중심으로",
+        "led by (something)",
+        "Gains were led by technology and financial stocks."
+      ],
+      [
+        "10",
+        "~에 힘입어",
+        "on the back of (something)",
+        "Shares rallied on the back of strong earnings."
+      ],
+      [
+        "11",
+        "민간소비",
+        "private consumption / consumer spending",
+        "Weak private consumption remains a drag on growth."
+      ],
+      [
+        "12",
+        "~만에 처음 감소하다",
+        "the first contraction in (period) / the first decline in (period)",
+        "Sales posted their first decline in three years."
+      ],
+      [
+        "13",
+        "성장 기여도",
+        "contribution to growth",
+        "Net exports made a small contribution to growth."
+      ],
+      [
+        "14",
+        "내수",
+        "domestic demand",
+        "The government is trying to bolster domestic demand."
+      ],
+      [
+        "15",
+        "순수출",
+        "net exports",
+        "Net exports added 0.1 percentage point to GDP."
+      ],
+      [
+        "16",
+        "명목 GDP",
+        "nominal GDP",
+        "Nominal GDP rose sharply as export prices jumped."
+      ],
+      [
+        "17",
+        "~년 만에 최고",
+        "the highest in (number) years / a (number)-year high",
+        "Inflation hit a 15-year high last month."
+      ],
+      [
+        "18",
+        "국민총소득",
+        "gross national income (GNI)",
+        "Rising GNI reflects higher income from overseas investments."
+      ],
+      [
+        "19",
+        "교역조건 / 실질 무역 손익",
+        "terms of trade / real trading gains",
+        "Improved terms of trade boosted real income."
+      ],
+      [
+        "20",
+        "통계 공표 이후 최고",
+        "the highest on record / the highest since records began",
+        "The savings rate reached the highest level on record."
+      ]
+    ]
+  },
+  {
     "id": "d20261210",
     "date": "2026-12-10",
     "dateLabel": "2026년 12월 10일 (목)",
