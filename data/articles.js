@@ -4,6 +4,254 @@
  */
 window.ARTICLES = [
   {
+    "id": "d20261212",
+    "date": "2026-12-12",
+    "dateLabel": "2026년 12월 12일 (토)",
+    "title": "‘검은 금요일’ 코스피, 5% 넘게 급락해 5000대까지 밀려",
+    "outlet": "서울신문 (Seoul Shinmun)",
+    "url": "https://seoul.co.kr/news/economy/2026/12/11/20261211500223",
+    "published": "2026년 12월 11일 16:24 (KST, 서울신문 게재 기준)",
+    "field": "경제 · 금융/증시 · AI 인프라 투자",
+    "basis": "이번 실행에서도 네이버 ‘많이 본 뉴스’ 언론사별 랭킹 페이지는 권한 응답 시간 초과로 열리지 않았고, 네이트 랭킹 페이지도 robots.txt로 자동 접근이 막혀 언론사별 상위 5위 순위는 직접 확인하지 못했습니다(12/12 07시 KST경). 대신 WebSearch(extended)와 보도 범위로 판단했습니다. 12/11 ‘엔스케일 쇼크에 코스피 5%대 급락, 장 초반 매도 사이드카’는 서울신문·비즈니스워치·뉴데일리·전자신문·조세금융신문 등 거의 모든 경제 매체가 장중·마감 기사를 잇달아 냈고, 네이트 뉴스에도 같은 이슈 기사가 올라 12/11 가장 넓게 다뤄진 경제 이슈로 봤습니다. 미국 쪽에서도 연준 금리 인상 뒤 다우 3.1%·S&P 500 2.9% 급락과 엔비디아(-5.5%)·AI 데이터센터 자금 우려가 Yahoo Finance(Zacks)·Reuters 등 12/11 시장 톱뉴스여서 한·미 공통 화제로 판단했습니다. 12/5 기사(오픈AI 매출 정체 보도발 급락)와 시장은 같지만, 이번은 엔스케일 데이터센터 공사 중단과 연준 추가 긴축 신호가 겹친 별개 이슈이고, 12/7 연준 기사는 인상 ‘전망’이었습니다. 연합뉴스 원문·네이버 링크는 확인하지 못해 마감 수치가 담긴 서울신문 기사로 연결했습니다. 정확한 클릭 수는 공개되지 않아 보도 범위로 대신 판단했습니다.",
+    "summary": "11일 코스피는 286.77포인트(5.36%) 내린 5,064.32로 마감해, 지난주 금요일(4일, -5.01%)에 이어 2주 연속 ‘검은 금요일’을 맞았습니다. 엔비디아 관련 불확실성과 엔스케일 등 네오클라우드 업체의 자금 조달 난항이 전해지며 개장 7분 만에 매도 사이드카가 발동됐고, 외국인이 2조 6,909억원을 순매도한 가운데 삼성전자(-5.89%)와 SK하이닉스(-8.12%)가 크게 떨어졌습니다. 미국 연준의 내년 추가 금리 인상 시사도 부담으로 작용해, 시장에서는 투자 심리 회복에 시간이 걸릴 것이라는 분석이 나옵니다.",
+    "titleCard": {
+      "no": 1,
+      "ko": "‘검은 금요일’ 코스피, 5% 넘게 급락해 5000대까지 밀려",
+      "ultra": "'Black Friday' Again: KOSPI Plunges Over 5% to the 5,000s",
+      "biz": "In another 'Black Friday' sell-off, the KOSPI plunged more than 5%, sliding into the 5,000 range.",
+      "note": "‘급락하다’는 plunge / tumble / slump, ‘~까지 밀리다’는 slide into / fall to가 증시 기사 관용 표현입니다. 2주 연속이라는 맥락을 살려 another ‘Black Friday’ sell-off로 받으면 헤드라인의 무게가 그대로 전달됩니다."
+    },
+    "cards": [
+      {
+        "no": 2,
+        "ko": "코스피가 11일 외국인 매도세의 영향으로 5% 넘게 급락하며 5000대까지 하락했다.",
+        "ultra": "KOSPI −5%+ on foreign selling.",
+        "biz": "The KOSPI tumbled more than 5% on December 11 amid heavy foreign selling, falling into the 5,000 range.",
+        "note": "‘~의 영향으로’는 amid ~ / on ~ / weighed down by ~로 처리해 원인을 짧게 붙입니다. ‘매도세’는 selling pressure / selling로, heavy를 더하면 강도가 살아납니다.",
+        "alts": [
+          "weighed down by foreign selling",
+          "as foreign investors dumped shares",
+          "sank below the 5,100 mark"
+        ]
+      },
+      {
+        "no": 3,
+        "ko": "이날 코스피는 전 거래일 대비 286.77포인트(5.36%) 내린 5064.32로 정규장을 마감했다.",
+        "ultra": "Closed at 5,064.32, down 286.77 pts (5.36%).",
+        "biz": "The index ended the regular session at 5,064.32, down 286.77 points, or 5.36%, from the previous trading day.",
+        "note": "‘~로 마감하다’는 close at / end at, ‘정규장’은 the regular session입니다. 포인트와 등락률을 함께 쓸 때는 down X points, or Y%가 통신사 기사의 표준 구문입니다.",
+        "alts": [
+          "closed 5.36% lower at 5,064.32",
+          "shed 286.77 points",
+          "finished the session at 5,064.32"
+        ]
+      },
+      {
+        "no": 4,
+        "ko": "지난주 금요일인 4일 5.01% 하락한 데 이어 2주 연속으로 ‘검은 금요일’이 이어졌다.",
+        "ultra": "Second straight 'Black Friday' after a 5.01% drop on Dec 4.",
+        "biz": "Following a 5.01% drop last Friday, December 4, the market suffered a 'Black Friday' for the second consecutive week.",
+        "note": "‘~에 이어’는 following ~ / on the heels of ~, ‘2주 연속’은 for the second consecutive week / for a second straight week로 씁니다. 반복되는 충격을 suffer로 받아 투자자 입장의 부담을 드러냈습니다.",
+        "alts": [
+          "on the heels of a 5.01% slide",
+          "for a second straight week",
+          "back-to-back Black Fridays"
+        ]
+      },
+      {
+        "no": 5,
+        "ko": "오전 9시 7분에는 유가증권시장에서 매도 사이드카도 발동됐다.",
+        "ultra": "Sell-side sidecar triggered at 9:07 a.m.",
+        "biz": "A sell-side 'sidecar' was triggered on the main board at 9:07 a.m., temporarily halting program selling.",
+        "note": "‘사이드카’는 프로그램 매매를 5분간 멈추는 장치라 영어권 독자를 위해 temporarily halting program selling을 덧붙였습니다. ‘발동되다’는 be triggered / be activated, ‘유가증권시장’은 the main board / the KOSPI market입니다.",
+        "alts": [
+          "a trading curb was activated",
+          "program sell orders were suspended for five minutes",
+          "triggered a circuit-breaker-style sidecar"
+        ]
+      },
+      {
+        "no": 6,
+        "ko": "외국인은 이날 유가증권시장에서 2조 6909억원을 순매도했다.",
+        "ultra": "Foreigners net sold KRW 2.69T.",
+        "biz": "Foreign investors were net sellers of KRW 2.69 trillion worth of shares on the main board.",
+        "note": "‘순매도하다’는 net sell / be net sellers of가 정석입니다. 2조 6,909억원은 KRW 2.69 trillion(KRW 2.69T)으로 조 단위를 trillion에 맞춰 소수점으로 옮깁니다.",
+        "alts": [
+          "dumped a net KRW 2.69 trillion",
+          "posted net sales of KRW 2.69T",
+          "foreign outflows reached KRW 2.69 trillion"
+        ]
+      },
+      {
+        "no": 7,
+        "ko": "반도체 대장주인 삼성전자(-5.89%), SK하이닉스(-8.12%)가 낙폭이 컸다.",
+        "ultra": "Chip leaders hit: Samsung −5.89%, SK hynix −8.12%.",
+        "biz": "Chip bellwethers led the decline, with Samsung Electronics down 5.89% and SK hynix down 8.12%.",
+        "note": "‘대장주’는 bellwether / market heavyweight, ‘낙폭이 컸다’는 led the decline / bore the brunt of the sell-off로 옮기면 자연스럽습니다. 개별 종목 등락은 with A down X%로 이어 붙입니다.",
+        "alts": [
+          "bore the brunt of the sell-off",
+          "semiconductor heavyweights",
+          "posted the steepest losses"
+        ]
+      },
+      {
+        "no": 8,
+        "ko": "엔비디아 관련 불확실성이 이어지고 엔스케일 등 네오클라우드 업체의 자금 조달 난항이 전해진 영향으로 분석된다.",
+        "ultra": "Driven by Nvidia uncertainty, neocloud funding woes.",
+        "biz": "Analysts attributed the sell-off to lingering uncertainty around Nvidia and reports that neocloud providers such as Nscale are struggling to secure financing.",
+        "note": "‘~의 영향으로 분석된다’는 analysts attributed A to B 구문이 깔끔합니다. ‘자금 조달 난항’은 struggle to secure financing / funding difficulties로, 기업 자금 문제를 말할 때 자주 쓰입니다.",
+        "alts": [
+          "funding difficulties at neocloud firms",
+          "persistent Nvidia-related uncertainty",
+          "AI infrastructure financing concerns"
+        ]
+      },
+      {
+        "no": 9,
+        "ko": "이런 상황에서 내년 미국의 추가 금리 인상 시사는 부담 요인으로 작용하고 있다.",
+        "ultra": "Fed's signal of more 2027 hikes adds pressure.",
+        "biz": "Against this backdrop, the US Federal Reserve's signal of further rate hikes next year is weighing on sentiment.",
+        "note": "‘이런 상황에서’는 against this backdrop, ‘부담 요인으로 작용하다’는 weigh on ~ / act as a drag on ~입니다. ‘시사’는 signal / hint로 옮겨 정책 신호의 뉘앙스를 살렸습니다.",
+        "alts": [
+          "acting as a drag on the market",
+          "hints of additional tightening",
+          "the prospect of more rate increases"
+        ]
+      }
+    ],
+    "translation": [
+      "※ 저작권 보호를 위해 원문 전체를 옮기지 않고, 기사 핵심을 비즈니스 영어로 압축 정리한 요약 번역입니다. 원문은 아래 ‘원문 기사’ 링크에서 확인하세요.",
+      "The KOSPI plunged more than 5% on December 11, sliding into the 5,000 range as foreign investors sold heavily. According to the Korea Exchange, the index closed the regular session at 5,064.32, down 286.77 points, or 5.36%, from the previous trading day.",
+      "The slump marked a second consecutive 'Black Friday' for Korean equities, following a 5.01% drop the previous Friday, December 4. The index opened 211.33 points, or 3.95%, lower at 5,139.76 and extended its losses from there.",
+      "Just seven minutes into trading, at 9:07 a.m., a sell-side sidecar was triggered on the main board, temporarily halting program selling. Foreign investors were net sellers of KRW 2.69 trillion worth of shares on the day.",
+      "Chip bellwethers bore the brunt of the sell-off: Samsung Electronics fell 5.89% and SK hynix dropped 8.12%. The rout followed a sharp overnight sell-off on Wall Street, where the Dow Jones Industrial Average fell 3.13%, the S&P 500 2.91% and the Nasdaq Composite 3.03%, while the Philadelphia Semiconductor Index tumbled 4.69%.",
+      "Analysts attributed the decline to lingering uncertainty around Nvidia and reports that neocloud providers such as Nscale are struggling to secure financing. As risk in the AI investment cycle shifts toward funding, one analyst at NH Investment & Securities said investor sentiment will need time to recover.",
+      "Against this backdrop, the US Federal Reserve's signal of further rate hikes next year is adding to the pressure on the market."
+    ],
+    "expressions": [
+      [
+        "1",
+        "급락하다",
+        "plunge / tumble",
+        "Bank shares plunged after the earnings warning."
+      ],
+      [
+        "2",
+        "~까지 밀리다",
+        "slide to (level) / fall into (range)",
+        "The index slid to its lowest level in three months."
+      ],
+      [
+        "3",
+        "매도세",
+        "selling pressure",
+        "Selling pressure intensified in the afternoon session."
+      ],
+      [
+        "4",
+        "~로 마감하다",
+        "close at (level) / end at (level)",
+        "The KOSPI closed at 5,064.32."
+      ],
+      [
+        "5",
+        "전 거래일 대비",
+        "from the previous trading day / from the previous session",
+        "The stock rose 3% from the previous trading day."
+      ],
+      [
+        "6",
+        "정규장",
+        "the regular session",
+        "Volume was light during the regular session."
+      ],
+      [
+        "7",
+        "2주 연속",
+        "for the second consecutive week / for a second straight week",
+        "Foreign investors were net sellers for a second straight week."
+      ],
+      [
+        "8",
+        "~에 이어",
+        "following (something) / on the heels of (something)",
+        "The sell-off came on the heels of a sharp drop on Wall Street."
+      ],
+      [
+        "9",
+        "발동되다",
+        "be triggered / be activated",
+        "A circuit breaker was triggered after the index fell 8%."
+      ],
+      [
+        "10",
+        "프로그램 매매",
+        "program trading",
+        "Program trading was halted for five minutes."
+      ],
+      [
+        "11",
+        "순매도하다",
+        "net sell / be net sellers of (something)",
+        "Institutions were net sellers of KRW 500 billion in chip stocks."
+      ],
+      [
+        "12",
+        "대장주",
+        "bellwether / market heavyweight",
+        "Investors watch the chip bellwether for clues on demand."
+      ],
+      [
+        "13",
+        "낙폭이 크다",
+        "bear the brunt of (something) / post the steepest losses",
+        "Tech stocks bore the brunt of the sell-off."
+      ],
+      [
+        "14",
+        "~탓으로 분석하다",
+        "attribute (something) to (something)",
+        "Analysts attributed the decline to rising bond yields."
+      ],
+      [
+        "15",
+        "자금 조달 난항",
+        "funding difficulties / struggle to secure financing",
+        "The developer is struggling to secure financing for the project."
+      ],
+      [
+        "16",
+        "불확실성",
+        "uncertainty",
+        "Policy uncertainty is keeping investors on the sidelines."
+      ],
+      [
+        "17",
+        "이런 상황에서",
+        "against this backdrop",
+        "Against this backdrop, the company cut its guidance."
+      ],
+      [
+        "18",
+        "부담 요인으로 작용하다",
+        "weigh on (something) / act as a drag on (something)",
+        "Higher rates continue to weigh on valuations."
+      ],
+      [
+        "19",
+        "추가 금리 인상",
+        "further rate hikes / additional tightening",
+        "The Fed signaled further rate hikes next year."
+      ],
+      [
+        "20",
+        "투자 심리 회복",
+        "a recovery in investor sentiment",
+        "A recovery in investor sentiment may take several weeks."
+      ]
+    ]
+  },
+  {
     "id": "d20261211",
     "date": "2026-12-11",
     "dateLabel": "2026년 12월 11일 (금)",
