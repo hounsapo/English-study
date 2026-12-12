@@ -4,6 +4,254 @@
  */
 window.ARTICLES = [
   {
+    "id": "d20261213",
+    "date": "2026-12-13",
+    "dateLabel": "2026년 12월 13일 (일)",
+    "title": "네타냐후 퇴진에 국제유가 6% 급락…이란 긴장 완화 기대 확산",
+    "outlet": "데일리안 (Dailian, 연합뉴스 인용)",
+    "url": "https://www.dailian.co.kr/news/view/1726547/%EB%84%A4%ED%83%80%EB%83%90%ED%9B%84-%ED%87%B4%EC%A7%84-%EA%B5%AD%EC%A0%9C%EC%9C%A0-6-%EA%B8%89%EB%9D%BD%EC%9D%B4%EB%9E%80-%EA%B8%B4-2026",
+    "published": "2026년 12월 12일 10:39 (KST, 데일리안 게재 기준)",
+    "field": "경제 · 원자재/국제유가 · 지정학",
+    "basis": "이번 실행에서도 네이버 ‘많이 본 뉴스’ 언론사별 랭킹 페이지는 권한 응답 시간 초과로 열리지 않았고, 네이트 랭킹 페이지도 robots.txt로 자동 접근이 막혀 언론사별 상위 5위 순위는 직접 확인하지 못했습니다(12/13 07시 KST경). 대신 WebSearch(extended)와 보도 범위로 판단했습니다. 12/12 ‘국제유가 6% 급락, 4개월 만에 최저’는 한국경제·데일리안(연합뉴스 인용)·이데일리 등 경제 매체가 일제히 다뤘고, 네이트 뉴스에도 ‘뉴욕증시 혼조…국제유가 6% 급락해 4개월 만에 최저’ 기사가 올라 주말 가장 넓게 다뤄진 경제 이슈로 봤습니다. 미국 쪽에서도 FT(‘Oil tumbles to four-month low on Iran peace hopes’)·Investor’s Business Daily 등 12/11 시장 톱뉴스였고, 같은 날 Yahoo News 톱 기사에 가디 아이젠코트 이스라엘 신임 총리 취임이 올라 한·미 공통 화제로 판단했습니다. 최근 7일 기사(코스피 급락·3분기 GDP·삼성 M&A·테슬라-스페이스X·LG엔솔·연준·美 고용)와 겹치지 않습니다. 연합뉴스 원문·네이버 링크는 확인하지 못해 연합뉴스를 인용한 데일리안 기사로 연결했습니다. 정확한 클릭 수는 공개되지 않아 보도 범위로 대신 판단했습니다.",
+    "summary": "11일(현지시간) 런던 ICE 선물거래소의 2월물 브렌트유는 전장보다 6.00% 내린 배럴당 84.77달러, 뉴욕상업거래소(NYMEX)의 1월물 서부텍사스산원유(WTI)는 5.75% 내린 77.20달러로 마감해 각각 8월 7일, 8월 5일 이후 최저치를 기록했습니다. 미 하원이 의회 승인 없는 대(對)이란 군사행동을 제한하는 결의안을 통과시키고, 베냐민 네타냐후 총리가 물러나 가디 아이젠코트가 새 총리에 오른 것이 중동 긴장 완화 기대를 키웠다는 분석입니다. 시장은 신중한 성향의 아이젠코트 총리가 미국과의 마찰을 줄이고 이란과의 확전 및 에너지 시설 공격 위험을 낮출 것으로 보고 있습니다.",
+    "titleCard": {
+      "no": 1,
+      "ko": "네타냐후 퇴진에 국제유가 6% 급락…이란 긴장 완화 기대 확산",
+      "ultra": "Oil Plunges 6% as Netanyahu Exits, Iran Tensions Seen Easing",
+      "biz": "Oil prices plunged 6% after Benjamin Netanyahu stepped down, fueling hopes for easing tensions with Iran.",
+      "note": "‘~에 급락’은 원인을 as / after로 붙이면 헤드라인 리듬이 삽니다. ‘기대 확산’은 fueling hopes for ~ / raising hopes of ~가 시장 기사 관용 표현이며, ‘긴장 완화’는 easing tensions / de-escalation으로 옮깁니다."
+    },
+    "cards": [
+      {
+        "no": 2,
+        "ko": "11일(현지시간) 런던 ICE 선물거래소에서 2월물 브렌트유는 전장보다 6.00% 내린 배럴당 84.77달러에 마감했다.",
+        "ultra": "Brent (Feb) −6.00% to $84.77/bbl.",
+        "biz": "On December 11, February Brent crude futures on ICE Futures Europe settled 6.00% lower at $84.77 a barrel.",
+        "note": "원유 선물 종가는 close보다 settle(정산가)을 즐겨 씁니다. ‘전장보다 X% 내린’은 X% lower / down X%로, ‘배럴당’은 a barrel / per barrel입니다.",
+        "alts": [
+          "Brent settled down 6.00% at $84.77 per barrel",
+          "the global benchmark fell 6.00%",
+          "front-month Brent futures"
+        ]
+      },
+      {
+        "no": 3,
+        "ko": "뉴욕상업거래소(NYMEX)에서 1월물 서부텍사스산원유(WTI)는 5.75% 하락한 배럴당 77.20달러에 거래를 마쳤다.",
+        "ultra": "WTI (Jan) −5.75% to $77.20.",
+        "biz": "January West Texas Intermediate (WTI) crude on the NYMEX fell 5.75% to settle at $77.20 a barrel.",
+        "note": "‘거래를 마치다’는 settle at / end the session at로 앞 문장과 동사를 바꿔 반복을 피했습니다. WTI는 처음 나올 때 풀네임과 약어를 함께 쓰는 것이 비즈니스 문서의 관례입니다.",
+        "alts": [
+          "the US benchmark shed 5.75%",
+          "ended the session at $77.20",
+          "US crude futures"
+        ]
+      },
+      {
+        "no": 4,
+        "ko": "브렌트유는 8월 7일, WTI는 8월 5일 이후 약 4개월 만의 최저치다.",
+        "ultra": "Lowest since early August — a four-month low.",
+        "biz": "Both benchmarks hit four-month lows, with Brent at its weakest since August 7 and WTI since August 5.",
+        "note": "‘~이후 최저치’는 the lowest since ~ / its weakest level since ~, ‘4개월 만의 최저’는 a four-month low로 하이픈 복합형용사를 씁니다. 두 유종을 both benchmarks로 묶으면 문장이 간결해집니다.",
+        "alts": [
+          "the lowest level since early August",
+          "hit a four-month low",
+          "marked their weakest close in four months"
+        ]
+      },
+      {
+        "no": 5,
+        "ko": "미 하원은 의회 승인 없는 대(對)이란 군사행동을 제한하는 결의안을 통과시켰다.",
+        "ultra": "US House curbs Iran military action without Congress.",
+        "biz": "The US House of Representatives passed a resolution restricting military action against Iran without congressional approval.",
+        "note": "‘결의안을 통과시키다’는 pass a resolution, ‘~을 제한하는’은 restricting / curbing으로 분사구를 붙입니다. ‘의회 승인 없이’는 without congressional approval / authorization이 정형 표현입니다.",
+        "alts": [
+          "a war powers resolution on Iran",
+          "limit the president's ability to strike Iran",
+          "without authorization from Congress"
+        ]
+      },
+      {
+        "no": 6,
+        "ko": "베냐민 네타냐후 이스라엘 총리가 물러나고 가디 아이젠코트가 새 총리에 오른 점도 유가 하락을 부추겼다.",
+        "ultra": "Netanyahu out, Eisenkot in — adds to oil's slide.",
+        "biz": "Oil's slide was compounded by Benjamin Netanyahu's departure as Israel's prime minister and Gadi Eisenkot's appointment as his successor.",
+        "note": "‘~을 부추기다’는 add to ~ / compound ~로, 이미 진행 중인 하락에 힘을 보탰다는 뉘앙스를 줍니다. ‘물러나다’는 step down / depart, ‘~에 오르다’는 take office / succeed입니다.",
+        "alts": [
+          "added to downward pressure on prices",
+          "Netanyahu stepped down",
+          "Eisenkot took office as prime minister"
+        ]
+      },
+      {
+        "no": 7,
+        "ko": "시장은 신중한 성향의 아이젠코트 총리가 미국과의 공개적인 마찰을 줄일 것으로 기대하고 있다.",
+        "ultra": "Markets expect less US friction under cautious Eisenkot.",
+        "biz": "Markets expect the more cautious Eisenkot to reduce public friction with Washington.",
+        "note": "‘신중한 성향의’는 cautious / measured로 형용사 하나에 담습니다. 국가 대신 수도(Washington)로 정부를 가리키는 것은 영어 기사의 대표적 환유 표현입니다.",
+        "alts": [
+          "ease open tensions with the US",
+          "a more measured approach",
+          "investors are betting that ~"
+        ]
+      },
+      {
+        "no": 8,
+        "ko": "이에 따라 이란과의 확전 가능성과 에너지 인프라 공격 위험이 낮아질 것이라는 기대가 확산됐다.",
+        "ultra": "Lower risk of Iran escalation, energy-site attacks.",
+        "biz": "That raised hopes of a lower risk of escalation with Iran and of attacks on energy infrastructure.",
+        "note": "‘확전’은 escalation, ‘에너지 인프라 공격’은 attacks on energy infrastructure입니다. 유가에 붙는 지정학 프리미엄이 줄어드는 상황은 geopolitical risk premium이 빠진다(unwind)고도 표현합니다.",
+        "alts": [
+          "reduced the geopolitical risk premium",
+          "de-escalation hopes",
+          "threats to energy facilities"
+        ]
+      },
+      {
+        "no": 9,
+        "ko": "네타냐후는 포기하지 않고 야당에서 정치 활동을 이어가겠다고 밝혔다.",
+        "ultra": "Netanyahu vows to fight on from opposition.",
+        "biz": "Netanyahu said he would not give up and would continue his political career from the opposition.",
+        "note": "‘포기하지 않다’는 not give up / vow to fight on, ‘야당에서’는 from the opposition입니다. 남은 불확실성을 짚을 때 이런 문장을 리스크 요인(lingering political uncertainty)으로 정리하면 보고서 톤이 됩니다.",
+        "alts": [
+          "vowed to fight on",
+          "stay active in politics as opposition leader",
+          "lingering political uncertainty"
+        ]
+      }
+    ],
+    "translation": [
+      "※ 저작권 보호를 위해 원문 전체를 옮기지 않고, 기사 핵심을 비즈니스 영어로 압축 정리한 요약 번역입니다. 원문은 아래 ‘원문 기사’ 링크에서 확인하세요.",
+      "International oil prices plunged about 6% on December 11 as hopes grew that tensions surrounding Iran would ease following a leadership change in Israel.",
+      "February Brent crude futures on ICE Futures Europe in London settled 6.00% lower at $84.77 a barrel, while January West Texas Intermediate (WTI) on the New York Mercantile Exchange fell 5.75% to $77.20 a barrel.",
+      "Both benchmarks hit four-month lows: Brent closed at its weakest level since August 7 and WTI at its lowest since August 5.",
+      "Two political developments drove the sell-off. The US House of Representatives passed a resolution restricting military action against Iran without congressional approval, and Benjamin Netanyahu stepped down as Israeli prime minister, with Gadi Eisenkot taking office as his successor.",
+      "Markets expect the more cautious Eisenkot to reduce public friction with Washington, lowering the risk of escalation with Iran and of attacks on energy infrastructure.",
+      "Netanyahu, however, said he would not give up and would continue his political activity from the opposition, and updated his profile on X to describe himself as the Likud leader and 'next Israeli prime minister.'"
+    ],
+    "expressions": [
+      [
+        "1",
+        "급락하다",
+        "plunge / tumble",
+        "Oil prices plunged after the ceasefire announcement."
+      ],
+      [
+        "2",
+        "국제유가",
+        "international oil prices / global crude prices",
+        "Global crude prices have fallen for three straight sessions."
+      ],
+      [
+        "3",
+        "~에 마감하다(원유 선물)",
+        "settle at (price)",
+        "Brent settled at $84.77 a barrel."
+      ],
+      [
+        "4",
+        "전장보다",
+        "from the previous session / from the prior settlement",
+        "WTI fell 5.75% from the previous session."
+      ],
+      [
+        "5",
+        "배럴당",
+        "a barrel / per barrel",
+        "The company's breakeven cost is $45 per barrel."
+      ],
+      [
+        "6",
+        "~월물",
+        "(month) contract / for (month) delivery",
+        "The February contract led the decline."
+      ],
+      [
+        "7",
+        "~이후 최저치",
+        "the lowest since (date) / its weakest level since (date)",
+        "The yield fell to its lowest since August."
+      ],
+      [
+        "8",
+        "4개월 만의 최저",
+        "a four-month low",
+        "Copper hit a four-month low on demand concerns."
+      ],
+      [
+        "9",
+        "긴장 완화",
+        "easing tensions / de-escalation",
+        "Easing tensions in the Middle East weighed on energy stocks."
+      ],
+      [
+        "10",
+        "기대가 확산되다",
+        "hopes grow / raise hopes of (something)",
+        "The data raised hopes of a soft landing."
+      ],
+      [
+        "11",
+        "결의안을 통과시키다",
+        "pass a resolution",
+        "The board passed a resolution approving the buyback."
+      ],
+      [
+        "12",
+        "의회 승인 없이",
+        "without congressional approval / without congressional authorization",
+        "The tariff cannot be extended without congressional approval."
+      ],
+      [
+        "13",
+        "군사행동을 제한하다",
+        "restrict military action / curb military action",
+        "Investors welcomed the move to restrict military action in the region."
+      ],
+      [
+        "14",
+        "물러나다(퇴진)",
+        "step down / resign",
+        "The CEO stepped down after the accounting scandal."
+      ],
+      [
+        "15",
+        "~을 부추기다",
+        "add to (something) / compound (something)",
+        "Weak earnings added to the selling pressure."
+      ],
+      [
+        "16",
+        "신중한 성향의",
+        "cautious / measured",
+        "The new CFO is known for a measured approach to capital spending."
+      ],
+      [
+        "17",
+        "마찰을 줄이다",
+        "reduce friction / ease friction",
+        "The deal is expected to reduce friction between the two partners."
+      ],
+      [
+        "18",
+        "확전",
+        "escalation",
+        "Markets are pricing in a lower risk of escalation."
+      ],
+      [
+        "19",
+        "지정학적 리스크 프리미엄",
+        "geopolitical risk premium",
+        "The geopolitical risk premium in oil has largely unwound."
+      ],
+      [
+        "20",
+        "에너지 인프라",
+        "energy infrastructure",
+        "Insurers raised premiums on energy infrastructure in the Gulf."
+      ]
+    ]
+  },
+  {
     "id": "d20261212",
     "date": "2026-12-12",
     "dateLabel": "2026년 12월 12일 (토)",
