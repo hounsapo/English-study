@@ -4,6 +4,254 @@
  */
 window.ARTICLES = [
   {
+    "id": "d20261214",
+    "date": "2026-12-14",
+    "dateLabel": "2026년 12월 14일 (월)",
+    "title": "오픈AI, 매출 부진 속 내년 상반기 상장 추진…관련업계에 통지",
+    "outlet": "연합뉴스 (Yonhap News)",
+    "url": "https://www.koreancenter.or.kr/news/articleView.html?idxno=1453340",
+    "published": "2026년 12월 13일 08:04 (KST, 연합뉴스 한민족센터 게재 기준)",
+    "field": "경제 · 기업/IPO · AI 산업",
+    "basis": "이번 실행에서도 네이버 ‘많이 본 뉴스’ 언론사별 랭킹 페이지는 권한 응답 시간 초과로 열리지 않았고, 네이트 랭킹 페이지도 robots.txt로 자동 접근이 막혀 언론사별 상위 5위 순위는 직접 확인하지 못했습니다(12/14 07시 KST경). 대신 WebSearch(extended)와 보도 범위로 판단했습니다. ‘오픈AI 내년 상반기 상장 추진’ 연합뉴스 기사(샌프란시스코 권영전 특파원)는 미주한국일보·글로벌경제신문·뉴스통 등에 전재됐고, 뉴데일리(‘1700조원 몸값’)와 네이트 뉴스에도 관련 기사가 잇따랐으며, 메트로신문 12월 14일자 한줄 뉴스 자본시장 1번 이슈로 올라 주말 경제 이슈 중 가장 넓게 다뤄진 기업 뉴스로 봤습니다. 미국 쪽에서도 Business Insider 단독 보도를 Stock Analysis·Seoul Economic Daily 영문판 등이 받아 12/11~12 시장 화제였고, 앤트로픽 상장 흥행과 맞물려 한·미 공통 화제로 판단했습니다. 최근 7일 기사(국제유가·코스피 급락·3분기 GDP·삼성 M&A·테슬라-스페이스X·LG엔솔·연준)와 겹치지 않습니다. 네이버 뉴스 링크는 확인하지 못해 연합뉴스 한민족센터 게재본으로 연결했습니다. 정확한 클릭 수는 공개되지 않아 보도 범위로 대신 판단했습니다.",
+    "summary": "챗GPT 개발사 오픈AI가 내년 연초를 목표로 상반기 기업공개(IPO)를 추진한다는 계획을 상장 관련 업계에 알린 것으로 Business Insider가 보도했습니다. 라이벌 앤트로픽의 주가가 공모가 대비 50% 급등하자 상장을 서두르는 모양새지만, 4분기 기업 고객 매출이 내부 목표보다 42% 부족하고 광고 사업도 20%가량 미달하는 등 실적은 부진합니다. 2030년까지 7천500억 달러 규모의 연산 인프라 계약을 감당해야 하는 만큼 자금 조달이 시급하지만, 최근 투자 라운드에서 인정받은 1조2천500억 달러 이상의 가치를 공개 시장에서 입증해야 하는 부담도 안고 있습니다.",
+    "titleCard": {
+      "no": 1,
+      "ko": "오픈AI, 매출 부진 속 내년 상반기 상장 추진…관련업계에 통지",
+      "ultra": "OpenAI Eyes 1H 2027 IPO Despite Revenue Slump",
+      "biz": "Despite weak revenue, OpenAI has told IPO advisers it is targeting a listing in the first half of next year.",
+      "note": "‘~ 속’처럼 불리한 배경은 despite / amid로 앞이나 뒤에 붙입니다. ‘상장 추진’은 target a listing / eye an IPO, ‘상반기’는 the first half(1H)로 표기하며, ‘관련업계에 통지’는 told bankers / informed advisers처럼 구체적인 대상을 넣으면 자연스럽습니다."
+    },
+    "cards": [
+      {
+        "no": 2,
+        "ko": "챗GPT 개발사 오픈AI가 내년 연초를 상장 목표 시점으로 설정한 것으로 나타났다.",
+        "ultra": "OpenAI targets early-2027 IPO.",
+        "biz": "OpenAI, the developer of ChatGPT, has reportedly set early next year as the target window for its IPO.",
+        "note": "‘~한 것으로 나타났다’는 보도·전언에 기반한 사실이므로 reportedly / is said to로 출처의 거리를 둡니다. ‘상장 목표 시점’은 target window / target date for its IPO가 자본시장 표현입니다.",
+        "alts": [
+          "is aiming to go public as early as next year",
+          "has pencilled in an early-2027 listing",
+          "the target timeline for its IPO"
+        ]
+      },
+      {
+        "no": 3,
+        "ko": "당초 오픈AI는 올해 IPO를 추진해오다 기업가치 평가 예상액이 기대에 미치지 못하는 데다 인공지능(AI) 안전성 논란이 불거지자 이를 내년으로 미룬 바 있다.",
+        "ultra": "IPO pushed to 2027 on valuation, AI-safety concerns.",
+        "biz": "OpenAI had originally pursued an IPO this year but pushed it back to next year after expected valuations fell short and AI safety concerns came to the fore.",
+        "note": "‘미루다’는 push back / postpone / delay, ‘기대에 미치지 못하다’는 fall short (of expectations)입니다. ‘논란이 불거지다’는 come to the fore / flare up로, 원인 두 개를 after ~ and ~로 묶어 한 문장으로 정리했습니다.",
+        "alts": [
+          "postponed the offering to 2027",
+          "valuation expectations came in below hopes",
+          "amid a controversy over AI safety"
+        ]
+      },
+      {
+        "no": 4,
+        "ko": "샘 올트먼 최고경영자(CEO)는 지난 9월 “지금은 상장하기 적절치 않은 시기”라며 “상장 시기에 압박을 느끼지 않고 있다”고 말한 바 있다.",
+        "ultra": "Altman (Sept): Not the right time; no rush to list.",
+        "biz": "In September, CEO Sam Altman said it was “not the right time to go public” and that he felt “no pressure on the timing of a listing.”",
+        "note": "‘상장하다’는 go public / list, ‘적절치 않은 시기’는 not the right time입니다. ‘압박을 느끼지 않다’는 feel no pressure / be in no rush로, 간접화법에서는 시제를 과거로 맞춥니다.",
+        "alts": [
+          "in no hurry to list",
+          "the timing isn't right for an IPO",
+          "under no pressure to go public"
+        ]
+      },
+      {
+        "no": 5,
+        "ko": "오픈AI는 4분기에 대부분 영역에서 사내 매출 목표에 미달하는 결과를 보이고 있고, 기업 고객 대상 매출은 내부 목표치 대비 42% 부족한 것으로 나타났다.",
+        "ultra": "Q4 misses: enterprise sales 42% below target.",
+        "biz": "OpenAI is falling short of its internal revenue targets in most segments in Q4, with enterprise sales running 42% below plan.",
+        "note": "‘목표에 미달하다’는 fall short of / miss targets, ‘목표치 대비 42% 부족’은 42% below target / plan으로 전치사 below 하나로 처리합니다. 진행 중인 분기 실적은 running ~ below plan처럼 진행형을 쓰면 정확합니다.",
+        "alts": [
+          "missed internal targets across most business lines",
+          "enterprise revenue trailed plan by 42%",
+          "B2B sales came in 42% short of target"
+        ]
+      },
+      {
+        "no": 6,
+        "ko": "개인 고객 시장에서도 주간이용자(WAU) 12억 명 중 90%는 여전히 무료 이용자여서 수익화에 어려움을 겪고 있다.",
+        "ultra": "1.2B weekly users, 90% free — monetization lags.",
+        "biz": "In the consumer market, 90% of its 1.2 billion weekly active users (WAU) still use the free tier, making monetization a challenge.",
+        "note": "‘수익화’는 monetization, ‘무료 이용자’는 free users / users on the free tier입니다. 12억은 1.2 billion으로 옮기고, 결과는 making ~ a challenge 분사구문으로 이어 붙였습니다.",
+        "alts": [
+          "struggles to convert free users into paying customers",
+          "the vast majority are non-paying users",
+          "monetizing its user base"
+        ]
+      },
+      {
+        "no": 7,
+        "ko": "개발자 플랫폼 깃허브, 트레이딩 업체 제인스트리트, AI 장터인 오픈라우터 등은 이 모델의 성능에 반발해 지출을 이전 모델 대비 95% 축소했다.",
+        "ultra": "GitHub, Jane Street, OpenRouter cut spend 95%.",
+        "biz": "Developer platform GitHub, trading firm Jane Street and AI marketplace OpenRouter reportedly cut their spending by 95% versus the previous model, citing dissatisfaction with its performance.",
+        "note": "‘~ 대비 95% 축소’는 cut ~ by 95% versus / compared with ~입니다. by는 변화 폭, to는 도달 수준이므로 구분이 중요합니다. ‘~에 반발해’는 citing dissatisfaction with / over concerns about로 비즈니스 톤을 살렸습니다.",
+        "alts": [
+          "slashed spending by 95%",
+          "pulled back sharply on usage",
+          "over concerns about the model's underwhelming performance"
+        ]
+      },
+      {
+        "no": 8,
+        "ko": "오픈AI는 2030년까지 7천500억 달러(약 1천조원) 규모의 연산 인프라 계약 지출을 감당해야 하는 만큼 IPO를 통한 자금 조달이 시급하다.",
+        "ultra": "$750B compute bill by 2030 — IPO cash urgent.",
+        "biz": "With roughly $750B (about KRW 1,000T) in compute infrastructure commitments through 2030, OpenAI urgently needs to raise capital through an IPO.",
+        "note": "‘~해야 하는 만큼’은 With ~ 구문으로 이유를 앞에 두면 간결합니다. ‘계약 지출’은 commitments, ‘자금 조달’은 raise capital / funding이며, 7천500억 달러는 $750B, 1천조원은 KRW 1,000T(조 = trillion)로 표기합니다.",
+        "alts": [
+          "faces $750B in compute obligations",
+          "needs fresh capital from public markets",
+          "tap the public markets for funding"
+        ]
+      },
+      {
+        "no": 9,
+        "ko": "그러나 최근 자금 조달 라운드에서 인정받은 1조2천500억 달러(약 1천700조원) 이상의 가치를 상장 과정에서 입증해야 하는 부담을 안게 됐다.",
+        "ultra": "Must justify $1.25T+ valuation at IPO.",
+        "biz": "However, it now faces the burden of justifying a valuation of more than $1.25T (about KRW 1,700T), the level set in its latest funding round, in the public markets.",
+        "note": "‘가치를 입증하다’는 justify / live up to a valuation, ‘부담을 안다’는 face the burden / pressure of ~입니다. 1조2천500억 달러는 $1.25T로, ‘최근 투자 라운드에서 인정받은’은 the level set in its latest funding round 동격구로 처리했습니다.",
+        "alts": [
+          "live up to its $1.25T private valuation",
+          "defend its valuation in the public market",
+          "the valuation implied by its last funding round"
+        ]
+      }
+    ],
+    "translation": [
+      "※ 저작권 보호를 위해 원문 전체를 옮기지 않고, 기사 핵심을 비즈니스 영어로 압축 정리한 요약 번역입니다. 원문은 아래 ‘원문 기사’ 링크에서 확인하세요.",
+      "OpenAI, the developer of ChatGPT, has reportedly told IPO advisers that it is targeting a public listing in the first half of next year, with an eye to being ready as early as the start of 2027, according to a Business Insider report cited by Yonhap.",
+      "The company had originally pursued an IPO this year but pushed it back after expected valuations fell short and controversy over AI safety came to the fore. In September, CEO Sam Altman said it was not the right time to go public and that he felt no pressure on the timing of a listing.",
+      "The renewed push comes as rival Anthropic's shares have surged 50% above their IPO price, signaling strong public-market appetite for AI names.",
+      "Operating results, however, have been weak. OpenAI is falling short of internal revenue targets in most segments in Q4, with enterprise sales running 42% below plan and its advertising business, which targets free users, about 20% short of target. Of its 1.2 billion weekly active users, 90% remain on the free tier, making monetization a challenge.",
+      "Product momentum has also stalled. After the poorly received GPT-6.2 Astra, customers including GitHub, Jane Street and OpenRouter reportedly cut their spending by 95% versus the previous model.",
+      "With roughly $750B in compute infrastructure commitments through 2030, OpenAI urgently needs to raise capital through an IPO, yet it must justify a valuation of more than $1.25T set in its latest funding round. Heidi Mayon, a capital markets partner at law firm Simpson Thacher, noted that there is a gap between the valuations assigned in private markets and what public equity markets are willing to accept."
+    ],
+    "expressions": [
+      [
+        "1",
+        "상장하다 / 기업공개",
+        "go public / IPO (initial public offering)",
+        "The fintech startup plans to go public on Nasdaq next year."
+      ],
+      [
+        "2",
+        "상장을 추진하다",
+        "pursue a listing / target an IPO",
+        "The company is targeting an IPO in the first half of 2027."
+      ],
+      [
+        "3",
+        "상반기",
+        "the first half (1H)",
+        "Management expects margins to improve in the first half of next year."
+      ],
+      [
+        "4",
+        "상장 목표 시점",
+        "target window / IPO timeline",
+        "Market volatility could push the IPO outside its target window."
+      ],
+      [
+        "5",
+        "~을 미루다 / 연기하다",
+        "push back / postpone",
+        "The board pushed back the offering until market conditions improve."
+      ],
+      [
+        "6",
+        "기대에 미치지 못하다",
+        "fall short (of expectations)",
+        "Quarterly earnings fell short of analyst expectations."
+      ],
+      [
+        "7",
+        "기업가치",
+        "valuation",
+        "The latest funding round valued the company at $1.25 trillion."
+      ],
+      [
+        "8",
+        "가치를 입증하다",
+        "justify a valuation / live up to a valuation",
+        "The company must justify its valuation with sustained revenue growth."
+      ],
+      [
+        "9",
+        "공모가",
+        "IPO price / offer price",
+        "The shares closed 50% above the IPO price on their first day of trading."
+      ],
+      [
+        "10",
+        "급등하다",
+        "surge / soar",
+        "Bank stocks surged after the rate decision."
+      ],
+      [
+        "11",
+        "목표에 미달하다",
+        "miss a target / fall short of a target",
+        "The sales division missed its annual target by 15%."
+      ],
+      [
+        "12",
+        "목표치 대비 X% 부족한",
+        "X% below target / X% below plan",
+        "Enterprise revenue is running 42% below plan this quarter."
+      ],
+      [
+        "13",
+        "기업 고객 대상 매출",
+        "enterprise revenue / enterprise sales",
+        "Enterprise revenue now accounts for half of total sales."
+      ],
+      [
+        "14",
+        "수익화",
+        "monetization",
+        "Monetization of the free user base remains the key challenge."
+      ],
+      [
+        "15",
+        "무료 이용자",
+        "free users / free-tier users",
+        "Only 10% of free-tier users convert to paid plans."
+      ],
+      [
+        "16",
+        "주간 활성 이용자",
+        "weekly active users (WAU)",
+        "The app now has 1.2 billion weekly active users."
+      ],
+      [
+        "17",
+        "지출을 X% 줄이다",
+        "cut spending by X% / slash spending by X%",
+        "The client cut its cloud spending by 30% year over year."
+      ],
+      [
+        "18",
+        "자금을 조달하다",
+        "raise capital / raise funds",
+        "The company plans to raise capital through a rights offering."
+      ],
+      [
+        "19",
+        "(장기) 계약 지출 / 약정",
+        "commitments / contractual obligations",
+        "The firm has $750 billion in compute commitments through 2030."
+      ],
+      [
+        "20",
+        "사모 시장 / 공개 시장",
+        "private markets / public markets",
+        "Valuations in private markets often exceed what public markets will accept."
+      ]
+    ]
+  },
+  {
     "id": "d20261213",
     "date": "2026-12-13",
     "dateLabel": "2026년 12월 13일 (일)",
