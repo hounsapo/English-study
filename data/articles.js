@@ -4,6 +4,254 @@
  */
 window.ARTICLES = [
   {
+    "id": "d20261215",
+    "date": "2026-12-15",
+    "dateLabel": "2026년 12월 15일 (화)",
+    "title": "“국민연금, 새해 첫 고지서부터 오른다”…월 300만 받는 직장인 인상액은",
+    "outlet": "서울경제 (Seoul Economic Daily)",
+    "url": "https://www.sedaily.com/article/20125940",
+    "published": "2026년 12월 13일 06:01 (KST, 서울경제 입력 기준)",
+    "field": "경제 · 정책/연금개혁 · 사회보험",
+    "basis": "이번 실행에서도 네이버 ‘많이 본 뉴스’ 언론사별 랭킹 페이지는 권한 응답 시간 초과로 열리지 않았고, 네이트 랭킹 페이지도 robots.txt로 자동 접근이 막혀 언론사별 상위 5위 순위는 직접 확인하지 못했습니다(12/15 07시 KST경). 대신 WebSearch(extended)와 보도 범위로 판단했습니다. ‘내년 국민연금 보험료율 10%로 인상’ 이슈는 12월 12~14일 서울경제·세계일보·아시아투데이·매일신문·알파경제·금강일보 등이 잇따라 보도했고, 네이트 뉴스에도 같은 주제 기사가 최소 4건(12/13~14) 올라왔으며, 12월 14일 아침 경제 브리핑의 첫 이슈로 꼽혀 주말 사이 가장 넓게 다뤄진 경제·정책 뉴스로 봤습니다. 같은 날 코스피 1.3% 반등, 11월 ICT 수출 역대 최대 소식도 있었지만 각각 12/12 코스피 급락·12/11 반도체 성장률 기사와 겹쳐 제외했습니다. 한국 고유의 제도 이슈라 미국 쪽 많이 읽힌 뉴스와의 공통 화제는 아닙니다. 네이버 뉴스 링크는 확인하지 못해 서울경제 원문으로 연결했습니다. 정확한 클릭 수는 공개되지 않아 보도 범위로 대신 판단했습니다.",
+    "summary": "내년 1월부터 국민연금 보험료율이 9.5%에서 10%로 0.5%포인트 오릅니다. 지난해 3월 국회를 통과한 연금개혁에 따른 두 번째 인상으로, 2033년 13%가 될 때까지 매년 0.5%포인트씩 올라갑니다. 월 소득 300만원 직장인은 회사와 보험료를 절반씩 나눠 내 월 7,500원을 더 내지만, 전액을 스스로 부담하는 지역가입자는 월 1만5,000원이 늘어나며, 정부는 저소득 지역가입자 보험료 지원과 납부예외 제도 등 부담 완화책을 안내했습니다.",
+    "titleCard": {
+      "no": 1,
+      "ko": "“국민연금, 새해 첫 고지서부터 오른다”…월 300만 받는 직장인 인상액은",
+      "ultra": "Pension Premiums Rise in January: What a KRW 3M Earner Pays",
+      "biz": "National Pension contributions will rise starting with the first bill of the new year — here is how much more an employee earning KRW 3 million a month will pay.",
+      "note": "‘고지서’는 bill / statement, ‘보험료가 오르다’는 contributions rise / premiums go up입니다. 제목의 ‘인상액은’처럼 질문형 끝맺음은 here is how much more ~ / what ~ pays로 풀어 독자의 궁금증을 살리고, 월 300만원은 KRW 3 million (a month)로 표기합니다."
+    },
+    "cards": [
+      {
+        "no": 2,
+        "ko": "내년 1월부터 국민연금 보험료율이 현행 9.5%에서 10%로 0.5%포인트 오른다.",
+        "ultra": "Contribution rate: 9.5% → 10% from Jan.",
+        "biz": "Starting in January, the National Pension contribution rate will rise by 0.5 percentage points, from the current 9.5% to 10%.",
+        "note": "‘보험료율’은 contribution rate, ‘%포인트’는 percentage points로 반드시 구분해야 합니다(0.5% 상승과 의미가 다름). ‘현행’은 the current, ‘~부터’는 starting in / effective (from)으로 시행 시점을 앞에 둡니다.",
+        "alts": [
+          "will be raised to 10% from 9.5%",
+          "effective January 1",
+          "a 50-basis-point increase in the contribution rate"
+        ]
+      },
+      {
+        "no": 3,
+        "ko": "이는 지난해 3월 국회를 통과한 연금개혁안에 따른 두 번째 인상이다.",
+        "ultra": "2nd hike under 2025 pension reform.",
+        "biz": "This marks the second increase under the pension reform bill passed by the National Assembly in March last year.",
+        "note": "‘~에 따른’은 under / pursuant to로, 법·제도에 근거한 조치를 나타낼 때 under가 가장 자연스럽습니다. ‘국회를 통과하다’는 pass the National Assembly 또는 be passed by the National Assembly입니다.",
+        "alts": [
+          "the second step-up mandated by the reform",
+          "pursuant to the pension overhaul",
+          "the reform package approved by lawmakers"
+        ]
+      },
+      {
+        "no": 4,
+        "ko": "정부는 2033년까지 매년 0.5%포인트씩 보험료율을 올려 최종 13%까지 인상할 계획이다.",
+        "ultra": "+0.5pp/yr until 13% in 2033.",
+        "biz": "The government plans to raise the rate by 0.5 percentage points each year until it reaches a final 13% in 2033.",
+        "note": "단계적 인상은 phase in / raise in annual increments로도 표현합니다. ‘최종 13%’는 a final 13% / an eventual 13%, ‘~까지’는 until it reaches ~로 목표 수준을 명확히 했습니다.",
+        "alts": [
+          "phase in annual increases of 0.5 percentage points",
+          "gradually lift the rate to 13% by 2033",
+          "on a glide path to 13%"
+        ]
+      },
+      {
+        "no": 5,
+        "ko": "월 소득 300만원 직장인의 본인 부담 보험료는 월 14만2,500원에서 15만원으로 7,500원 늘어난다.",
+        "ultra": "KRW 3M earner: +KRW 7,500/month.",
+        "biz": "For an employee earning KRW 3 million a month, the employee's share of the premium will rise by KRW 7,500, from KRW 142,500 to KRW 150,000 a month.",
+        "note": "‘본인 부담분’은 the employee's share / out-of-pocket portion입니다. 증가액과 범위를 함께 쓸 때는 rise by A, from B to C 순서가 표준이며, 원화 금액은 KRW 142,500처럼 통화 코드를 앞에 붙입니다.",
+        "alts": [
+          "will pay an extra KRW 7,500 a month",
+          "monthly contributions go up by KRW 7,500",
+          "the worker's portion of the premium"
+        ]
+      },
+      {
+        "no": 6,
+        "ko": "직장가입자는 보험료를 회사와 절반씩 나눠 내기 때문에 실제 개인 부담 증가분은 0.25%포인트에 그친다.",
+        "ultra": "Split with employer: only +0.25pp each.",
+        "biz": "Because employees split contributions equally with their employers, the actual increase in their personal burden is limited to 0.25 percentage points.",
+        "note": "‘절반씩 나눠 내다’는 split ~ equally / share 50-50, ‘~에 그친다’는 is limited to / amounts to only입니다. 이유를 because 절로 앞에 두어 논리 흐름을 분명히 했습니다.",
+        "alts": [
+          "the cost is shared 50-50 with the employer",
+          "amounts to only 0.25 percentage points",
+          "employer-matched contributions"
+        ]
+      },
+      {
+        "no": 7,
+        "ko": "반면 회사가 없는 자영업자 등 지역가입자는 10%를 모두 스스로 부담해 월 소득 300만원 기준 보험료가 28만5,000원에서 30만원으로 1만5,000원 오른다.",
+        "ultra": "Self-employed bear full 10%: +KRW 15,000.",
+        "biz": "By contrast, self-employed and other individually insured members, who have no employer to share the cost, bear the full 10% themselves; at KRW 3 million in monthly income, their premium will rise by KRW 15,000, from KRW 285,000 to KRW 300,000.",
+        "note": "‘지역가입자’는 individually insured members / self-employed contributors로 풀어 씁니다. ‘반면’은 By contrast, ‘모두 스스로 부담하다’는 bear the full ~ themselves / shoulder the entire cost입니다.",
+        "alts": [
+          "shoulder the entire contribution",
+          "with no employer to split the cost",
+          "twice the increase faced by salaried workers"
+        ]
+      },
+      {
+        "no": 8,
+        "ko": "정부는 저소득 지역가입자에게 보험료의 절반을 1인당 생애 최대 12개월까지 지원하고 있다.",
+        "ultra": "Low-income: 50% subsidy, up to 12 months.",
+        "biz": "The government subsidizes half of the premium for low-income individually insured members, for up to 12 months per person over their lifetime.",
+        "note": "‘지원하다’는 subsidize / cover, ‘생애 최대 12개월’은 up to 12 months over a lifetime / a lifetime cap of 12 months입니다. 지원 대상(low-income ~)과 한도(up to ~)를 나눠 배치해 읽기 쉽게 했습니다.",
+        "alts": [
+          "covers 50% of contributions",
+          "subject to a lifetime cap of 12 months",
+          "a premium support program for low-income members"
+        ]
+      },
+      {
+        "no": 9,
+        "ko": "소득이 없는 경우 납부예외를 신청할 수 있지만, 이 기간은 가입 기간에 포함되지 않아 나중에 받는 노령연금액이 줄어든다.",
+        "ultra": "Payment exemption = smaller pension later.",
+        "biz": "Those with no income can apply for a payment exemption, but the exempted period does not count toward their coverage period, reducing the old-age pension they receive later.",
+        "note": "‘납부예외’는 payment exemption / contribution holiday, ‘가입 기간에 포함되다’는 count toward the coverage (contribution) period입니다. 결과는 reducing ~ 분사구문으로 이어 트레이드오프를 한 문장에 담았습니다.",
+        "alts": [
+          "suspend contributions temporarily",
+          "is not credited toward the contribution record",
+          "at the cost of lower future benefits"
+        ]
+      }
+    ],
+    "translation": [
+      "※ 저작권 보호를 위해 원문 전체를 옮기지 않고, 기사 핵심을 비즈니스 영어로 압축 정리한 요약 번역입니다. 원문은 아래 ‘원문 기사’ 링크에서 확인하세요.",
+      "Starting in January next year, Korea's National Pension contribution rate will rise by 0.5 percentage points, from the current 9.5% to 10%. This is the second increase under the pension reform bill passed by the National Assembly in March last year, and the government plans to raise the rate by 0.5 percentage points every year until it reaches 13% in 2033.",
+      "According to the Ministry of Health and Welfare and the National Pension Service, an employee earning KRW 3 million a month will see their share of the premium rise from KRW 142,500 to KRW 150,000, an increase of KRW 7,500. Because salaried workers split contributions equally with their employers, the actual increase in their personal burden is just 0.25 percentage points.",
+      "Self-employed and other individually insured members, by contrast, have no employer to share the cost and must bear the full 10% themselves. At KRW 3 million in monthly income, their premium will climb from KRW 285,000 to KRW 300,000, an increase of KRW 15,000 — twice that of salaried workers.",
+      "To ease the burden, the government covers half of the premium for low-income individually insured members, for up to 12 months per person over their lifetime. This year the program was expanded to include low-income members who have kept up with their payments. Eligibility requires declared monthly income below KRW 800,000, a combined property-tax base under KRW 600 million, and annual comprehensive income — excluding wage and business income — below KRW 16.8 million.",
+      "Members who do not qualify can still apply to lower their reported income if they can document a drop in earnings, with the reduced premium taking effect from the following month. Those with no income may apply for a payment exemption, but the exempted period does not count toward their coverage, which reduces future old-age pension benefits and may limit eligibility for disability and survivors' pensions.",
+      "Separately, the employee health insurance premium rate will stay at 7.19% next year, but the long-term care insurance rate billed alongside it will rise by 5.78%, nudging total bills slightly higher. Health and Welfare Minister Jeong Eun-kyeong emphasized that joining early pays off, noting that someone who enrolls at age 20 would receive about KRW 80 million more in total pension benefits than someone who enrolls at 30. Starting in January, the government will also pay the first premium for 18-year-olds, and more than 80,000 people have already pre-applied."
+    ],
+    "expressions": [
+      [
+        "1",
+        "국민연금",
+        "National Pension / the national pension scheme",
+        "Rising life expectancy is putting pressure on the national pension scheme."
+      ],
+      [
+        "2",
+        "보험료율",
+        "contribution rate",
+        "The contribution rate will rise to 10% of monthly income next year."
+      ],
+      [
+        "3",
+        "%포인트",
+        "percentage points / pp",
+        "The rate increase of 0.5 percentage points will add to payroll costs."
+      ],
+      [
+        "4",
+        "인상하다",
+        "raise / hike",
+        "The government plans to raise premiums gradually over the next seven years."
+      ],
+      [
+        "5",
+        "연금개혁",
+        "pension reform / pension overhaul",
+        "Investors welcomed the pension reform as a step toward fiscal sustainability."
+      ],
+      [
+        "6",
+        "국회를 통과하다",
+        "pass the National Assembly / be passed by the National Assembly",
+        "The bill was passed by the National Assembly in March."
+      ],
+      [
+        "7",
+        "단계적으로 인상하다",
+        "phase in / raise in stages",
+        "The new rate will be phased in over eight years."
+      ],
+      [
+        "8",
+        "직장가입자",
+        "salaried members / employee-insured members",
+        "Salaried members split their contributions with their employers."
+      ],
+      [
+        "9",
+        "지역가입자",
+        "individually insured members / self-employed contributors",
+        "Self-employed contributors must bear the full cost of the premium."
+      ],
+      [
+        "10",
+        "절반씩 나눠 내다",
+        "split (something) equally / share (something) 50-50",
+        "The employer and employee share pension contributions 50-50."
+      ],
+      [
+        "11",
+        "본인 부담분",
+        "the employee's share / out-of-pocket portion",
+        "The employee's share of the premium rises to KRW 150,000 a month."
+      ],
+      [
+        "12",
+        "부담을 지다",
+        "bear the cost / shoulder the burden",
+        "Small business owners will shoulder most of the additional burden."
+      ],
+      [
+        "13",
+        "보험료를 지원하다",
+        "subsidize premiums / cover (someone's) premiums",
+        "The program subsidizes half of the premiums for low-income members."
+      ],
+      [
+        "14",
+        "생애 최대 ~개월",
+        "up to (N) months over a lifetime / a lifetime cap of (N) months",
+        "Support is available for up to 12 months over a lifetime."
+      ],
+      [
+        "15",
+        "납부예외",
+        "payment exemption / contribution holiday",
+        "Workers without income can apply for a temporary payment exemption."
+      ],
+      [
+        "16",
+        "가입 기간",
+        "coverage period / contribution period",
+        "A longer contribution period translates into higher pension benefits."
+      ],
+      [
+        "17",
+        "노령연금",
+        "old-age pension / retirement pension",
+        "Her old-age pension will be reduced because of the gap in contributions."
+      ],
+      [
+        "18",
+        "소득 감소를 증명하다",
+        "document a drop in income / provide proof of reduced earnings",
+        "Applicants must document a drop in income to lower their premium."
+      ],
+      [
+        "19",
+        "다음 달부터 적용되다",
+        "take effect from the following month / apply from next month",
+        "The revised premium will take effect from the following month."
+      ],
+      [
+        "20",
+        "고지서",
+        "bill / statement",
+        "Policyholders will see the higher rate on their first bill of the year."
+      ]
+    ]
+  },
+  {
     "id": "d20261214",
     "date": "2026-12-14",
     "dateLabel": "2026년 12월 14일 (월)",
