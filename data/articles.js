@@ -4,6 +4,254 @@
  */
 window.ARTICLES = [
   {
+    "id": "d20261216",
+    "date": "2026-12-16",
+    "dateLabel": "2026년 12월 16일 (수)",
+    "title": "엔비디아, 중국용 저사양 AI칩도 출하중단 통보",
+    "outlet": "연합뉴스 (Yonhap News)",
+    "url": "https://www.koreancenter.or.kr/news/articleView.html?idxno=1454464",
+    "published": "2026년 12월 15일 15:09 (KST, 연합뉴스 한민족센터 게재 기준)",
+    "field": "경제 · 반도체/수출통제 · 미중 무역",
+    "basis": "이번 실행에서도 네이버 ‘많이 본 뉴스’ 언론사별 랭킹 페이지는 권한 응답 시간 초과로 열리지 않았고, 네이트 랭킹 페이지도 robots.txt로 자동 접근이 막혀 언론사별 상위 5위 순위는 직접 확인하지 못했습니다(12/16 07시 KST경). 대신 WebSearch(extended)와 보도 범위로 판단했습니다. ‘엔비디아, 중국용 저사양 AI칩 출하 중단’ 이슈는 12월 15일 로이터 단독 보도 이후 연합뉴스·한국경제·뉴스1·글로벌경제신문·글로벌이코노믹 등이 잇따라 다뤘고, 같은 날 저녁 뉴스 브리핑(톱스타뉴스) 제목에도 올랐습니다. 미국에서도 로이터 기사가 Yahoo Finance 등에 실려 한·미 공통 화제로 봤지만, 미국 쪽 많이 읽힌 기사 순위는 확인하지 못했습니다. 같은 날 코스피 2.36% 하락(5,010.04 마감)도 크게 보도됐으나 12/12 코스피 급락 기사와 겹쳐 제외했습니다. 네이버 뉴스 링크는 확인하지 못해 연합뉴스 기사가 실린 한민족센터 페이지로 연결했습니다. 정확한 클릭 수는 공개되지 않아 보도 범위로 대신 판단했습니다.",
+    "summary": "엔비디아가 미국 수출통제 기준에 맞춰 성능을 낮춘 중국용 AI칩 4개 제품의 출하까지 멈춘다고 중국 고객사에 통보했다고 로이터가 소식통 2명을 인용해 보도했습니다. 새로 개발한 RTX 프로 5500의 12월 소규모 출하 계획도 취소됐는데, 이 제품에는 바이트댄스·알리바바·텐센트가 정가 기준 350억달러가 넘는 물량을 주문한 것으로 앞서 보도됐습니다. 엔비디아의 3분기 중국 본토·홍콩 매출은 110억5천만달러로 1년 전의 3.7배였습니다.",
+    "titleCard": {
+      "no": 1,
+      "ko": "엔비디아, 중국용 저사양 AI칩도 출하중단 통보",
+      "ultra": "Nvidia Halts Shipments of Even Lower-End AI Chips to China",
+      "biz": "Nvidia has notified Chinese customers that it is suspending shipments of even the lower-spec AI chips it designed for the China market.",
+      "note": "‘출하 중단’은 halt/suspend shipments가 기본이며, halt는 헤드라인에, suspend는 공식 통지문에 잘 어울립니다. ‘저사양’은 lower-spec / lower-end / scaled-down으로 옮깁니다. ‘~도’의 ‘~마저’ 느낌은 even으로 살리고, ‘통보’는 notify (someone) that ~으로 목적어를 분명히 씁니다."
+    },
+    "cards": [
+      {
+        "no": 2,
+        "ko": "엔비디아가 미국 수출통제 규정에 맞춰 사양을 낮춘 중국용 인공지능(AI) 칩 여러 종의 출하마저 중단했다고 로이터 통신이 소식통 2명을 인용해 15일 보도했다.",
+        "ultra": "Nvidia has halted even export-compliant AI chips for China, Reuters reports.",
+        "biz": "Nvidia has halted shipments of several AI chips for China, even though they were scaled down to comply with U.S. export controls, Reuters reported on December 15, citing two sources.",
+        "note": "한국어는 ‘~라고 로이터가 보도했다’가 문장 끝에 오지만, 영어 기사도 핵심 사실을 먼저 쓰고 Reuters reported, citing ~을 뒤에 붙입니다. ‘규정에 맞춰 사양을 낮춘’은 scaled down to comply with ~. ‘~마저’의 뉘앙스는 even though로 풀어 규정을 지킨 제품까지 멈췄다는 점을 드러냅니다.",
+        "alts": [
+          "according to two people familiar with the matter",
+          "downgraded to meet U.S. export rules",
+          "has suspended deliveries of"
+        ]
+      },
+      {
+        "no": 3,
+        "ko": "소식통들은 엔비디아가 중국 고객사에 L20과 RTX 프로 5000, RTX 프로 6000D 등 4개 제품의 출하를 멈춘다고 통보했다고 전했다.",
+        "ultra": "Chinese customers were told four products, including the L20, would stop shipping.",
+        "biz": "The sources said Nvidia had informed its Chinese customers that it would stop shipping four products, including the L20, RTX Pro 5000 and RTX Pro 6000D.",
+        "note": "‘A, B, C 등 4개 제품’은 four products, including A, B and C로 총수를 먼저 말합니다. 기사에 이름이 나온 제품은 3개뿐이므로 namely가 아니라 including이 정확합니다. ‘통보했다고 전했다’처럼 전달이 겹칠 때는 said ~ had informed로 시제를 한 단계 앞당깁니다.",
+        "alts": [
+          "notified its Chinese clients that",
+          "would cease shipments of",
+          "four products, among them the L20"
+        ]
+      },
+      {
+        "no": 4,
+        "ko": "엔비디아는 새로 개발한 RTX 프로 5500의 12월 소규모 출하 계획도 취소했다.",
+        "ultra": "It also scrapped small December shipments of the new RTX Pro 5500.",
+        "biz": "Nvidia also canceled plans for small-scale December shipments of its newly developed RTX Pro 5500.",
+        "note": "‘계획을 취소하다’는 cancel plans for ~, 기사체로는 scrap/call off도 자주 씁니다. ‘소규모 출하’는 small-scale shipments 또는 limited shipments. ‘새로 개발한’은 newly developed를 명사 앞에 바로 붙여 간결하게 처리합니다.",
+        "alts": [
+          "scrapped plans for limited shipments",
+          "called off a small initial shipment",
+          "shelved its December shipment plan"
+        ]
+      },
+      {
+        "no": 5,
+        "ko": "로이터는 10월 바이트댄스와 알리바바, 텐센트가 이 제품 300만장 이상을 주문했고 정가 기준 합계가 350억달러(약 46조4천억원)를 넘는다고 보도한 바 있다.",
+        "ultra": "Reuters earlier reported orders for over 3M units worth more than $35B at list price.",
+        "biz": "Reuters reported in October that ByteDance, Alibaba and Tencent had ordered more than 3 million units of the product, worth over USD 35 billion (approx. KRW 46.4 trillion) at list prices.",
+        "note": "‘정가 기준’은 at list prices, 할인 전 금액이라는 뜻이므로 실제 계약액과 구분할 때 꼭 붙입니다. ‘~한 바 있다’는 별도 표현 없이 과거 시점(in October)과 과거시제로 충분합니다. 주문 금액은 orders worth ~로 잇는 것이 자연스럽습니다.",
+        "alts": [
+          "with a combined list value exceeding",
+          "had placed orders for more than",
+          "based on sticker prices"
+        ]
+      },
+      {
+        "no": 6,
+        "ko": "이들 제품은 미국이 2022년 베라 루빈 등 최고성능 칩 판매를 제한한 뒤 엔비디아가 중국에 팔아온 저성능 제품군이다.",
+        "ultra": "These are the lower-performance chips Nvidia has sold in China since the 2022 curbs.",
+        "biz": "The products belong to a lower-performance lineup that Nvidia has sold in China since the United States restricted sales of its most advanced chips, such as Vera Rubin, in 2022.",
+        "note": "‘~한 뒤 팔아온’은 since + 과거시제, 주절은 현재완료(has sold)로 지속을 나타냅니다. ‘최고성능 칩’은 most advanced / top-tier chips, ‘제품군’은 lineup 또는 product family. 원문은 베라 루빈을 2022년 당시 제한 품목처럼 읽히게 썼는데, 현재 제한되는 최고성능 칩의 예로 이해하면 자연스럽습니다.",
+        "alts": [
+          "a family of less powerful chips",
+          "following Washington’s 2022 curbs on",
+          "top-of-the-line chips"
+        ]
+      },
+      {
+        "no": 7,
+        "ko": "주로 AI 모델 구동에 쓰이며, 일부 중국 기업은 소형 모델 훈련에도 활용했다.",
+        "ultra": "Mainly used to run AI models, and by some firms to train small ones.",
+        "biz": "The chips are used primarily to run AI models, although some Chinese companies have also used them to train smaller models.",
+        "note": "AI 업계에서 ‘구동’은 run 또는 inference(추론), ‘훈련’은 train/training으로 구분합니다. 한국어에서 생략된 주어(이들 칩)는 영어에서 The chips로 되살려야 합니다. 두 용도의 대비는 although로 묶으면 한 문장으로 매끄럽습니다.",
+        "alts": [
+          "are mainly used for inference",
+          "have also been deployed for training small models",
+          "chiefly serve to run AI models"
+        ]
+      },
+      {
+        "no": 8,
+        "ko": "젠슨 황 최고경영자(CEO)와 엔비디아는 영업 관행과 고성능 AI칩의 중국 유출 의혹을 놓고 미국 내 초당적 견제를 받고 있다.",
+        "ultra": "Huang and Nvidia face bipartisan U.S. scrutiny over sales practices and alleged chip diversion.",
+        "biz": "CEO Jensen Huang and Nvidia are facing bipartisan scrutiny in the United States over the company’s business practices and the alleged diversion of high-performance AI chips to China.",
+        "note": "‘견제를 받다’는 맥락상 감시·추궁이므로 face scrutiny over가 알맞습니다. ‘초당적’은 bipartisan. ‘유출 의혹’은 alleged diversion으로, 수출통제 문맥에서 diversion은 허가되지 않은 곳으로 빼돌리는 우회 유출을 뜻합니다. 확정되지 않은 일이므로 alleged를 빼면 안 됩니다.",
+        "alts": [
+          "have come under bipartisan scrutiny",
+          "are under fire from both parties over",
+          "suspected leakage of advanced chips"
+        ]
+      },
+      {
+        "no": 9,
+        "ko": "엔비디아의 중국 본토·홍콩 고객사 매출은 지난 10월 25일 마감한 3분기에 110억5천만달러(약 14조6천억원)로, 1년 전(29억7천만달러)의 3.7배로 늘었다.",
+        "ultra": "Q3 China and Hong Kong revenue hit $11.05B, 3.7 times the year-ago level.",
+        "biz": "Nvidia’s revenue from customers in mainland China and Hong Kong rose to USD 11.05 billion (approx. KRW 14.6 trillion) in the third quarter ended October 25, 3.7 times the USD 2.97 billion recorded a year earlier.",
+        "note": "‘10월 25일 마감한 3분기’는 the third quarter ended October 25로, ended를 뒤에서 수식하는 것이 실적 자료의 정형 표현입니다. ‘3.7배로 늘었다’는 3.7 times the level of ~이며, 3.7 times more than은 4.7배로 오해될 수 있어 피합니다. 110억5천만달러는 11.05 billion으로 단위를 환산합니다.",
+        "alts": [
+          "nearly quadrupled year on year",
+          "for the quarter ended October 25",
+          "up from USD 2.97 billion a year earlier"
+        ]
+      }
+    ],
+    "translation": [
+      "※ 저작권 보호를 위해 원문 전체를 옮기지 않고, 기사 핵심을 비즈니스 영어로 압축 정리한 요약 번역입니다. 원문은 아래 ‘원문 기사’ 링크에서 확인하세요.",
+      "Nvidia has halted shipments of several AI chips for China that had been scaled down to comply with U.S. export controls, Reuters reported on December 15, citing two sources.",
+      "According to the sources, the company has told Chinese customers that it will stop shipping four products, including the L20, RTX Pro 5000 and RTX Pro 6000D.",
+      "Nvidia has also canceled a small December shipment of its newly developed RTX Pro 5500, whose commercial shipments had been due to begin in the first quarter of next year. Reuters reported in October that ByteDance, Alibaba and Tencent had ordered more than 3 million units, worth over USD 35 billion (approx. KRW 46.4 trillion) at list prices.",
+      "The affected products belong to a lower-performance lineup that Nvidia has sold in China since Washington restricted sales of its most advanced chips in 2022. They are used mainly to run AI models, although some Chinese companies have also used them to train smaller models.",
+      "The move comes as CEO Jensen Huang and Nvidia face bipartisan scrutiny in the United States over the company’s business practices and the alleged diversion of high-performance AI chips to China.",
+      "China remains a sizable market for the company. Revenue from customers in mainland China and Hong Kong reached USD 11.05 billion (approx. KRW 14.6 trillion) in the third quarter ended October 25, 3.7 times the USD 2.97 billion recorded a year earlier."
+    ],
+    "expressions": [
+      [
+        "1",
+        "출하를 중단하다",
+        "halt shipments / suspend shipments",
+        "The supplier halted shipments pending a compliance review."
+      ],
+      [
+        "2",
+        "~에게 통보하다",
+        "notify (someone) / inform (someone)",
+        "The lender notified the borrower of the covenant breach."
+      ],
+      [
+        "3",
+        "수출통제 규정을 준수하다",
+        "comply with export controls",
+        "All portfolio companies must comply with export controls."
+      ],
+      [
+        "4",
+        "사양을 낮춘",
+        "scaled-down / downgraded",
+        "The company launched a scaled-down version for emerging markets."
+      ],
+      [
+        "5",
+        "소식통을 인용해",
+        "citing sources",
+        "The newspaper reported the merger talks, citing sources close to the deal."
+      ],
+      [
+        "6",
+        "사안에 정통한 소식통",
+        "people familiar with the matter",
+        "People familiar with the matter said the sale could close this month."
+      ],
+      [
+        "7",
+        "계획을 취소하다",
+        "cancel plans / scrap plans",
+        "The issuer scrapped plans for a bond offering amid market volatility."
+      ],
+      [
+        "8",
+        "소규모 출하",
+        "small-scale shipment / limited shipment",
+        "A small-scale shipment will precede full commercial delivery."
+      ],
+      [
+        "9",
+        "새로 개발한",
+        "newly developed",
+        "The newly developed product should support margins next year."
+      ],
+      [
+        "10",
+        "주문을 넣다",
+        "place an order",
+        "Three major clients placed orders ahead of the price increase."
+      ],
+      [
+        "11",
+        "정가 기준으로",
+        "at list price / at list prices",
+        "The backlog is worth USD 2 billion at list prices."
+      ],
+      [
+        "12",
+        "상업 출하를 시작하다",
+        "begin commercial shipments",
+        "The plant will begin commercial shipments in the first quarter."
+      ],
+      [
+        "13",
+        "판매를 제한하다",
+        "restrict sales of",
+        "New rules restrict sales of high-risk products to retail investors."
+      ],
+      [
+        "14",
+        "최고성능 칩",
+        "most advanced chip / top-tier chip",
+        "Demand for the most advanced chips continues to outstrip supply."
+      ],
+      [
+        "15",
+        "제품군",
+        "product lineup / product family",
+        "The company is expanding its product lineup in Asia."
+      ],
+      [
+        "16",
+        "AI 모델을 구동하다",
+        "run AI models",
+        "Data centers need more power to run AI models at scale."
+      ],
+      [
+        "17",
+        "초당적 견제를 받다",
+        "face bipartisan scrutiny",
+        "The proposed acquisition faces bipartisan scrutiny in Washington."
+      ],
+      [
+        "18",
+        "유출 의혹",
+        "alleged diversion",
+        "Auditors are examining the alleged diversion of company funds."
+      ],
+      [
+        "19",
+        "~에 마감한 분기",
+        "the quarter ended (date)",
+        "Revenue rose 12% in the quarter ended September 30."
+      ],
+      [
+        "20",
+        "1년 전의 ~배",
+        "(number) times the year-earlier level",
+        "Operating profit reached three times the year-earlier level."
+      ]
+    ]
+  },
+  {
     "id": "d20261215",
     "date": "2026-12-15",
     "dateLabel": "2026년 12월 15일 (화)",
