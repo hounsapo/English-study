@@ -4,6 +4,254 @@
  */
 window.ARTICLES = [
   {
+    "id": "d20261217",
+    "date": "2026-12-17",
+    "dateLabel": "2026년 12월 17일 (목)",
+    "title": "미중, 반도체부터 한반도까지 논의…156분 만찬서 '관계 안정' 강조",
+    "outlet": "머니투데이 (Money Today)",
+    "url": "https://supple.kr/news/cmxpv16kw78gvd36i0t15k7ar",
+    "published": "2026년 12월 16일 17:20 (KST, 서플 게재 기준)",
+    "field": "경제 · 반도체/통상 · 미중 관계",
+    "basis": "이번 실행에서도 네이버 ‘많이 본 뉴스’ 언론사별 랭킹 페이지는 권한 응답 시간 초과로 열리지 않았고, 네이트 뉴스 페이지도 robots.txt로 자동 접근이 막혀 언론사별 상위 5위 순위는 직접 확인하지 못했습니다(12/17 07시 KST경). 대신 WebSearch(extended)와 보도 범위로 판단했습니다. ‘미중 정상 반도체 협력 합의’ 이슈는 12월 16일 뉴스1·파이낸셜뉴스·한국경제·머니투데이·서울경제·서울신문 등이 잇따라 다뤘고, 뉴스웍스 12월 17일 출근길 브리핑에서 한미 정상회담에 이어 두 번째로 꼽혔으며, 같은 날 코스피 5,000선 회복의 배경으로도 보도됐습니다(뉴스1). 미국에서도 ABC News·NBC News·PBS·The Hill 등이 보도해 한·미 공통 화제로 봤지만, 미국 쪽 많이 읽힌 기사 순위는 확인하지 못했습니다. 12/16 기사(엔비디아의 중국용 칩 출하 중단)와 주제는 이어지지만, 이번은 정상회담에서 나온 수출 확대 발언과 무역휴전을 다룬 별개 사건입니다. 연합뉴스 원문·네이버 뉴스 링크는 확인하지 못해 머니투데이 기사가 실린 서플 페이지로 연결했습니다. 정확한 클릭 수는 공개되지 않아 보도 범위로 대신 판단했습니다.",
+    "summary": "트럼프 대통령과 시진핑 주석이 G20 정상회의를 계기로 약 2시간 36분간 만찬 회동을 했고, 중국 측은 트럼프 대통령이 대중국 반도체 수출 확대 의사를 밝혔다고 발표했습니다. 다만 칩의 종류·물량·허가 조건은 제시되지 않았고, 내년 1월 10일 만료되는 미중 무역휴전의 연장 여부도 발표에 담기지 않았습니다. 발언은 중국 측 발표에 근거한 것으로, 백악관은 별도 회동 결과를 내놓지 않았습니다.",
+    "titleCard": {
+      "no": 1,
+      "ko": "미중, 반도체부터 한반도까지 논의…156분 만찬서 '관계 안정' 강조",
+      "ultra": "U.S., China Stress Stable Ties in 156-Minute Dinner Covering Chips to Korea",
+      "biz": "The U.S. and Chinese leaders emphasized stable bilateral relations over a 156-minute dinner, discussing issues ranging from semiconductors to the Korean Peninsula.",
+      "note": "‘A부터 B까지’는 issues ranging from A to B가 정형 표현입니다. 헤드라인의 ‘미중’은 국가 자체보다 양국 정상을 뜻하므로 비즈니스 문장에서는 the U.S. and Chinese leaders로 풀어 줍니다. ‘156분 만찬’은 하이픈을 넣어 a 156-minute dinner로 쓰며, 이때 minute은 단수입니다."
+    },
+    "cards": [
+      {
+        "no": 2,
+        "ko": "중국 측은 트럼프 대통령이 대중국 반도체 수출 확대 의사를 밝혔으며 양측이 반도체 분야 협력에 합의했다고 발표했다.",
+        "ultra": "China says Trump is open to more chip exports and both sides agreed to cooperate.",
+        "biz": "According to China, President Trump expressed a willingness to expand semiconductor exports to the country, and the two sides agreed to cooperate in the chip sector.",
+        "note": "한쪽의 발표일 뿐이므로 According to China로 출처를 문장 맨 앞에 밝히는 것이 중요합니다. ‘의사를 밝히다’는 express a willingness to ~이며, 확정된 약속(commit to)보다 약한 표현입니다. ‘대중국’은 앞에 China가 나왔으므로 to the country로 반복을 피합니다.",
+        "alts": [
+          "signaled openness to expanding",
+          "China said in its readout that",
+          "agreed to work together on semiconductors"
+        ]
+      },
+      {
+        "no": 3,
+        "ko": "다만 중국이 공개한 회동 결과에는 수출통제 조정이나 인공지능(AI) 안전장치에 관한 구체적인 합의, 미중 무역휴전 연장 여부는 담기지 않았다.",
+        "ultra": "But China's readout was silent on export controls, AI safeguards and the trade truce.",
+        "biz": "However, China’s readout of the meeting contained no specific agreement on export-control adjustments or AI safeguards, nor did it say whether the U.S.-China trade truce would be extended.",
+        "note": "정상회담의 ‘회동 결과 발표문’은 readout이라고 합니다. ‘담기지 않았다’는 contained no ~로 받고, 나머지 항목은 nor did it say ~로 도치해 이어 주면 긴 나열이 정리됩니다. ‘연장 여부’는 whether ~ would be extended로 절로 풀어 쓰는 편이 자연스럽습니다.",
+        "alts": [
+          "made no mention of",
+          "the official summary did not address",
+          "offered no details on"
+        ]
+      },
+      {
+        "no": 4,
+        "ko": "중국 측 발표에 따르면 트럼프 대통령은 \"미국은 중국에 반도체를 더 많이 수출할 용의가 있다\"고 말했다.",
+        "ultra": "The U.S. is \"willing to export more\" chips to China, Trump said, per Beijing.",
+        "biz": "According to the Chinese readout, President Trump said the United States was willing to export more semiconductors to China.",
+        "note": "‘~할 용의가 있다’는 be willing to ~가 가장 정확합니다. 한국어로 옮겨진 발언을 다시 영어로 옮길 때는 실제 영어 발언과 다를 수 있으므로, 비즈니스 번역에서는 따옴표 없이 간접화법으로 처리하는 것이 안전합니다. 간접화법이라 is가 was로 바뀝니다.",
+        "alts": [
+          "is prepared to export more",
+          "is open to selling more chips",
+          "as stated in China’s readout"
+        ]
+      },
+      {
+        "no": 5,
+        "ko": "하지만 수출 대상 반도체의 종류와 물량, 허가 조건, 기존 규제 조정 여부는 제시되지 않았다.",
+        "ultra": "No word on chip types, volumes, license terms or rule changes.",
+        "biz": "However, no details were provided on the types or volumes of chips to be exported, the licensing conditions, or whether existing restrictions would be adjusted.",
+        "note": "‘제시되지 않았다’는 no details were provided on ~으로 시작하면 주어가 길어지는 것을 막을 수 있습니다. ‘수출 대상’은 to be exported로 뒤에서 수식합니다. ‘허가 조건’은 licensing conditions/terms로, 수출통제와 라이선스 계약 문맥에서 자주 쓰입니다.",
+        "alts": [
+          "remain unspecified",
+          "the scope and volume of exports",
+          "license terms were not disclosed"
+        ]
+      },
+      {
+        "no": 6,
+        "ko": "궈자쿤 중국 외교부 대변인은 이날 정례브리핑에서 반도체 협력의 구체적인 내용을 묻는 질문에 \"추가로 제공할 정보는 없다\"고 답했다.",
+        "ultra": "Pressed for details, China's foreign ministry had nothing to add.",
+        "biz": "Asked about the specifics of the chip cooperation at a regular briefing, Chinese Foreign Ministry spokesperson Guo Jiakun said he had no further information to provide.",
+        "note": "‘~을 묻는 질문에’는 Asked about ~라는 분사구문으로 문장을 여는 것이 영어 기사체의 정석입니다. ‘정례브리핑’은 regular briefing, ‘구체적인 내용’은 specifics 한 단어로 충분합니다. 직함은 소속과 함께 이름 앞에 붙입니다.",
+        "alts": [
+          "declined to elaborate",
+          "when asked for details",
+          "had nothing further to share"
+        ]
+      },
+      {
+        "no": 7,
+        "ko": "중국 측 회동 결과 발표에는 내년 1월 10일 만료되는 미중 무역휴전의 연장 여부도 포함되지 않았다.",
+        "ultra": "Nor did it address extending the trade truce, which expires January 10.",
+        "biz": "China’s readout also did not indicate whether the U.S.-China trade truce, which is set to expire on January 10 next year, would be extended.",
+        "note": "‘만료되는’은 예정된 일정이므로 is set to expire 또는 expires로 씁니다. 긴 관형절은 쉼표를 둔 which절로 끼워 넣어 부가 정보로 처리합니다. 계약·협정의 만료와 연장은 expire / extend 짝으로 함께 외워 두면 좋습니다.",
+        "alts": [
+          "is due to lapse on January 10",
+          "left open whether",
+          "the fate of the trade truce"
+        ]
+      },
+      {
+        "no": 8,
+        "ko": "제이미슨 그리어 미국 무역대표부(USTR) 대표는 앞서 이번 G20에서 무역휴전 연장 합의가 이뤄질 것으로 예상하지 않는다고 밝혔다.",
+        "ultra": "USTR Greer had not expected a truce extension at the G20.",
+        "biz": "U.S. Trade Representative Jamieson Greer had said earlier that he did not expect an agreement to extend the trade truce to be reached at the G20.",
+        "note": "‘앞서 ~라고 밝혔다’는 회동보다 먼저 일어난 일이므로 과거완료 had said earlier로 시점을 구분합니다. ‘합의가 이뤄지다’는 an agreement is reached. 영어는 ‘이뤄지지 않을 것으로 예상했다’보다 did not expect처럼 주절을 부정하는 편이 자연스럽습니다.",
+        "alts": [
+          "had played down expectations of",
+          "did not anticipate a deal",
+          "an agreement on extending the truce"
+        ]
+      },
+      {
+        "no": 9,
+        "ko": "또 중국이 보잉 항공기 250대를 주문했다며 추가 250대 구매도 추진하겠다고 밝혔다.",
+        "ultra": "Trump cited China's order for 250 Boeing jets and will seek 250 more.",
+        "biz": "President Trump also said that China had ordered 250 Boeing aircraft and that he would push for the purchase of an additional 250.",
+        "note": "한국어에서 생략된 주어(트럼프 대통령)를 영어에서는 반드시 되살려야 합니다. ‘추진하다’는 상대에게 요구해 성사시키려는 뜻이므로 push for가 적절합니다. aircraft는 단수와 복수가 같은 형태라 250 aircraft로 쓰고 s를 붙이지 않습니다.",
+        "alts": [
+          "placed an order for 250 Boeing jets",
+          "would seek a further 250",
+          "pursue the sale of another 250"
+        ]
+      }
+    ],
+    "translation": [
+      "※ 저작권 보호를 위해 원문 전체를 옮기지 않고, 기사 핵심을 비즈니스 영어로 압축 정리한 요약 번역입니다. 원문은 아래 ‘원문 기사’ 링크에서 확인하세요.",
+      "President Donald Trump and President Xi Jinping discussed semiconductors, Taiwan and the Korean Peninsula over dinner in Miami on December 15, on the sidelines of the G20 summit. The talks lasted about two hours and 36 minutes, according to a White House official cited by the South China Morning Post.",
+      "China said Trump had expressed a willingness to export more semiconductors to the country and that the two sides had agreed to cooperate in the chip sector. The White House has not issued its own readout of the meeting.",
+      "Key details remain open. China’s readout did not specify the types or volumes of chips, the licensing conditions, or whether existing restrictions would be adjusted. Asked for specifics, Foreign Ministry spokesperson Guo Jiakun said he had no further information to provide.",
+      "The readout also did not mention safeguards for advanced AI. The two leaders had agreed in principle in September to discuss the issue, and Trump had described it as perhaps the most important topic shortly before the dinner.",
+      "Nor did China say whether the bilateral trade truce, which expires on January 10 next year, would be extended. U.S. Trade Representative Jamieson Greer had said earlier that he did not expect an extension to be agreed at the G20, but was confident one would be in place before the deadline.",
+      "On the commercial front, Trump pointed to China’s increased purchases of U.S. soybeans and its order for 250 Boeing aircraft, adding that he would push for the purchase of another 250. He also floated the idea of sending U.S. crude oil to China for refining."
+    ],
+    "expressions": [
+      [
+        "1",
+        "수출을 확대하다",
+        "expand exports / increase exports",
+        "The company plans to expand exports to Southeast Asia next year."
+      ],
+      [
+        "2",
+        "~할 용의가 있다",
+        "be willing to (do) / be prepared to (do)",
+        "In light of the audit findings, the seller is willing to provide additional warranties."
+      ],
+      [
+        "3",
+        "의사를 밝히다",
+        "express a willingness to (do) / signal a willingness to (do)",
+        "The lender expressed a willingness to extend the maturity."
+      ],
+      [
+        "4",
+        "~분야에서 협력하기로 합의하다",
+        "agree to cooperate on / agree to cooperate in",
+        "The two banks agreed to cooperate on digital payments."
+      ],
+      [
+        "5",
+        "회담 결과 발표문",
+        "readout",
+        "The official readout made no reference to tariffs."
+      ],
+      [
+        "6",
+        "수출통제를 조정하다",
+        "adjust export controls",
+        "Any move to adjust export controls would lift chip stocks."
+      ],
+      [
+        "7",
+        "안전장치",
+        "safeguard / safeguards",
+        "Investors asked for stronger safeguards against misuse of funds."
+      ],
+      [
+        "8",
+        "무역휴전을 연장하다",
+        "extend the trade truce / extend a trade truce",
+        "Markets rallied on hopes that both sides would extend the trade truce."
+      ],
+      [
+        "9",
+        "만료될 예정이다",
+        "be set to expire / be due to expire",
+        "The exclusivity period is set to expire at the end of March."
+      ],
+      [
+        "10",
+        "허가 조건",
+        "licensing conditions / license terms",
+        "The deal is subject to strict licensing conditions."
+      ],
+      [
+        "11",
+        "세부 내용을 제시하지 않다",
+        "provide no details on / give no details on",
+        "Management provided no details on the planned divestiture."
+      ],
+      [
+        "12",
+        "추가로 제공할 정보가 없다",
+        "have no further information to provide / have nothing further to add",
+        "The spokesperson said the company had no further information to provide."
+      ],
+      [
+        "13",
+        "정례브리핑에서",
+        "at a regular briefing",
+        "The regulator addressed the issue at a regular briefing."
+      ],
+      [
+        "14",
+        "~을 계기로, ~에 맞춰 별도로",
+        "on the sidelines of",
+        "The CEOs met on the sidelines of the investment forum."
+      ],
+      [
+        "15",
+        "원칙적으로 합의하다",
+        "agree in principle",
+        "The parties have agreed in principle on the valuation."
+      ],
+      [
+        "16",
+        "합의에 이르다",
+        "reach an agreement",
+        "The creditors reached an agreement on the restructuring plan."
+      ],
+      [
+        "17",
+        "추가 구매를 추진하다",
+        "push for additional purchases / seek additional purchases",
+        "The supplier will push for additional purchases under the framework contract."
+      ],
+      [
+        "18",
+        "~을 주문하다",
+        "place an order for / order",
+        "The airline placed an order for 30 narrow-body jets."
+      ],
+      [
+        "19",
+        "~부터 ~까지 다양한",
+        "ranging from (A) to (B)",
+        "The fund invests in assets ranging from data centers to toll roads."
+      ],
+      [
+        "20",
+        "핵심 합의를 이행하다",
+        "implement the key consensus / implement key agreements",
+        "Both sides pledged to implement key agreements on schedule."
+      ]
+    ]
+  },
+  {
     "id": "d20261216",
     "date": "2026-12-16",
     "dateLabel": "2026년 12월 16일 (수)",
