@@ -4,6 +4,254 @@
  */
 window.ARTICLES = [
   {
+    "id": "d20261218",
+    "date": "2026-12-18",
+    "dateLabel": "2026년 12월 18일 (금)",
+    "title": "201조원 미래기금 출범…여유자금 129조원 굴린다",
+    "outlet": "연합뉴스 (Yonhap News)",
+    "url": "https://supple.kr/news/cmxqzr8wpt5i2d36i0c9bau7u",
+    "published": "2026년 12월 17일 12:20 (KST, 서플 게재 기준)",
+    "field": "경제 · 재정정책/기금운용",
+    "basis": "이번 실행에서도 네이버 ‘많이 본 뉴스’ 언론사별 랭킹 페이지는 권한 응답 시간 초과로 열리지 않아 언론사별 상위 5위 순위는 직접 확인하지 못했습니다(12/18 07시 KST경). 대신 WebSearch(extended)와 보도 범위로 판단했습니다. ‘201조 미래대응기금 출범’은 12월 17일 연합뉴스·뉴스1·파이낸셜뉴스·한국경제TV·서울파이낸스·비즈니스포스트·글로벌이코노믹 등이 일제히 다뤘고, 뉴스웍스 12월 18일 출근길 브리핑에서 한미 정상회담에 이어 두 번째로 꼽혔습니다. 한국 고유의 재정정책 이슈라 미국 쪽 화제와는 겹치지 않습니다. 미국에서 화제인 반도체주 급등·엔비디아 관련 뉴스는 12/16·12/17 기사와 주제가 겹쳐 제외했습니다. 연합뉴스 원문·네이버 뉴스 링크는 확인하지 못해 연합뉴스 기사가 실린 서플 페이지로 연결했습니다. 정확한 클릭 수는 공개되지 않아 보도 범위로 대신 판단했습니다.",
+    "summary": "정부가 미래 성장동력 등에 투자하기 위한 미래대응기금을 201조5천억원 규모로 출범시켰습니다. 올해 초과세수 39조4천억원을 추가로 넣으면서 여유자금이 약 129조2천억원으로 늘었고, 이를 채권 61.9%·주식 15.2% 등으로 배분해 연 4.2% 수익률을 목표로 운용합니다. 당분간 연기금투자풀에 맡기고, 내년 하반기에 전담운용기관(OCIO)을 선정할 계획입니다.",
+    "titleCard": {
+      "no": 1,
+      "ko": "201조원 미래기금 출범…여유자금 129조원 굴린다",
+      "ultra": "Korea Launches KRW 201T Future Fund, to Invest KRW 129T in Surplus Cash",
+      "biz": "The Korean government has launched a KRW 201 trillion future fund and will invest its KRW 129 trillion in surplus cash.",
+      "note": "‘굴린다’는 돈을 운용한다는 구어체 표현이므로 invest 또는 manage로 옮깁니다. ‘여유자금’은 당장 사업비로 쓰지 않는 돈이라 surplus cash/funds가 알맞습니다. 헤드라인에서는 현재형 Launches와 to부정사(to Invest)로 ‘이미 한 일’과 ‘앞으로 할 일’을 구분합니다."
+    },
+    "cards": [
+      {
+        "no": 2,
+        "ko": "정부가 단년도 회계주의의 한계를 극복하고 미래 성장동력 확보 등에 투자하기 위해 조성한 미래대응기금(이하 '미래기금')이 201조원 규모로 출범했다.",
+        "ultra": "Korea's KRW 201T Future Response Fund is live, built to outlast single-year budgets.",
+        "biz": "The government has launched the KRW 201 trillion Future Response Fund, created to overcome the limits of single-year budgeting and invest in areas such as future growth engines.",
+        "note": "‘단년도 회계주의’는 매년 예산을 새로 짜고 그해에 쓰는 원칙이므로 single-year budgeting으로 풀면 바로 이해됩니다. 긴 관형절 ‘~하기 위해 조성한’은 쉼표 뒤 created to ~로 돌려 핵심(출범)을 먼저 말합니다. 기금 영문명은 이해를 돕기 위한 번역으로, 공식 명칭은 다를 수 있습니다.",
+        "alts": [
+          "was set up to",
+          "annual budget constraints",
+          "secure new growth drivers"
+        ]
+      },
+      {
+        "no": 3,
+        "ko": "정부는 올해 초과세수 39조4천억원을 미래기금에 투입하고 129조원 규모의 여유자금을 채권과 주식 등에 배분해 연 4.2%의 목표수익률로 운용하기로 했다.",
+        "ultra": "KRW 39.4T in excess tax revenue goes in; KRW 129T gets invested for 4.2% a year.",
+        "biz": "The government will inject KRW 39.4 trillion of this year’s excess tax revenue into the fund and allocate roughly KRW 129 trillion in surplus cash across bonds, equities and other assets, targeting an annual return of 4.2%.",
+        "note": "‘투입하다’는 inject A into B, ‘배분하다’는 allocate A across B로 전치사까지 함께 익히세요. ‘목표수익률로 운용하다’는 문장 끝에 targeting an annual return of ~를 붙이면 간결합니다. 투자제안서에서 그대로 쓸 수 있는 구문입니다.",
+        "alts": [
+          "channel KRW 39.4 trillion into",
+          "with a target return of 4.2% per annum",
+          "higher-than-expected tax revenue"
+        ]
+      },
+      {
+        "no": 4,
+        "ko": "이날 심의회에서는 올해 초과세수(내국세 기준 56조2천억원) 중 국채상환(5조원), 지방교부세(10조8천억원) 등을 제외한 39조4천억원을 미래기금에 전입하고 이를 여유자금으로 운용하는 계획이 의결됐다.",
+        "ultra": "Approved: KRW 39.4T left after debt repayment and local grants moves into the fund.",
+        "biz": "The fund’s management committee approved a plan to transfer KRW 39.4 trillion into the fund and manage it as surplus cash. The amount is what remains of this year’s KRW 56.2 trillion in excess domestic tax revenue after items such as government debt repayment (KRW 5 trillion) and local allocation tax grants (KRW 10.8 trillion).",
+        "note": "숫자가 네 개나 들어간 문장은 ‘결정 내용’과 ‘금액의 산출 근거’ 두 문장으로 나누면 읽기 쉽습니다. ‘~을 제외한 나머지’는 what remains of A after B로 표현합니다. ‘의결하다’는 approve, ‘지방교부세’는 local allocation tax (grants)입니다.",
+        "alts": [
+          "net of debt repayment and local grants",
+          "signed off on a plan to",
+          "after deducting"
+        ]
+      },
+      {
+        "no": 5,
+        "ko": "이에 따라 미래기금의 전체 규모는 예산안 편성 당시 계획했던 162조3천억원에서 201조5천억원으로 늘어난다.",
+        "ultra": "That lifts the fund from KRW 162.3T to KRW 201.5T.",
+        "biz": "Accordingly, the fund’s total size will increase to KRW 201.5 trillion from the KRW 162.3 trillion planned when the budget proposal was drawn up.",
+        "note": "영어 경제 기사에서는 increase to (새 수치) from (이전 수치) 순서로 새 숫자를 먼저 제시하는 경우가 많습니다. ‘예산안 편성’은 draw up the budget proposal. ‘이에 따라’는 격식 있는 연결어 Accordingly로 옮겨 앞 문장의 결정에 따른 결과임을 분명히 합니다.",
+        "alts": [
+          "bringing the total to KRW 201.5 trillion",
+          "up from an initially planned KRW 162.3 trillion",
+          "expand to"
+        ]
+      },
+      {
+        "no": 6,
+        "ko": "여유자금은 애초 계획(104조4천억원)보다 24조8천억원 정도 늘어난 129조2천억원 선이 된다.",
+        "ultra": "Surplus cash: about KRW 129.2T, some KRW 24.8T above plan.",
+        "biz": "Surplus cash will come to around KRW 129.2 trillion, about KRW 24.8 trillion more than the KRW 104.4 trillion originally planned.",
+        "note": "‘~선이 된다’는 come to around ~ 또는 amount to roughly ~로 옮깁니다. 증가폭은 쉼표 뒤에 ‘차이 + more than + 기준값’ 순서로 붙이면 계산 관계가 한눈에 보입니다. ‘애초 계획’은 originally planned로 충분합니다.",
+        "alts": [
+          "amount to roughly",
+          "exceeding the original plan by",
+          "KRW 24.8 trillion above the initial target"
+        ]
+      },
+      {
+        "no": 7,
+        "ko": "목표 수익률 달성을 위해 중장기 자산을 국내 64.9%, 해외 12.2%로 구분해 운용한다.",
+        "ultra": "Mid- to long-term assets: 64.9% at home, 12.2% abroad.",
+        "biz": "To achieve the target return, medium- to long-term assets will be split between domestic investments (64.9%) and overseas investments (12.2%).",
+        "note": "‘A와 B로 구분하다’는 be split between A and B가 자연스럽고, 비중은 괄호로 처리하면 문장이 깔끔합니다. ‘중장기’는 medium- to long-term처럼 첫 단어 뒤에도 하이픈을 남깁니다. 두 비중의 합은 100%가 아닌 77.1%이므로 the rest 같은 말을 임의로 덧붙이지 않습니다.",
+        "alts": [
+          "meet the return target",
+          "be divided into domestic and overseas holdings",
+          "foreign assets"
+        ]
+      },
+      {
+        "no": 8,
+        "ko": "자산군별로는 채권 61.9%, 주식 15.2% 비중으로 배분한다.",
+        "ultra": "By asset class: 61.9% bonds, 15.2% stocks.",
+        "biz": "By asset class, 61.9% will be allocated to bonds and 15.2% to equities.",
+        "note": "‘~별로는’은 문두의 By ~로 간단히 해결됩니다. 두 번째 절에서는 반복되는 will be allocated를 생략해 15.2% to equities로 줄입니다. 투자 문서에서 주식은 stocks보다 equities, 채권은 bonds 또는 fixed income이 격식 있는 표현입니다.",
+        "alts": [
+          "in terms of asset class",
+          "a 61.9% weighting in fixed income",
+          "earmarked for equities"
+        ]
+      },
+      {
+        "no": 9,
+        "ko": "기획처는 내년 하반기 자산운용체계를 고도화하도록 자산운용지침을 전면 개정하고 전담운용기관(OCIO)을 선정해 여유자금을 전문적으로 위탁 운영할 계획이다.",
+        "ultra": "Next: new investment guidelines and an OCIO in the second half of next year.",
+        "biz": "In the second half of next year, the Ministry of Planning and Budget plans to overhaul the investment guidelines to upgrade the fund’s asset management framework, and to appoint an outsourced chief investment officer (OCIO) to manage the surplus cash professionally.",
+        "note": "‘전면 개정하다’는 revise completely보다 overhaul 한 단어가 힘 있습니다. ‘고도화’는 upgrade 또는 enhance로 옮기고 advance는 피합니다. OCIO는 outsourced chief investment officer의 약자로, 자산운용을 외부 전문기관에 통째로 맡기는 방식입니다. 처음 나올 때 풀어 써 줍니다.",
+        "alts": [
+          "fully revise the guidelines",
+          "select a dedicated external manager",
+          "outsource management to"
+        ]
+      }
+    ],
+    "translation": [
+      "※ 저작권 보호를 위해 원문 전체를 옮기지 않고, 기사 핵심을 비즈니스 영어로 압축 정리한 요약 번역입니다. 원문은 아래 ‘원문 기사’ 링크에서 확인하세요.",
+      "The Korean government has launched the Future Response Fund, a KRW 201.5 trillion vehicle designed to move beyond the limits of single-year budgeting and invest in areas such as future growth engines.",
+      "Planning and Budget Minister Park Hong-keun chaired the first meeting of the fund’s management committee on December 17, which approved the fund’s operating plan.",
+      "Under the plan, KRW 39.4 trillion of this year’s excess tax revenue will be transferred into the fund. Excess domestic tax revenue came to KRW 56.2 trillion, part of which goes to items such as government debt repayment (KRW 5 trillion) and local allocation tax grants (KRW 10.8 trillion). The transfer lifts the fund’s total size from the initially planned KRW 162.3 trillion, and its surplus cash from KRW 104.4 trillion to around KRW 129.2 trillion.",
+      "The surplus cash will be invested with a target return of 4.2% a year. Medium- to long-term assets will be split between domestic (64.9%) and overseas (12.2%) investments. By asset class, bonds will account for 61.9% and equities for 15.2%.",
+      "For now, the money will be placed temporarily in the Investment Pool for Public Funds. In the second half of next year, the ministry plans to overhaul the investment guidelines and appoint an outsourced chief investment officer (OCIO).",
+      "From early next year, the ministry will work with other ministries to move quickly on projects under the fund’s four accounts: youth, growth engines, regional development, and education and talent. Park said the fund is financed by taxpayers’ hard-earned money and pledged transparent, rigorous oversight so that not a single won is wasted."
+    ],
+    "expressions": [
+      [
+        "1",
+        "기금을 출범시키다",
+        "launch a fund",
+        "The government launched a fund to support strategic industries."
+      ],
+      [
+        "2",
+        "초과세수",
+        "excess tax revenue / surplus tax revenue",
+        "Excess tax revenue gave the government room to repay debt."
+      ],
+      [
+        "3",
+        "여유자금을 운용하다",
+        "manage surplus cash / invest surplus cash",
+        "The treasury team was hired to manage surplus cash more actively."
+      ],
+      [
+        "4",
+        "~에 자금을 투입하다",
+        "inject (funds) into / channel (funds) into",
+        "The parent company will inject KRW 50B into its struggling subsidiary."
+      ],
+      [
+        "5",
+        "목표수익률",
+        "target return",
+        "The pension fund raised its target return to 5% a year."
+      ],
+      [
+        "6",
+        "~에 배분하다",
+        "allocate (A) to (B)",
+        "We allocate 30% of the portfolio to private credit."
+      ],
+      [
+        "7",
+        "자산군별로",
+        "by asset class",
+        "By asset class, infrastructure delivered the strongest performance."
+      ],
+      [
+        "8",
+        "자산배분",
+        "asset allocation",
+        "Asset allocation drives most of a portfolio’s long-term performance."
+      ],
+      [
+        "9",
+        "채권",
+        "bonds / fixed income",
+        "Institutional investors shifted into bonds as yields rose."
+      ],
+      [
+        "10",
+        "주식",
+        "equities / stocks",
+        "The fund increased its exposure to equities in the third quarter."
+      ],
+      [
+        "11",
+        "국채를 상환하다",
+        "repay government debt / redeem government bonds",
+        "Part of the windfall will be used to repay government debt."
+      ],
+      [
+        "12",
+        "기금으로 전입하다",
+        "transfer (money) into the fund",
+        "The ministry will transfer the remaining balance into the fund."
+      ],
+      [
+        "13",
+        "계획을 의결하다",
+        "approve a plan",
+        "The board approved a plan to issue KRW 300B in corporate bonds."
+      ],
+      [
+        "14",
+        "회의를 주재하다",
+        "chair a meeting / preside over a meeting",
+        "The CFO will chair a meeting on liquidity risk tomorrow."
+      ],
+      [
+        "15",
+        "중장기 자산",
+        "medium- to long-term assets",
+        "Insurers hold medium- to long-term assets to match their liabilities."
+      ],
+      [
+        "16",
+        "지침을 전면 개정하다",
+        "overhaul the guidelines / completely revise the guidelines",
+        "The regulator plans to overhaul the guidelines on alternative investments."
+      ],
+      [
+        "17",
+        "외부위탁운용관리자(OCIO)",
+        "outsourced chief investment officer",
+        "The university appointed an outsourced chief investment officer to run its endowment."
+      ],
+      [
+        "18",
+        "운용을 위탁하다",
+        "outsource (asset) management / entrust management to",
+        "Many smaller funds outsource asset management to specialist firms."
+      ],
+      [
+        "19",
+        "미래 성장동력",
+        "future growth engine / future growth driver",
+        "The group sees battery recycling as a future growth engine."
+      ],
+      [
+        "20",
+        "~의 한계를 극복하다",
+        "overcome the limits of / overcome the limitations of",
+        "The joint venture helped both firms overcome the limits of their home markets."
+      ]
+    ]
+  },
+  {
     "id": "d20261217",
     "date": "2026-12-17",
     "dateLabel": "2026년 12월 17일 (목)",
