@@ -4,6 +4,254 @@
  */
 window.ARTICLES = [
   {
+    "id": "d20261219",
+    "date": "2026-12-19",
+    "dateLabel": "2026년 12월 19일 (토)",
+    "title": "일본은행, 기준 금리 1.5%로 인상···31년만 최고치",
+    "outlet": "경향신문 (Kyunghyang Shinmun)",
+    "url": "https://www.khan.co.kr/article/202612181326001/",
+    "published": "2026년 12월 18일 13:26 (KST, 경향신문 입력 기준)",
+    "field": "경제 · 통화정책/일본은행 · 외환",
+    "basis": "이번 실행에서도 네이버 ‘많이 본 뉴스’ 언론사별 랭킹 페이지는 권한 응답 시간 초과로 열리지 않아 언론사별 상위 5위 순위는 직접 확인하지 못했습니다(12/19 07시 KST경). 대신 WebSearch(extended)와 보도 범위로 판단했습니다. ‘일본은행 기준금리 1.5% 인상’은 12월 18일 경향신문·한국경제·서울경제·이투데이·아주경제·재경일보 등이 잇따라 다뤘습니다. 해외에서도 로이터·블룸버그·재팬타임스 등이 보도한 국제 금융시장 공통 화제로 봤지만, 미국 쪽 많이 읽힌 기사 순위는 확인하지 못했습니다. 최근 7일 기사와 겹치지 않으며, 12/7 미국 연준 기사와는 다른 중앙은행의 별개 결정입니다. 연합뉴스 원문·네이버 뉴스 링크는 확인하지 못해 경향신문 원문으로 연결했고, 주요 수치는 한국경제·로이터 보도와 대조했습니다. 정확한 클릭 수는 공개되지 않아 보도 범위로 대신 판단했습니다.",
+    "summary": "일본은행이 12월 18일 기준금리를 1.25%에서 1.5%로 올려 1995년 이후 약 31년 만에 최고 수준이 됐습니다. 6월·9월에 이은 올해 세 번째 인상으로, 한 해 세 차례 인상은 1989년 이후 처음입니다. 일본은행은 내년에도 인상 기조를 이어갈 방침이지만 기업과 가계의 대출 부담이 커질 것으로 보이며, 위원 2명은 인상에 반대했습니다.",
+    "titleCard": {
+      "no": 1,
+      "ko": "일본은행, 기준 금리 1.5%로 인상···31년만 최고치",
+      "ultra": "BOJ Hikes Rate to 1.5%, a 31-Year High",
+      "biz": "The Bank of Japan has raised its benchmark interest rate to 1.5%, the highest level in 31 years.",
+      "note": "‘31년 만에 최고치’는 헤드라인에서 a 31-year high 한 덩어리로 줄이고, 본문에서는 the highest level in 31 years로 풀어 씁니다. 헤드라인은 짧은 동사 hike를, 격식 있는 문장은 raise를 선호합니다. BOJ는 Bank of Japan의 약자입니다."
+    },
+    "cards": [
+      {
+        "no": 2,
+        "ko": "일본은행이 18일 금융정책결정회의에서 기준금리인 정책금리를 기존 1.25%에서 1.5%로 0.25%포인트 인상했다.",
+        "ultra": "BOJ lifts its policy rate 25 bp, from 1.25% to 1.5%.",
+        "biz": "At its monetary policy meeting on December 18, the Bank of Japan raised its policy rate by 25 basis points, from 1.25% to 1.5%.",
+        "note": "금리 변동폭은 by, 이전 수준은 from, 새 수준은 to로 전치사 세 개만 잡으면 완성됩니다. 0.25%포인트는 0.25 percentage points 또는 25 basis points(bp)이며, 0.25%라고만 쓰면 ‘비율로 0.25%’로 오해될 수 있습니다. ‘기준금리인 정책금리’는 같은 말의 반복이라 policy rate 하나로 옮깁니다.",
+        "alts": [
+          "by a quarter of a percentage point",
+          "increase the benchmark rate",
+          "deliver a 25 bp hike"
+        ]
+      },
+      {
+        "no": 3,
+        "ko": "이번 인상으로 일본의 기준금리는 1995년 이후 약 31년 만에 최고 수준으로 올라섰다.",
+        "ultra": "That is Japan's highest rate since 1995.",
+        "biz": "The hike takes Japan’s benchmark rate to its highest level since 1995, or in roughly 31 years.",
+        "note": "‘이번 인상으로’를 주어로 바꿔 The hike takes A to B로 쓰면 원인과 결과가 한 번에 전달됩니다. since 뒤에는 시점(1995), in 뒤에는 기간(31 years)이 오는 차이를 기억하세요. 둘 중 하나만 써도 뜻은 충분합니다.",
+        "alts": [
+          "bring the rate to a 31-year high",
+          "a level unseen since 1995",
+          "push the rate up to"
+        ]
+      },
+      {
+        "no": 4,
+        "ko": "일본은행이 올해 기준금리를 올린 것은 6월과 9월에 이어 세 번째다.",
+        "ultra": "Third hike this year, after June and September.",
+        "biz": "This is the BOJ’s third rate hike this year, following increases in June and September.",
+        "note": "‘~한 것은 …에 이어 세 번째다’는 This is the third ~, following …으로 옮깁니다. 앞의 hike를 뒤에서 increases로 바꿔 같은 단어의 반복을 피했습니다. following은 여기서 after와 같은 뜻의 전치사입니다.",
+        "alts": [
+          "mark the third increase of the year",
+          "after moves in June and September",
+          "for the third time this year"
+        ]
+      },
+      {
+        "no": 5,
+        "ko": "한 해에 세 차례 금리를 인상한 것은 거품경제 시기인 1989년 이후 처음으로, 약 37년 만에 가장 빠른 인상 속도다.",
+        "ultra": "Three hikes in a year: a first since 1989, and the fastest pace in about 37 years.",
+        "biz": "It is the first time since 1989, during the bubble economy era, that the BOJ has raised rates three times in a single year, marking the fastest pace of tightening in about 37 years.",
+        "note": "‘~이후 처음’은 It is the first time since A that B has p.p. 구문으로, that절에 현재완료를 씁니다. 쉼표 뒤 marking ~은 앞 내용의 의미를 덧붙이는 분사구문입니다. 금리 인상 흐름은 tightening(긴축)으로 바꿔 말할 수 있습니다.",
+        "alts": [
+          "not seen since the bubble era",
+          "the quickest pace of rate hikes",
+          "within a single year"
+        ]
+      },
+      {
+        "no": 6,
+        "ko": "일본은행은 내년에도 금리 인상 기조를 이어갈 방침이다.",
+        "ultra": "More hikes are planned for next year.",
+        "biz": "The BOJ intends to stay on its rate-hiking path next year.",
+        "note": "‘기조’는 stance, path, trend 중 문맥에 맞게 고릅니다. 여기서는 앞으로의 방향이므로 stay on a path가 자연스럽습니다. ‘방침이다’는 확정이 아닌 의도이므로 will보다 intends to나 plans to가 정확합니다.",
+        "alts": [
+          "maintain its tightening stance",
+          "plan to keep raising rates",
+          "continue on a tightening path"
+        ]
+      },
+      {
+        "no": 7,
+        "ko": "18일 오전 도쿄 외환시장에서 엔/달러 환율은 달러당 161엔대 초반에서 거래됐다.",
+        "ultra": "The yen traded in the low 161s per dollar Friday morning.",
+        "biz": "On the morning of December 18, the yen was trading in the low 161 range against the dollar on the Tokyo foreign exchange market.",
+        "note": "‘161엔대 초반’은 the low 161 range 또는 the low 161s, 중반은 mid-, 후반은 high나 upper를 씁니다. 영어에서는 환율보다 the yen을 주어로 쓰는 편이 자연스럽습니다. 달러당 엔 숫자가 커질수록 엔화 약세라는 점도 함께 확인하세요.",
+        "alts": [
+          "change hands at",
+          "in the low 161s to the dollar",
+          "on the Tokyo currency market"
+        ]
+      },
+      {
+        "no": 8,
+        "ko": "다만 빠른 속도의 기준금리 인상으로 일본 기업과 가계의 대출 부담이 커질 것으로 보인다.",
+        "ultra": "The catch: heavier loan burdens for firms and households.",
+        "biz": "However, the rapid pace of rate hikes is likely to increase the borrowing burden on Japanese companies and households.",
+        "note": "‘~로 인해 …이 커지다’는 원인을 주어로 삼아 A is likely to increase B로 바꾸면 간결합니다. ‘~것으로 보인다’는 be likely to 또는 be expected to로 단정의 강도를 낮춥니다. burden 뒤에는 전치사 on을 씁니다.",
+        "alts": [
+          "drive up borrowing costs for",
+          "add to the debt-servicing burden",
+          "be expected to weigh on"
+        ]
+      },
+      {
+        "no": 9,
+        "ko": "이번 기준금리 결정 회의에서 금리 인상에 신중한 ‘비둘기파’로 분류되는 아사다 도이치로 위원과 사토 아야노 위원이 인상에 반대표를 던졌다.",
+        "ultra": "Two doves, Asada and Sato, voted no.",
+        "biz": "At the meeting, board members Toichiro Asada and Ayano Sato, regarded as “doves” who are cautious about raising rates, voted against the hike.",
+        "note": "이름을 먼저 말하고 ‘비둘기파로 분류되는’은 쉼표 사이에 넣어 긴 수식어를 정리합니다. dove(비둘기파)는 완화 선호, hawk(매파)는 긴축 선호이며 형용사는 dovish, hawkish입니다. ‘반대표를 던지다’는 vote against 또는 dissent로 옮깁니다.",
+        "alts": [
+          "cast dissenting votes",
+          "dissent from the decision",
+          "dovish board members"
+        ]
+      }
+    ],
+    "translation": [
+      "※ 저작권 보호를 위해 원문 전체를 옮기지 않고, 기사 핵심을 비즈니스 영어로 압축 정리한 요약 번역입니다. 원문은 아래 ‘원문 기사’ 링크에서 확인하세요.",
+      "The Bank of Japan (BOJ) raised its policy rate by 25 basis points to 1.5% at its monetary policy meeting on December 18, taking borrowing costs to their highest level since 1995.",
+      "The move was the central bank’s third hike this year, after increases in June and September. The BOJ last raised rates three times in a single year in 1989, during the bubble economy era, making this the fastest pace of tightening in about 37 years.",
+      "The BOJ intends to keep raising rates next year. It judges that the interest rate gap with the United States is weakening the yen and pushing up import prices. The bank said financial conditions would remain accommodative for now, and that it would continue to raise the policy rate while monitoring economic activity, prices and financial conditions.",
+      "On December 9 (U.S. time), the Federal Reserve raised its own rate by 25 basis points to a range of 4.00% to 4.25%, adding to downward pressure on the yen. On the morning of December 18, the yen was trading in the low 161 range against the dollar in Tokyo. There were concerns that leaving rates unchanged would weaken the yen and raise the cost of imported energy and food.",
+      "The rapid pace of hikes is likely to increase the borrowing burden on Japanese companies and households. Kyodo News expects the BOJ to look for a rate level that cools inflation without triggering an economic slowdown.",
+      "The decision was not unanimous. Board members Toichiro Asada and Ayano Sato, both regarded as doves, voted against the hike, preferring to hold the rate at 1.25%."
+    ],
+    "expressions": [
+      [
+        "1",
+        "기준금리를 인상하다",
+        "raise the benchmark rate / hike the policy rate",
+        "The central bank is expected to raise the benchmark rate next month."
+      ],
+      [
+        "2",
+        "0.25%포인트",
+        "25 basis points / a quarter of a percentage point",
+        "The bank cut its lending rate by 25 basis points."
+      ],
+      [
+        "3",
+        "31년 만에 최고치",
+        "a 31-year high / the highest level in 31 years",
+        "Government bond yields climbed to a 31-year high."
+      ],
+      [
+        "4",
+        "1995년 이후 최고 수준",
+        "the highest level since 1995",
+        "Corporate bankruptcies reached the highest level since 1995."
+      ],
+      [
+        "5",
+        "금융정책결정회의",
+        "monetary policy meeting",
+        "Investors are waiting for the outcome of the monetary policy meeting."
+      ],
+      [
+        "6",
+        "~에 이어 세 번째",
+        "the third (one), following",
+        "This is the third acquisition this year, following deals in March and July."
+      ],
+      [
+        "7",
+        "~ 이후 처음으로",
+        "for the first time since",
+        "The company posted a quarterly loss for the first time since 2020."
+      ],
+      [
+        "8",
+        "가장 빠른 속도",
+        "the fastest pace",
+        "Exports grew at the fastest pace in four years."
+      ],
+      [
+        "9",
+        "통화 긴축",
+        "monetary tightening",
+        "Monetary tightening has cooled the housing market."
+      ],
+      [
+        "10",
+        "금리 인상 기조를 이어가다",
+        "stay on a rate-hiking path / maintain a tightening stance",
+        "The central bank plans to stay on a rate-hiking path through next year."
+      ],
+      [
+        "11",
+        "완화적인 금융환경",
+        "accommodative financial conditions",
+        "Accommodative financial conditions continue to support corporate investment."
+      ],
+      [
+        "12",
+        "금리 격차",
+        "interest rate gap / interest rate differential",
+        "A wider interest rate gap tends to draw capital into dollar assets."
+      ],
+      [
+        "13",
+        "엔화 약세",
+        "a weaker yen / yen weakness",
+        "A weaker yen boosts the overseas earnings of Japanese exporters."
+      ],
+      [
+        "14",
+        "수입 물가를 끌어올리다",
+        "push up import prices / drive up import prices",
+        "Higher oil costs will push up import prices this quarter."
+      ],
+      [
+        "15",
+        "161엔대 초반에서 거래되다",
+        "trade in the low 161 range",
+        "The yen continued to trade in the low 161 range after the announcement."
+      ],
+      [
+        "16",
+        "외환시장",
+        "foreign exchange market / currency market",
+        "Volatility in the foreign exchange market raised our hedging costs."
+      ],
+      [
+        "17",
+        "대출 부담",
+        "borrowing burden / loan burden",
+        "Lower rates would ease the borrowing burden on small businesses."
+      ],
+      [
+        "18",
+        "비둘기파",
+        "dove / dovish member",
+        "Even the most cautious dove on the board backed the decision."
+      ],
+      [
+        "19",
+        "~에 반대표를 던지다",
+        "vote against / cast a dissenting vote",
+        "Two directors voted against the proposed merger."
+      ],
+      [
+        "20",
+        "금리를 동결하다",
+        "hold rates steady / keep rates unchanged",
+        "Most economists expect the central bank to hold rates steady."
+      ]
+    ]
+  },
+  {
     "id": "d20261218",
     "date": "2026-12-18",
     "dateLabel": "2026년 12월 18일 (금)",
