@@ -4,6 +4,254 @@
  */
 window.ARTICLES = [
   {
+    "id": "d20261220",
+    "date": "2026-12-20",
+    "dateLabel": "2026년 12월 20일 (일)",
+    "title": "트럼프 무역적자 압박…韓美정상회담서 삼성·SK '1770억불' 투자 부각",
+    "outlet": "파이낸셜뉴스 (Financial News)",
+    "url": "https://www.fnnews.com/news/202612191859595641",
+    "published": "2026년 12월 19일 19:12 (KST, 파이낸셜뉴스 입력 기준)",
+    "field": "경제 · 통상/대미투자 · 반도체",
+    "basis": "이번 실행에서도 네이버 ‘많이 본 뉴스’ 언론사별 랭킹 페이지는 권한 응답 시간 초과로 열리지 않았고, 네이트 랭킹 페이지도 robots.txt로 자동 접근이 막혀 언론사별 상위 5위 순위는 직접 확인하지 못했습니다(12/20 07시 KST경). 대신 WebSearch(extended)와 보도 범위로 판단했습니다. ‘한미 정상회담, 900억 달러 무역적자 압박과 삼성·SK 대미투자’는 12월 19일 파이낸셜뉴스·서울경제·뉴스핌·뉴스1 등이 잇따라 다뤘습니다. 미국에서도 CNBC가 보도해 한·미 공통 화제로 봤지만, Yahoo News 메인은 열리지 않아 미국 쪽 많이 읽힌 기사 순위는 확인하지 못했습니다. 12/17 미중 정상회담 기사와는 다른 별개 회담이며, 정치·안보 쟁점보다 통상·투자 내용을 중심으로 골랐습니다. 연합뉴스 원문·네이버 뉴스 링크는 확인하지 못해 파이낸셜뉴스 원문으로 연결했습니다. 정확한 클릭 수는 공개되지 않아 보도 범위로 대신 판단했습니다.",
+    "summary": "트럼프 미국 대통령이 12월 18일(현지시간) 네 번째 한미 정상회담에서 한국과의 무역적자가 900억 달러에 달한다며 해소를 압박했습니다. 한국은 기존 대미 투자 합의 이행, 반도체 신규 투자, 미국산 에너지 추가 구매를 대응 방안으로 거론했고, 미국은 삼성전자와 SK하이닉스의 총 1,770억 달러 규모 투자 계획을 환영했습니다. 다만 청와대는 두 기업의 투자는 각사의 경영 판단이라고 선을 그었습니다.",
+    "titleCard": {
+      "no": 1,
+      "ko": "트럼프 무역적자 압박…韓美정상회담서 삼성·SK '1770억불' 투자 부각",
+      "ultra": "Trump Presses Seoul on Trade Gap; Samsung, SK's $177B in Spotlight",
+      "biz": "Samsung and SK hynix’s planned USD 177 billion investment came to the fore at the Korea-U.S. summit as President Trump pressed Seoul over the trade deficit.",
+      "note": "‘압박하다’는 press A on/over B로 옮기고, 헤드라인에서는 trade deficit을 더 짧은 trade gap으로 줄입니다. 1770억불은 177 billion dollars이며, ‘억 달러’는 10으로 나누면 billion이 됩니다(1,770억 → 177 billion). ‘부각되다’는 come to the fore, 헤드라인에서는 in the spotlight가 어울립니다."
+    },
+    "cards": [
+      {
+        "no": 2,
+        "ko": "도널드 트럼프 미국 대통령이 18일(현지시간) 열린 네 번째 한미 정상회담에서 한국과의 무역적자가 900억달러에 달한다며 해소를 압박했다.",
+        "ultra": "Trump at fourth summit: fix the $90B trade gap.",
+        "biz": "At the fourth Korea-U.S. summit, held on December 18 (local time), U.S. President Donald Trump pressed South Korea to address a trade deficit that he put at USD 90 billion.",
+        "note": "‘~에 달한다며’는 발언자의 주장이므로 put A at B(A를 B로 추산해 말하다)를 써서 출처를 분명히 했습니다. ‘해소를 압박하다’는 press someone to address ~로, 문제를 처리하라고 요구한다는 뜻입니다. 회담의 차수는 the fourth summit처럼 서수로 씁니다.",
+        "alts": [
+          "urge Seoul to narrow the gap",
+          "a deficit he says has reached USD 90 billion",
+          "push for a reduction in the deficit"
+        ]
+      },
+      {
+        "no": 3,
+        "ko": "트럼프 대통령은 회담을 앞둔 공개 발언에서 무역적자가 오랫동안 늘어왔다며 먼저 해결해야 할 문제로 꼽았다.",
+        "ultra": "Trump: The deficit has grown for years. Fix it first.",
+        "biz": "In public remarks ahead of the talks, President Trump said the trade deficit had been growing for a long time and singled it out as the first issue to resolve.",
+        "note": "‘~로 꼽다’는 여럿 중 하나를 지목한다는 뜻이라 single out A as B가 정확합니다. 말한 시점보다 이전부터 계속 늘어온 상황이므로 과거완료진행형 had been growing을 썼습니다. ‘~을 앞둔’은 ahead of로 간단히 처리합니다.",
+        "alts": [
+          "identify it as the top priority",
+          "prior to the meeting",
+          "name it as the first problem to solve"
+        ]
+      },
+      {
+        "no": 4,
+        "ko": "청와대 고위 관계자는 미국 측이 무역적자 문제를 제기했고, 양측이 대응 방향을 놓고 의견을 교환했다고 밝혔다.",
+        "ultra": "U.S. raised the deficit; both sides traded views.",
+        "biz": "A senior Cheong Wa Dae official said the U.S. side raised the trade deficit issue and that the two sides exchanged views on how to respond.",
+        "note": "‘문제를 제기하다’는 raise an issue, ‘의견을 교환하다’는 exchange views로 외교·협상 기사의 고정 표현입니다. said 뒤에 that절이 두 개 이어지면 두 번째 that은 살려 두어야 같은 발언임이 분명해집니다. exchange views는 합의에 이르렀다는 뜻이 아닙니다.",
+        "alts": [
+          "bring up the trade deficit",
+          "discuss possible responses",
+          "a high-ranking presidential official"
+        ]
+      },
+      {
+        "no": 5,
+        "ko": "한국 측은 기존 대미 투자 합의를 차질 없이 이행하는 한편 반도체 분야의 신규 투자와 미국산 에너지 추가 구매 등을 대응 방안으로 거론했다.",
+        "ultra": "Seoul's options: honor the deal, invest in chips, buy U.S. energy.",
+        "biz": "The Korean side cited several possible responses, including new semiconductor investment and additional purchases of U.S. energy, alongside the smooth implementation of the existing U.S. investment agreement.",
+        "note": "‘차질 없이 이행하다’는 명사구 smooth implementation이나 implement as planned로 옮깁니다. ‘거론했다’는 확정이 아니라 언급이므로 promised가 아닌 cited를 썼습니다. ‘~하는 한편’은 alongside로 묶어 나열을 정리했습니다.",
+        "alts": [
+          "carry out the agreement as planned",
+          "step up purchases of U.S. energy",
+          "put forward as options"
+        ]
+      },
+      {
+        "no": 6,
+        "ko": "청와대 고위 관계자는 한국 측이 제시한 방안에 대해 미 측도 \"하나의 방안은 될 수 있다는 정도의 반응\"을 보였다고 전했다.",
+        "ultra": "U.S. response: it could be one option.",
+        "biz": "According to the senior official, the U.S. side’s response to Korea’s proposals went only as far as suggesting that they “could be one option.”",
+        "note": "‘~라는 정도의 반응’은 긍정도 부정도 아닌 제한적 반응입니다. go only as far as ~ing(~하는 데 그치다)로 그 뉘앙스를 살렸습니다. 협상 내용을 전할 때 이런 온도 차를 agreed나 accepted로 옮기면 오역이 됩니다.",
+        "alts": [
+          "offer a measured response",
+          "stop short of endorsing",
+          "be seen as one possible option"
+        ]
+      },
+      {
+        "no": 7,
+        "ko": "미국 측은 비공개 회담에서 거론된 삼성전자와 SK하이닉스의 투자 계획에 대해 \"기본적으로 환영하는 입장\"이었다고 이 관계자는 설명했다.",
+        "ultra": "U.S. “basically welcomes” Samsung and SK hynix plans.",
+        "biz": "The official said the U.S. side “basically welcomed” the investment plans of Samsung Electronics and SK hynix, which were discussed during the closed-door talks.",
+        "note": "‘비공개 회담’은 closed-door talks가 표준 표현입니다. ‘환영하는 입장’은 position을 쓰지 않고 동사 welcome 하나로 충분합니다. 긴 수식어 ‘비공개 회담에서 거론된’은 쉼표 뒤 which절로 빼서 문장의 뼈대를 먼저 보여 줍니다.",
+        "alts": [
+          "respond favorably to",
+          "behind closed doors",
+          "be broadly supportive of"
+        ]
+      },
+      {
+        "no": 8,
+        "ko": "세부적인 규모는 삼성전자 약 1330억달러, SK하이닉스 약 440억달러다.",
+        "ultra": "Samsung: ~$133B. SK hynix: ~$44B.",
+        "biz": "By company, Samsung Electronics accounts for approximately USD 133 billion and SK hynix for approximately USD 44 billion.",
+        "note": "내역을 나눠 말할 때는 By company로 시작하고 account for(차지하다)를 씁니다. 두 번째 절에서는 반복되는 동사 accounts를 생략하고 for만 남겼습니다. 합계는 177 billion으로 제목의 1770억불과 맞습니다.",
+        "alts": [
+          "the breakdown is as follows",
+          "make up USD 133 billion of the total",
+          "roughly USD 44 billion"
+        ]
+      },
+      {
+        "no": 9,
+        "ko": "다만 청와대는 두 기업의 투자가 각사의 경영상 판단에 따른 것이라고 선을 그었다.",
+        "ultra": "Seoul: these are the companies' own decisions.",
+        "biz": "However, Cheong Wa Dae made clear that the investments are business decisions made by the respective companies.",
+        "note": "‘선을 긋다’를 draw a line으로 직역하기보다 입장을 분명히 한다는 make clear that이 자연스럽습니다. ‘경영상 판단’은 business decision 또는 management decision입니다. ‘각사의’는 respective 또는 each company’s own으로 표현합니다.",
+        "alts": [
+          "stress that the decisions rest with each company",
+          "distance itself from",
+          "at each company’s own discretion"
+        ]
+      }
+    ],
+    "translation": [
+      "※ 저작권 보호를 위해 원문 전체를 옮기지 않고, 기사 핵심을 비즈니스 영어로 압축 정리한 요약 번역입니다. 원문은 아래 ‘원문 기사’ 링크에서 확인하세요.",
+      "U.S. President Donald Trump pressed South Korea to address a trade deficit that he put at USD 90 billion during the fourth Korea-U.S. summit, held at Mar-a-Lago in Palm Beach, Florida, on December 18 (local time).",
+      "In public remarks before the talks, President Trump said the deficit had been growing for a long time and singled it out as the first issue to resolve. He also suggested that U.S. forces could be withdrawn if no solution is found. National Security Adviser Wi Sung-lac told reporters in Miami that the U.S. side had placed emphasis on the widening deficit.",
+      "According to a senior Cheong Wa Dae official, the issue came to the fore because semiconductor exports had widened the gap. The Korean side cited several possible responses: implementing the existing U.S. investment agreement as planned, making new semiconductor investments and buying more U.S. energy. The U.S. side’s response went only as far as suggesting that these could be one option.",
+      "The U.S. side “basically welcomed” the investment plans of Samsung Electronics and SK hynix, which were discussed in the closed-door session. The plans total approximately USD 177 billion, with Samsung Electronics accounting for about USD 133 billion and SK hynix for about USD 44 billion.",
+      "Cheong Wa Dae made clear, however, that the investments are the companies’ own business decisions and are separate from the USD 350 billion investment package pledged by the Korean government. The two sides did not hold detailed discussions on building DRAM production facilities in the United States.",
+      "The senior official added that the trade deficit was not seen as linked to the bilateral security consultations that the two countries aim to resume early next year."
+    ],
+    "expressions": [
+      [
+        "1",
+        "무역적자",
+        "trade deficit / trade gap",
+        "The trade deficit narrowed for the third straight month."
+      ],
+      [
+        "2",
+        "(누구에게) ~하라고 압박하다",
+        "press (someone) to / pressure (someone) to",
+        "Activist shareholders pressed the board to raise the dividend."
+      ],
+      [
+        "3",
+        "무역적자를 해소하다",
+        "address the trade deficit / resolve the trade deficit",
+        "Both governments agreed to address the trade deficit through new energy deals."
+      ],
+      [
+        "4",
+        "~의 규모를 …로 추산하다",
+        "put (something) at",
+        "Analysts put the project’s total cost at USD 2 billion."
+      ],
+      [
+        "5",
+        "~을 앞두고",
+        "ahead of / prior to",
+        "The company released its guidance ahead of the investor meeting."
+      ],
+      [
+        "6",
+        "~을 …로 지목하다",
+        "single out (something) as",
+        "The report singled out high leverage as the main risk."
+      ],
+      [
+        "7",
+        "문제를 제기하다",
+        "raise an issue / bring up an issue",
+        "The auditor raised an issue with the revenue figures."
+      ],
+      [
+        "8",
+        "의견을 교환하다",
+        "exchange views",
+        "The two CEOs exchanged views on a potential joint venture."
+      ],
+      [
+        "9",
+        "고위 관계자",
+        "senior official / high-ranking official",
+        "A senior official confirmed that the tariff talks would continue."
+      ],
+      [
+        "10",
+        "합의를 차질 없이 이행하다",
+        "implement the agreement as planned / carry out the agreement as planned",
+        "Both parties are committed to implementing the agreement as planned."
+      ],
+      [
+        "11",
+        "신규 투자",
+        "new investment",
+        "The fund has set aside USD 500 million for new investment."
+      ],
+      [
+        "12",
+        "에너지 추가 구매",
+        "additional energy purchases / additional purchases of energy",
+        "Additional energy purchases could help balance bilateral trade."
+      ],
+      [
+        "13",
+        "~하는 데 그치다",
+        "go only as far as",
+        "The statement went only as far as saying that talks were under way."
+      ],
+      [
+        "14",
+        "비공개 회담",
+        "closed-door talks / closed-door meeting",
+        "The terms were finalized during closed-door talks in New York."
+      ],
+      [
+        "15",
+        "투자 계획을 환영하다",
+        "welcome the investment plan",
+        "Local authorities welcomed the investment plan for the new plant."
+      ],
+      [
+        "16",
+        "(비중·금액을) 차지하다",
+        "account for / make up",
+        "Overseas clients account for 60% of our total sales."
+      ],
+      [
+        "17",
+        "분명히 하다, 선을 긋다",
+        "make clear that",
+        "Management made clear that no further capital increase was planned."
+      ],
+      [
+        "18",
+        "경영상 판단",
+        "business decision / management decision",
+        "Closing the factory was a difficult but necessary business decision."
+      ],
+      [
+        "19",
+        "부각되다, 전면에 떠오르다",
+        "come to the fore",
+        "Supply chain risks came to the fore during the negotiations."
+      ],
+      [
+        "20",
+        "~와 연동되다",
+        "be linked to / be tied to",
+        "Executive bonuses are linked to annual operating profit."
+      ]
+    ]
+  },
+  {
     "id": "d20261219",
     "date": "2026-12-19",
     "dateLabel": "2026년 12월 19일 (토)",
