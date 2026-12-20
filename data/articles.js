@@ -4,6 +4,254 @@
  */
 window.ARTICLES = [
   {
+    "id": "d20261221",
+    "date": "2026-12-21",
+    "dateLabel": "2026년 12월 21일 (월)",
+    "title": "지방 이전 저지 나선 한은 노조…대국민 여론전 돌입·장기전 채비",
+    "outlet": "아주경제 (Aju Business Daily)",
+    "url": "https://www.ajunews.com/view/20261220133735098",
+    "published": "2026년 12월 20일 14:37 (KST, 아주경제 입력 기준)",
+    "field": "경제 · 중앙은행/공공기관 지방 이전 · 노사",
+    "basis": "이번 실행에서도 네이버 ‘많이 본 뉴스’ 언론사별 랭킹 페이지는 권한 응답 시간 초과로 열리지 않았고, 네이트 랭킹 페이지는 robots.txt로 자동 접근이 막혀 언론사별 상위 5위 순위는 직접 확인하지 못했습니다(12/21 07시 KST경). 대신 WebSearch(extended)와 보도 범위로 판단했습니다. ‘한국은행 지방 이전 반발’은 12월 17~20일 연합뉴스(18일 ‘한은 직원 절반 이상 거리로 나왔다…29년 만의 장외집회’)·파이낸셜뉴스·아주경제·SBS Biz·뉴스투데이 등이 연일 다뤘고, 12/21 SBS 아침 주요 뉴스에도 경제 이슈로 올라 가장 넓게 보도된 경제·정책 이슈로 봤습니다. 23일 2차 공공기관 이전 발표를 앞둔 진행형 이슈입니다. 미국 쪽은 연휴 주간·PCE 물가 발표가 화제로, 한·미 공통 화제는 아닙니다(Yahoo News 메인 순위는 확인하지 못함). 최근 7일 기사(미래기금·일본은행·한미 정상회담 등)와 겹치지 않습니다. 연합뉴스 원문·네이버 뉴스 링크는 확인하지 못해 가장 최신인 아주경제 원문으로 연결했고, 카드 9는 연합뉴스 12/18 보도 내용입니다. 정확한 클릭 수는 공개되지 않아 보도 범위로 대신 판단했습니다.",
+    "summary": "정부의 한국은행 지방 이전 추진에 반발해 온 한은 노조가 20일 고위당정협의회 앞 1인 시위를 취소하고, 한은 본점 앞 피케팅과 대국민 여론전으로 방향을 바꿨습니다. 이재명 대통령은 X를 통해 공공기관 이전은 국가균형발전을 위해 불가피하며 한은이 지방에서도 독립적으로 업무를 수행할 수 있다는 입장을 밝혔고, 정부는 23일 2차 공공기관 이전 계획을 발표할 것으로 예상됩니다. 노조는 본점 이전 시 노조 합의를 받도록 하는 특별 단체협약을 추진하며 장기전에 대비하고 있습니다.",
+    "titleCard": {
+      "no": 1,
+      "ko": "지방 이전 저지 나선 한은 노조…대국민 여론전 돌입·장기전 채비",
+      "ultra": "BOK Union Fights Relocation, Takes Case to Public, Braces for Long Haul",
+      "biz": "The Bank of Korea’s labor union, moving to block the central bank’s relocation out of Seoul, has launched a public opinion campaign and is preparing for a prolonged fight.",
+      "note": "‘저지에 나서다’는 move to block 또는 fight로 옮깁니다. ‘여론전에 돌입하다’는 launch a public opinion campaign, 헤드라인에서는 take one’s case to the public이 간결합니다. ‘장기전 채비’는 brace for a long haul / prepare for a prolonged fight가 자연스럽습니다."
+    },
+    "cards": [
+      {
+        "no": 2,
+        "ko": "한은 노조는 20일 고위당정협의회를 앞두고 계획했던 총리 공관 앞 1인 시위를 취소하고, 대신 한은 본점 앞에서 피케팅을 하기로 했다.",
+        "ultra": "Union drops PM residence protest, pickets at BOK HQ instead.",
+        "biz": "The union called off a planned one-person protest outside the Prime Minister’s residence ahead of the December 20 high-level government-ruling party meeting, opting instead to picket in front of the BOK’s head office.",
+        "note": "‘취소하다’는 cancel도 되지만 계획된 행사를 접는다는 뜻의 call off가 기사체에 자주 쓰입니다. ‘대신 ~하기로 했다’는 분사구문 opting instead to ~로 붙여 한 문장으로 정리했습니다. ‘고위당정협의회’는 high-level government-ruling party meeting으로 풀어 씁니다.",
+        "alts": [
+          "scrap a planned protest",
+          "choose to stage a picket instead",
+          "in front of the central bank’s headquarters"
+        ]
+      },
+      {
+        "no": 3,
+        "ko": "정부는 오는 23일 2차 공공기관 지방 이전 계획을 발표할 것으로 예상된다.",
+        "ultra": "Gov't expected to unveil second relocation round on Dec 23.",
+        "biz": "The government is expected to announce its second round of public institution relocations on December 23.",
+        "note": "‘~할 것으로 예상된다’는 be expected to로 확정되지 않은 일정임을 드러냅니다. ‘2차’는 second round 또는 second phase로 옮깁니다. ‘발표하다’는 공식 계획 공개이므로 announce나 unveil이 적절합니다.",
+        "alts": [
+          "is set to unveil",
+          "the second phase of the relocation plan",
+          "move public agencies to the regions"
+        ]
+      },
+      {
+        "no": 4,
+        "ko": "미국을 방문 중인 이재명 대통령은 19일 X(옛 트위터)에 공공기관 이전은 국가균형발전을 위해 불가피하다는 글을 올렸다.",
+        "ultra": "Lee on X: relocation unavoidable for balanced growth.",
+        "biz": "President Lee Jae-myung, who is visiting the United States, posted on X (formerly Twitter) on December 19 that relocating public institutions is unavoidable for balanced national development.",
+        "note": "‘불가피하다’는 unavoidable 또는 inevitable입니다. ‘국가균형발전’은 balanced national development가 정부 정책 영문 명칭으로 굳어진 표현입니다. ‘~중인’은 관계절 who is visiting으로 처리해 주어 뒤에 덧붙였습니다.",
+        "alts": [
+          "an inevitable step",
+          "balanced regional development",
+          "wrote in a post on X"
+        ]
+      },
+      {
+        "no": 5,
+        "ko": "이 대통령은 20일에도 \"독립성 때문이라는 주장도 있지만, 한은이 대구나 세종에서는 독립적 업무수행이 안 되는 건 아닐 것\"이라고 적었다.",
+        "ultra": "Lee: BOK can stay independent in Daegu or Sejong.",
+        "biz": "On December 20, President Lee added, “Some argue it is about independence, but it is not as if the BOK cannot operate independently in Daegu or Sejong.”",
+        "note": "‘~라는 주장도 있지만’은 Some argue ~, but으로 상대 논리를 먼저 인정하는 구조입니다. ‘~안 되는 건 아닐 것’이라는 완곡한 반박은 it is not as if ~로 살렸습니다. ‘업무를 수행하다’는 operate 또는 carry out its duties입니다.",
+        "alts": [
+          "there is no reason the BOK could not function independently",
+          "carry out its mandate independently",
+          "while some cite independence concerns"
+        ]
+      },
+      {
+        "no": 6,
+        "ko": "강영대 노조위원장은 정부에 메시지를 충분히 전달한 만큼 앞으로는 국민 여론과 국제 여론에 호소하겠다고 밝혔다.",
+        "ultra": "Union chief: message sent, now appealing to the public and the world.",
+        "biz": "Union chief Kang Young-dae said that, having made its message clear to the government, the union would now appeal to public and international opinion.",
+        "note": "‘~한 만큼’은 이유를 나타내므로 분사구문 having made ~로 처리했습니다. ‘여론에 호소하다’는 appeal to public opinion이 정확한 짝입니다. ‘노조위원장’은 union chief 또는 union president로 씁니다.",
+        "alts": [
+          "having delivered its message",
+          "rally public support",
+          "take its case to the international community"
+        ]
+      },
+      {
+        "no": 7,
+        "ko": "노조는 노조 전임자를 4명에서 5명으로 늘리고 특별 단체협약 체결을 추진하는 등 장기전에 대비하고 있다.",
+        "ultra": "Union adds full-time staff, seeks special labor deal.",
+        "biz": "Bracing for a prolonged fight, the union plans to increase its full-time officials from four to five and to seek a special collective agreement.",
+        "note": "‘장기전에 대비하다’는 brace for a prolonged fight로, 문장 앞 분사구문으로 빼서 목적을 먼저 보여 줍니다. ‘노조 전임자’는 full-time union officials, ‘단체협약’은 collective agreement입니다. 증가는 increase from A to B로 숫자 변화를 정확히 표시합니다.",
+        "alts": [
+          "gear up for a long battle",
+          "pursue a special collective bargaining agreement",
+          "expand its full-time staff"
+        ]
+      },
+      {
+        "no": 8,
+        "ko": "특별 단체협약은 본점 직원을 이전할 경우 노조위원장의 합의를 받도록 하는 내용이 골자다.",
+        "ultra": "Key term: relocation needs union chief's consent.",
+        "biz": "The core of the special agreement is a requirement that any relocation of head office staff be subject to the union chief’s consent.",
+        "note": "‘~이 골자다’는 The core of ~ is ~ 또는 The key provision is ~로 옮깁니다. requirement that 뒤에는 동사원형(be)을 쓰는 가정법 현재가 계약·규정 문맥에 어울립니다. ‘합의를 받다’는 be subject to someone’s consent로 조건을 명확히 했습니다.",
+        "alts": [
+          "the key provision would require",
+          "require the union’s approval",
+          "contingent on the union’s agreement"
+        ]
+      },
+      {
+        "no": 9,
+        "ko": "앞서 18일에는 노조 추산 1천400명의 직원이 연차를 내고 청와대 앞에 모여 1997년 이후 29년 만에 장외집회를 열었다.",
+        "ultra": "Dec 18: 1,400 staff rally, first street protest in 29 years.",
+        "biz": "Earlier, on December 18, some 1,400 employees, according to the union’s estimate, took annual leave and gathered near Cheong Wa Dae in the first off-site rally by BOK staff in 29 years, since 1997.",
+        "note": "‘노조 추산’은 수치의 출처이므로 according to the union’s estimate를 반드시 붙입니다. ‘연차를 내다’는 take annual leave, ‘장외집회’는 off-site rally 또는 street rally입니다. ‘29년 만에 처음’은 the first ~ in 29 years로 표현합니다.",
+        "alts": [
+          "an estimated 1,400 staff, by the union’s count",
+          "stage an outdoor rally",
+          "for the first time since 1997"
+        ]
+      }
+    ],
+    "translation": [
+      "※ 저작권 보호를 위해 원문 전체를 옮기지 않고, 기사 핵심을 비즈니스 영어로 압축 정리한 요약 번역입니다. 원문은 아래 ‘원문 기사’ 링크에서 확인하세요.",
+      "The Bank of Korea’s labor union, which has been fighting the government’s push to move the central bank out of Seoul, is shifting to a public opinion campaign and preparing for a prolonged battle.",
+      "The union called off a one-person protest it had planned outside the Prime Minister’s residence ahead of the December 20 high-level government-ruling party meeting and will instead picket in front of the BOK’s head office. The government is expected to announce its second round of public institution relocations on December 23.",
+      "President Lee Jae-myung, who is visiting the United States, wrote on X on December 19 that relocating public institutions is unavoidable for balanced national development. In a follow-up post on December 20, he said that while some cite independence, it is not as if the BOK cannot operate independently in Daegu or Sejong.",
+      "Union chief Kang Young-dae said the union had made its message clear to the government and would now appeal to public and international opinion.",
+      "To prepare for a long fight, the union plans to increase its full-time officials from four to five and to seek a special collective agreement, the core of which would require the union chief’s consent for any relocation of head office staff.",
+      "The dispute has escalated over the past week. On December 18, some 1,400 employees, by the union’s estimate, took annual leave to rally near Cheong Wa Dae, the first off-site protest by BOK staff in 29 years. Governor Shin Hyun-song and senior managers have also voiced opposition, arguing that central banks in advanced economies are located in financial centers."
+    ],
+    "expressions": [
+      [
+        "1",
+        "지방 이전",
+        "relocation to the regions / regional relocation",
+        "The firm’s regional relocation is expected to cut operating costs by 15%."
+      ],
+      [
+        "2",
+        "~을 저지하다",
+        "block / thwart",
+        "Minority shareholders moved to block the proposed merger."
+      ],
+      [
+        "3",
+        "여론전에 돌입하다",
+        "launch a public opinion campaign / take (one's) case to the public",
+        "The company launched a public opinion campaign to win support for the takeover."
+      ],
+      [
+        "4",
+        "장기전에 대비하다",
+        "brace for a prolonged fight / prepare for a long haul",
+        "Investors are bracing for a prolonged fight over the board seats."
+      ],
+      [
+        "5",
+        "(계획된 행사를) 취소하다",
+        "call off / cancel",
+        "The two firms called off the deal after due diligence."
+      ],
+      [
+        "6",
+        "피케팅을 하다",
+        "picket / stage a picket",
+        "Workers picketed outside the headquarters during the shareholder meeting."
+      ],
+      [
+        "7",
+        "~할 것으로 예상되다",
+        "be expected to / be set to",
+        "The central bank is expected to hold rates steady next month."
+      ],
+      [
+        "8",
+        "공공기관",
+        "public institution / public agency",
+        "Several public institutions will move their headquarters by 2028."
+      ],
+      [
+        "9",
+        "국가균형발전",
+        "balanced national development / balanced regional development",
+        "The tax incentives are designed to promote balanced national development."
+      ],
+      [
+        "10",
+        "불가피하다",
+        "unavoidable / inevitable",
+        "Management said further cost cuts were unavoidable."
+      ],
+      [
+        "11",
+        "독립성",
+        "independence / autonomy",
+        "Markets value the central bank’s independence from political pressure."
+      ],
+      [
+        "12",
+        "업무를 수행하다",
+        "operate / carry out (one's) duties",
+        "The new office will allow the team to operate more efficiently."
+      ],
+      [
+        "13",
+        "여론에 호소하다",
+        "appeal to public opinion",
+        "The activist fund appealed to public opinion ahead of the vote."
+      ],
+      [
+        "14",
+        "노조 전임자",
+        "full-time union official",
+        "The agreement allows two full-time union officials at each plant."
+      ],
+      [
+        "15",
+        "단체협약",
+        "collective agreement / collective bargaining agreement",
+        "The new collective agreement includes a 4% wage increase."
+      ],
+      [
+        "16",
+        "~의 골자다",
+        "the core of (something) is / the key provision is",
+        "The core of the proposal is a phased reduction in leverage."
+      ],
+      [
+        "17",
+        "~의 합의를 받아야 하다",
+        "be subject to (someone's) consent / require (someone's) approval",
+        "Any asset sale is subject to the lenders’ consent."
+      ],
+      [
+        "18",
+        "노조 추산",
+        "according to the union's estimate / by the union's count",
+        "By the union’s count, more than 2,000 workers joined the strike."
+      ],
+      [
+        "19",
+        "연차를 내다",
+        "take annual leave / take a day off",
+        "Many staff took annual leave during the holiday week."
+      ],
+      [
+        "20",
+        "반대 입장을 밝히다",
+        "voice opposition / come out against",
+        "Several institutional investors voiced opposition to the spin-off."
+      ]
+    ]
+  },
+  {
     "id": "d20261220",
     "date": "2026-12-20",
     "dateLabel": "2026년 12월 20일 (일)",
