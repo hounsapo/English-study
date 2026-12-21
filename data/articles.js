@@ -4,6 +4,254 @@
  */
 window.ARTICLES = [
   {
+    "id": "d20261222",
+    "date": "2026-12-22",
+    "dateLabel": "2026년 12월 22일 (화)",
+    "title": "회사채 이어 CP 금리까지 치솟아",
+    "outlet": "한국경제 (The Korea Economic Daily)",
+    "url": "https://www.hankyung.com/article/2026122135771",
+    "published": "2026년 12월 21일 17:42 (KST, 한국경제 입력 기준)",
+    "field": "경제 · 금융/채권·단기자금 시장 · 기업 자금조달",
+    "basis": "이번 실행에서도 네이버 ‘많이 본 뉴스’ 언론사별 랭킹 페이지는 권한 응답 시간 초과로 열리지 않았고, 네이트 랭킹은 robots.txt로 자동 접근이 막혀 언론사별 상위 5위 순위는 직접 확인하지 못했습니다(12/22 07시 KST경). 대신 WebSearch(extended)와 보도 범위로 판단했습니다. ‘회사채·CP 금리 급등에 따른 기업 자금조달 부담’은 12월 15일(‘막힌 회사채, 치솟는 CP금리’)부터 20일 대한상의 설문(파이낸셜뉴스·이코노뉴스 등), 21일 한국경제 보도까지 이어진 진행형 금융 이슈이며, 네이트 뉴스에도 송고돼 경제 섹션 주요 기사로 다뤄졌습니다. 같은 기간 한국은행 지방 이전·한미 정상회담 등은 최근 7일 안에 이미 다뤄 제외했습니다. 미국 쪽은 AI칩 수출통제·PCE 물가 발표가 화제로, 한·미 공통 화제는 아닙니다(Yahoo News 메인 순위는 확인하지 못함). 연합뉴스·네이버 뉴스 링크는 확인하지 못해 한국경제 원문으로 연결했습니다. 정확한 클릭 수는 공개되지 않아 보도 범위로 대신 판단했습니다.",
+    "summary": "기준금리 인상 여파로 회사채 금리가 치솟자 기업들이 단기 자금조달 수단인 기업어음(CP)으로 몰리면서, 91일물 A1 CP 금리가 21일 연 3.91%로 8월 말보다 0.69%포인트 급등했습니다. AA-급 3년물 회사채 금리도 4개월 새 2.9%에서 4.3% 수준으로 올라, 회사채와 CP 금리 차는 9월 1.47%포인트에서 0.23%포인트로 좁혀졌습니다. 기업들은 롯데칠성음료·LS처럼 은행 대출로 조달 창구를 넓히고 있으며, 대한상의 조사에서는 응답 기업의 60%가 1년 전보다 회사채 발행 여건이 악화했다고 답했습니다.",
+    "titleCard": {
+      "no": 1,
+      "ko": "회사채 이어 CP 금리까지 치솟아",
+      "ultra": "After Corporate Bonds, CP Rates Soar Too",
+      "biz": "Following the surge in corporate bond yields, rates on commercial paper (CP) have now climbed sharply as well.",
+      "note": "‘~에 이어 …까지’는 following ~, … as well 또는 after ~, … too로 누적의 의미를 살립니다. ‘치솟다’는 soar / surge / spike가 기사체에 어울리고, 채권은 rate보다 yield를 쓰는 것이 정확합니다. CP는 commercial paper의 약자이며 첫 등장 시 풀어 씁니다."
+    },
+    "cards": [
+      {
+        "no": 2,
+        "ko": "회사채에 이어 기업의 대표적인 단기 자금조달 수단인 기업어음(CP) 금리가 급등하고 있다.",
+        "ultra": "CP rates are spiking, after corporate bonds.",
+        "biz": "Following corporate bonds, rates on commercial paper (CP), a key short-term funding tool for companies, are rising sharply.",
+        "note": "‘대표적인 단기 자금조달 수단’은 동격 삽입구 a key short-term funding tool for companies로 처리해 CP를 설명했습니다. ‘급등하고 있다’는 진행형 are rising sharply 또는 are spiking으로 현재 진행 중인 흐름을 강조합니다.",
+        "alts": [
+          "a go-to source of short-term financing",
+          "CP rates have jumped",
+          "on the heels of the corporate bond sell-off"
+        ]
+      },
+      {
+        "no": 3,
+        "ko": "21일 금융투자협회에 따르면 만기 91일짜리 최상위 신용등급(A1) CP의 금리는 이날 연 3.91%를 기록했다.",
+        "ultra": "91-day A1 CP hit 3.91% on Dec 21 (KOFIA).",
+        "biz": "According to the Korea Financial Investment Association, the yield on 91-day commercial paper with the top A1 credit rating stood at 3.91% per annum on December 21.",
+        "note": "‘~에 따르면’은 According to ~로 출처를 앞세웁니다. ‘만기 91일짜리’는 91-day처럼 하이픈 형용사로 압축하고, ‘최상위 신용등급’은 top credit rating입니다. ‘연 3.91%를 기록했다’는 stood at 3.91% (per annum)가 금리 보도의 정형 표현입니다.",
+        "alts": [
+          "came in at 3.91% a year",
+          "top-rated (A1) 91-day CP",
+          "data from the Korea Financial Investment Association showed"
+        ]
+      },
+      {
+        "no": 4,
+        "ko": "지난 8월 말(연 3.22%) 대비 0.69%포인트 급등했다.",
+        "ultra": "Up 69bp from 3.22% at end-August.",
+        "biz": "That is a jump of 0.69 percentage points from 3.22% at the end of August.",
+        "note": "%포인트는 percentage points 또는 basis points(69bp)로 옮겨야 하며, percent로 쓰면 의미가 달라집니다. ‘~대비’는 from ~ 또는 compared with ~로 비교 기준을 표시합니다.",
+        "alts": [
+          "a 69-basis-point increase",
+          "up from 3.22% in late August",
+          "surged 0.69 percentage points"
+        ]
+      },
+      {
+        "no": 5,
+        "ko": "은행 대출 금리에 영향을 미치는 양도성예금증서(CD) 91일 만기 금리는 같은 기간 연 3.12%에서 연 3.42%로 0.30%포인트 오르는 데 그쳤다.",
+        "ultra": "91-day CD rate rose only 30bp, to 3.42%.",
+        "biz": "By contrast, the 91-day certificate of deposit (CD) rate, which influences bank lending rates, rose only 0.30 percentage points over the same period, from 3.12% to 3.42%.",
+        "note": "‘~하는 데 그쳤다’는 rose only ~로 상대적으로 작은 폭임을 드러내고, 앞 문장과 대비되므로 By contrast를 붙였습니다. ‘~에 영향을 미치는’은 관계절 which influences ~ 또는 a benchmark for ~로 처리합니다.",
+        "alts": [
+          "a benchmark for bank lending rates",
+          "edged up a more modest 30bp",
+          "over the same period"
+        ]
+      },
+      {
+        "no": 6,
+        "ko": "회사채 금리는 ‘AA-’ 신용등급 기준 3년물이 연 4.3% 수준을 나타냈다.",
+        "ultra": "3-yr AA- corporate bonds yield ~4.3%.",
+        "biz": "Yields on three-year corporate bonds rated AA- stood at around 4.3%, up from roughly 2.9% four months earlier at the end of August.",
+        "note": "‘~기준 3년물’은 three-year bonds rated AA-로 등급을 후치 수식합니다. ‘수준’은 around / roughly로 근사치임을 나타냅니다. 바로 다음 문장(8월 말 2.9%)을 합쳐 변화 폭을 한 문장에 담았습니다.",
+        "alts": [
+          "the three-year AA- corporate bond yield",
+          "hovered around 4.3%",
+          "versus about 2.9% at end-August"
+        ]
+      },
+      {
+        "no": 7,
+        "ko": "DB증권에 따르면 지난 9월 1.47%포인트까지 벌어진 AA-급 회사채 3년 만기와 CP 3개월 만기 금리 차는 이달 0.23%포인트로 좁혀졌다.",
+        "ultra": "Bond-CP spread narrows to 23bp from 147bp.",
+        "biz": "According to DB Securities, the spread between three-year AA- corporate bonds and three-month CP, which had widened to 1.47 percentage points in September, has narrowed to 0.23 percentage points this month.",
+        "note": "‘금리 차’는 spread, ‘벌어지다/좁혀지다’는 widen / narrow가 짝을 이룹니다. ‘~까지 벌어진’은 과거완료 had widened to로 시점의 선후를 드러냈습니다.",
+        "alts": [
+          "the yield gap has compressed to 23bp",
+          "the spread tightened",
+          "from a September peak of 147bp"
+        ]
+      },
+      {
+        "no": 8,
+        "ko": "CP 금리 급등은 기준금리 인상 여파로 회사채 금리가 치솟자 조달금리를 낮추려는 기업들의 단기 발행 수요가 몰린 결과다.",
+        "ultra": "Firms flocked to short-term CP as rate hike lifted bond yields.",
+        "biz": "The spike in CP rates reflects a rush of short-term issuance by companies seeking to lower their funding costs after the base rate hike drove corporate bond yields sharply higher.",
+        "note": "‘~한 결과다’는 reflects ~ 또는 is the result of ~로 인과를 정리합니다. ‘수요가 몰리다’는 a rush of / flock to가 생생합니다. ‘조달금리’는 funding costs, ‘기준금리 인상 여파로’는 after the base rate hike drove ~로 풀었습니다.",
+        "alts": [
+          "in the wake of the rate hike",
+          "companies piled into short-term borrowing",
+          "to bring down their cost of funding"
+        ]
+      },
+      {
+        "no": 9,
+        "ko": "대한상공회의소가 지난 20일 발표한 비금융기업 120곳 설문조사에서 응답 기업 60%는 “1년 전보다 회사채 발행 여건이 악화했다”고 답했다.",
+        "ultra": "60% of firms say bond issuance conditions have worsened.",
+        "biz": "In a survey of 120 non-financial companies released by the Korea Chamber of Commerce and Industry on December 20, 60% of respondents said conditions for issuing corporate bonds had deteriorated from a year earlier.",
+        "note": "‘설문조사에서 응답 기업 ~%는’은 In a survey of ~, X% of respondents said가 정형 구조입니다. ‘여건이 악화하다’는 conditions deteriorated / worsened이며, 간접화법이라 시제를 had deteriorated로 맞췄습니다.",
+        "alts": [
+          "the issuance environment has worsened",
+          "compared with a year ago",
+          "polled 120 non-financial firms"
+        ]
+      }
+    ],
+    "translation": [
+      "※ 저작권 보호를 위해 원문 전체를 옮기지 않고, 기사 핵심을 비즈니스 영어로 압축 정리한 요약 번역입니다. 원문은 아래 ‘원문 기사’ 링크에서 확인하세요.",
+      "Following corporate bonds, rates on commercial paper (CP), a key short-term funding tool for Korean companies, are rising sharply.",
+      "According to the Korea Financial Investment Association, the yield on 91-day CP with the top A1 rating stood at 3.91% per annum on December 21, up 0.69 percentage points from 3.22% at the end of August. Over the same period, the 91-day CD rate, which influences bank lending rates, rose only 0.30 percentage points, from 3.12% to 3.42%.",
+      "Yields on three-year AA- corporate bonds were around 4.3%, compared with roughly 2.9% four months earlier. According to DB Securities, the spread between three-year AA- bonds and three-month CP, which had widened to 1.47 percentage points in September, has narrowed to 0.23 percentage points this month.",
+      "The spike in CP rates reflects a rush of short-term issuance by companies seeking to lower funding costs after the base rate hike drove corporate bond yields higher. Competition among banks to win loans to blue-chip corporates, amid curbs on household lending and a policy push to expand productive finance, is also steering companies toward bank loans.",
+      "Companies are diversifying their funding sources. Lotte Chilsung Beverage disclosed on December 17 that it would keep its short-term borrowing limit at KRW 400B, the same as last year, but split it into KRW 330B of CP and KRW 70B of bank borrowing. LS, the holding company of LS Group, fully repaid KRW 140B of outstanding CP by the end of September and took out a new KRW 70B short-term loan from NongHyup Bank.",
+      "Funding conditions remain tight: in a survey of 120 non-financial companies released by the Korea Chamber of Commerce and Industry on December 20, 60% of respondents said conditions for issuing corporate bonds had worsened from a year earlier."
+    ],
+    "expressions": [
+      [
+        "1",
+        "회사채",
+        "corporate bond",
+        "The company raised KRW 300B through a three-year corporate bond issue."
+      ],
+      [
+        "2",
+        "기업어음(CP)",
+        "commercial paper / CP",
+        "The firm rolled over its maturing commercial paper at a higher rate."
+      ],
+      [
+        "3",
+        "단기 자금조달 수단",
+        "short-term funding tool / source of short-term financing",
+        "Commercial paper remains a key source of short-term financing for mid-cap firms."
+      ],
+      [
+        "4",
+        "금리가 치솟다",
+        "rates soar / yields surge",
+        "Bond yields surged after the central bank signaled further hikes."
+      ],
+      [
+        "5",
+        "~에 따르면",
+        "according to (someone)",
+        "According to the rating agency, default risk in the sector has eased."
+      ],
+      [
+        "6",
+        "신용등급",
+        "credit rating",
+        "The upgrade to its credit rating lowered the company's borrowing costs."
+      ],
+      [
+        "7",
+        "연 ~%를 기록하다",
+        "stand at ~% per annum / come in at ~% a year",
+        "The three-year Treasury yield stood at 3.54% per annum."
+      ],
+      [
+        "8",
+        "%포인트 급등하다",
+        "jump ~ percentage points / rise ~ basis points",
+        "The spread jumped 50 basis points in a single week."
+      ],
+      [
+        "9",
+        "양도성예금증서(CD)",
+        "certificate of deposit / CD",
+        "Floating-rate loans are often priced off the 91-day CD rate."
+      ],
+      [
+        "10",
+        "~하는 데 그치다",
+        "rise only / be limited to",
+        "Revenue rose only 2%, well below market expectations."
+      ],
+      [
+        "11",
+        "같은 기간",
+        "over the same period",
+        "Operating profit doubled over the same period."
+      ],
+      [
+        "12",
+        "금리 차",
+        "spread / yield gap",
+        "The spread between corporate and government bonds has widened."
+      ],
+      [
+        "13",
+        "(격차가) 좁혀지다",
+        "narrow / tighten",
+        "Credit spreads tightened as investor sentiment improved."
+      ],
+      [
+        "14",
+        "기준금리 인상",
+        "base rate hike / policy rate increase",
+        "The base rate hike pushed up mortgage costs across the board."
+      ],
+      [
+        "15",
+        "조달금리",
+        "funding cost / cost of funding",
+        "The bank aims to lower its funding costs by attracting more deposits."
+      ],
+      [
+        "16",
+        "~의 여파로",
+        "in the wake of (something) / on the back of (something)",
+        "In the wake of the rate hike, several firms postponed bond issues."
+      ],
+      [
+        "17",
+        "우량 대기업 여신",
+        "loans to blue-chip corporates / prime corporate lending",
+        "Banks are competing aggressively for loans to blue-chip corporates."
+      ],
+      [
+        "18",
+        "자금조달 창구를 다변화하다",
+        "diversify funding sources",
+        "The company plans to diversify its funding sources beyond bank loans."
+      ],
+      [
+        "19",
+        "공시하다",
+        "disclose / announce in a regulatory filing",
+        "The company disclosed the share buyback in a regulatory filing."
+      ],
+      [
+        "20",
+        "발행 여건이 악화하다",
+        "issuance conditions deteriorate / worsen",
+        "Issuance conditions deteriorated as market volatility increased."
+      ]
+    ]
+  },
+  {
     "id": "d20261221",
     "date": "2026-12-21",
     "dateLabel": "2026년 12월 21일 (월)",
