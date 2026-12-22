@@ -4,6 +4,254 @@
  */
 window.ARTICLES = [
   {
+    "id": "d20261223",
+    "date": "2026-12-23",
+    "dateLabel": "2026년 12월 23일 (수)",
+    "title": "美의회, 대중 첨단 AI칩 수출통제법 가결…中 대응조치 예고(종합)",
+    "outlet": "연합뉴스 (Yonhap News)",
+    "url": "https://www.koreatimes.com/article/11636338",
+    "published": "2026년 12월 21일 18:00 (KST, 연합뉴스 종합 기사 · 미주한국일보 게재 기준)",
+    "field": "경제 · 산업/반도체 · 통상·수출통제 정책",
+    "basis": "이번 실행에서도 네이버 ‘많이 본 뉴스’ 언론사별 랭킹 페이지는 권한 응답 시간 초과로 열리지 않았고, 네이트 랭킹은 robots.txt로 자동 접근이 막혀 언론사별 상위 5위 순위는 직접 확인하지 못했습니다(12/23 07시 KST경). 대신 WebSearch(extended)와 보도 범위로 판단했습니다. ‘美 의회 대중 AI칩 수출통제법 가결’은 연합뉴스(12/21 속보·종합)를 시작으로 네이트 뉴스에 ‘美하원도 반도체 수출통제 법안 만장일치 가결…삼전닉스 영향권’(12/22), ‘美 반도체 수출 통제법 통과에…희비 엇갈린 뉴욕 증시’(12/23) 등 후속 보도가 이어지며 경제 섹션 주요 이슈로 다뤄졌습니다. 미국 쪽에서도 AP·워싱턴포스트·NYT가 하원 331대 0 가결을 보도했고, 미국 비즈니스 뉴스 정리에 ‘의회 반도체 수출통제법 통과’가 증시 뉴스로 올라 한·미 공통 화제로 판단했습니다(Yahoo News 메인 순위는 확인하지 못함). 12월 16일 ‘엔비디아 중국용 칩 출하중단’과 같은 분야지만, 이번에는 의회 입법과 동맹국 장비 통제(매치법)라는 별개 사건이라 선정했습니다. 네이버 뉴스 링크는 확인하지 못해 연합뉴스 기사를 게재한 미주한국일보 페이지로 연결했습니다. 정확한 클릭 수는 공개되지 않아 보도 범위로 대신 판단했습니다.",
+    "summary": "미국 하원이 21일(현지시간) 중국의 첨단 AI 반도체·관련 기술 접근을 막는 수출통제 강화 법안을 찬성 331표, 반대 0표로 가결해, 전날 상원에 이어 만장일치로 통과시켰습니다. 법안은 AI 감시법·칩 보안법·매치법(MATCH Act)을 묶은 것으로 트럼프 대통령 서명만 남았지만 서명 여부는 불투명하며, 중국은 대응조치를 예고해 1월 10일 끝나는 미중 무역휴전 연장 협상의 변수로 떠올랐습니다. 동맹국 장비 통제를 미국 수준으로 끌어올리는 매치법이 발효되면 중국에 장비·소재를 공급하는 한국 업체와 중국 공장을 운영하는 삼성전자·SK하이닉스가 영향을 받을 수 있다는 분석과 반사이익 전망이 함께 나옵니다.",
+    "titleCard": {
+      "no": 1,
+      "ko": "美의회, 대중 첨단 AI칩 수출통제법 가결…中 대응조치 예고(종합)",
+      "ultra": "US Congress Passes China AI Chip Export Curbs; Beijing Vows Response",
+      "biz": "The US Congress has passed legislation tightening export controls on advanced AI chips to China, and Beijing has signaled it will retaliate.",
+      "note": "‘대중(對中)’은 ‘대중(大衆)’이 아니라 ‘중국을 상대로 한’이므로 to China / China-bound로 옮깁니다. ‘수출통제법’은 export control bill/legislation, 헤드라인에서는 짧게 export curbs가 자주 쓰입니다. ‘대응조치 예고’는 vows countermeasures / signals retaliation이 자연스럽습니다."
+    },
+    "cards": [
+      {
+        "no": 2,
+        "ko": "미국 의회가 중국의 첨단 인공지능(AI) 반도체 및 관련 기술 접근을 차단하기 위한 수출통제 강화 법안을 통과시켰다.",
+        "ultra": "Congress passed a bill to block China's access to advanced AI chips.",
+        "biz": "The US Congress has passed a bill to strengthen export controls, aimed at cutting off China's access to advanced AI chips and related technologies.",
+        "note": "‘접근을 차단하다’는 cut off / block (someone's) access to로 옮기는 것이 정석입니다. ‘~을 위한 강화 법안’은 a bill to strengthen ..., aimed at ~처럼 목적을 분사구로 뒤에 붙이면 문장이 깔끔해집니다.",
+        "alts": [
+          "curb China's access to cutting-edge AI semiconductors",
+          "tighten export restrictions",
+          "deny China access to"
+        ]
+      },
+      {
+        "no": 3,
+        "ko": "법안 발효까지는 도널드 트럼프 대통령의 서명만 남겨두게 됐다.",
+        "ultra": "Only Trump's signature remains.",
+        "biz": "The bill now needs only President Donald Trump's signature to become law.",
+        "note": "‘발효까지 서명만 남았다’는 now needs only (someone's) signature to become law / awaits the president's signature가 관용 표현입니다. ‘발효되다’는 take effect / become law로 구분해 쓰며, 법안이 법률이 되는 단계는 become law가 정확합니다.",
+        "alts": [
+          "now heads to the president's desk",
+          "awaits President Trump's signature",
+          "is one signature away from becoming law"
+        ]
+      },
+      {
+        "no": 4,
+        "ko": "하원은 21일(현지시간) 본회의에서 법안을 찬성 331표, 반대 0표로 가결했으며, 전날 상원에 이어 만장일치로 통과됐다.",
+        "ultra": "The House voted 331-0, following the Senate.",
+        "biz": "The House approved the bill 331-0 in a floor vote on the 21st (local time), following unanimous passage in the Senate the previous day.",
+        "note": "표결 결과는 ‘찬성 331, 반대 0’을 331-0(three thirty-one to nothing)으로 쓰는 것이 영어 기사 관례입니다. ‘본회의’는 floor vote/floor session, ‘만장일치로’는 unanimously / unanimous passage로 표현합니다.",
+        "alts": [
+          "passed the House by a vote of 331 to 0",
+          "cleared the Senate unanimously",
+          "in a full chamber vote"
+        ]
+      },
+      {
+        "no": 5,
+        "ko": "법안은 의회 감독을 강화하는 AI 감시법, 칩 위치 추적·밀반출 탐지 장치를 의무화하는 칩 보안법, 동맹국 장비 통제를 미국 수준으로 높이는 매치법을 묶은 것이다.",
+        "ultra": "It bundles three bills: AI Overwatch, Chip Security and MATCH.",
+        "biz": "The package combines three measures: the AI Overwatch Act, which expands congressional oversight; the Chip Security Act, which mandates location-tracking and anti-smuggling features on chips; and the MATCH Act, which requires allies to align their equipment controls with US standards.",
+        "note": "‘~을 묶은 것이다’는 combines / bundles로, 여러 항목은 콜론(:)과 세미콜론(;)으로 나열하면 투자제안서처럼 정돈된 문장이 됩니다. ‘~ 수준으로 높이다’는 align ... with US standards / bring ... up to US standards가 자연스럽습니다.",
+        "alts": [
+          "rolls three bills into one package",
+          "bring allied controls up to US standards",
+          "require chip-tracking technology"
+        ]
+      },
+      {
+        "no": 6,
+        "ko": "그동안 대중 반도체 수출통제 강화에 부정적 입장을 보여온 트럼프 대통령이 법안에 서명할지는 불투명하다고 뉴욕타임스(NYT)와 WP는 전했다.",
+        "ultra": "Trump may not sign it, NYT and WP say.",
+        "biz": "The New York Times and The Washington Post reported that it remains unclear whether Trump, who has been reluctant to tighten chip export controls on China, will sign the bill.",
+        "note": "‘불투명하다’는 it remains unclear whether ~ / it is uncertain whether ~로 옮깁니다. ‘부정적 입장을 보여온’은 has been reluctant to / has resisted가 negative보다 정확한 뉘앙스입니다.",
+        "alts": [
+          "it is far from certain whether",
+          "has been lukewarm on",
+          "has pushed back against"
+        ]
+      },
+      {
+        "no": 7,
+        "ko": "중국 외교부 대변인은 “미국의 국가 안보 확대해석과 수출 통제 남용, 불법 제재에 단호히 반대한다”고 밝혔다.",
+        "ultra": "China firmly opposes US export-control abuse.",
+        "biz": "A Chinese Foreign Ministry spokesperson said Beijing firmly opposes Washington's overstretching of the concept of national security, its abuse of export controls and its illegal sanctions.",
+        "note": "‘국가 안보 확대해석’은 중국 측 공식 영어 표현인 overstretching the concept of national security를 그대로 쓰는 것이 좋습니다. ‘단호히 반대한다’는 firmly opposes, ‘남용’은 abuse of로 표현합니다.",
+        "alts": [
+          "resolutely opposes",
+          "the weaponization of export controls",
+          "unilateral sanctions"
+        ]
+      },
+      {
+        "no": 8,
+        "ko": "내년 1월 10일 종료되는 미중 무역휴전의 연장 여부가 확정되지 않은 가운데, 중국이 희토류 수출통제 등으로 맞대응할 수 있다는 관측이 나온다.",
+        "ultra": "China may hit back with rare-earth curbs.",
+        "biz": "With no decision yet on extending the US-China trade truce that expires on January 10, observers expect China could retaliate with measures such as rare-earth export controls.",
+        "note": "‘~ 가운데’는 With no decision yet on ~ 처럼 with 분사구문으로 배경을 깔면 자연스럽습니다. ‘맞대응하다’는 retaliate / hit back, ‘무역휴전’은 trade truce가 표준 용어입니다.",
+        "alts": [
+          "as the truce extension remains unresolved",
+          "respond in kind",
+          "rare-earth export restrictions"
+        ]
+      },
+      {
+        "no": 9,
+        "ko": "이에 따라 중국 기업에 장비와 소재를 공급하는 한국 업체들은 물론 중국 내 생산시설을 운영하는 삼성전자와 SK하이닉스도 직간접적인 영향권에 들어갈 가능성이 있다.",
+        "ultra": "Samsung and SK hynix could be affected.",
+        "biz": "As a result, not only Korean suppliers of equipment and materials to Chinese companies but also Samsung Electronics and SK hynix, which operate production facilities in China, could face direct or indirect exposure.",
+        "note": "‘A는 물론 B도’는 not only A but also B로 옮깁니다. ‘영향권에 들어가다’는 face exposure / be affected가 비즈니스 문서에 맞고, ‘직간접적인’은 direct or indirect로 씁니다.",
+        "alts": [
+          "could be caught in the fallout",
+          "be exposed both directly and indirectly",
+          "fall within the scope of the rules"
+        ]
+      }
+    ],
+    "translation": [
+      "※ 저작권 보호를 위해 원문 전체를 옮기지 않고, 기사 핵심을 비즈니스 영어로 압축 정리한 요약 번역입니다. 원문은 아래 ‘원문 기사’ 링크에서 확인하세요.",
+      "The US Congress has passed legislation to strengthen export controls aimed at cutting off China's access to advanced AI chips and related technologies. Prompted by allegations that Nvidia's advanced chips had leaked into China, the bipartisan bill now needs only President Donald Trump's signature to become law.",
+      "According to AP and The Washington Post, the House approved the bill 331-0 in a floor vote on the 21st (local time), following unanimous passage in the Senate the previous day.",
+      "The package bundles three bipartisan measures: the AI Overwatch Act, which expands congressional oversight; the Chip Security Act, which mandates location-tracking and anti-smuggling features; and the MATCH Act, which requires allies such as Japan and the Netherlands to align their controls on chipmaking equipment with US standards. Lawmakers had initially sought to attach the measures to the National Defense Authorization Act (NDAA), but split them off into a standalone bill after disagreements, including over Iran war-related funding, delayed the process.",
+      "Senate Democratic Leader Chuck Schumer called the bill \"only the beginning,\" saying Democrats would push for further tightening after January and would not allow America's technological edge to be sacrificed for corporate profits. However, The New York Times and The Washington Post reported that it remains unclear whether Trump, who has been reluctant to tighten chip controls on China, will sign the bill. Trump has held four summits with Chinese President Xi Jinping this year and has pursued better ties, including allowing H200 exports to China.",
+      "Beijing pushed back immediately. Foreign Ministry spokesperson Guo Jiakun said China firmly opposes the US overstretching the concept of national security and abusing export controls, and vowed to safeguard its sovereignty, security and development interests. With no decision yet on extending the US-China trade truce that expires on January 10, observers expect China could retaliate with measures such as rare-earth export controls, and AP noted that such retaliation could hurt other sectors of the US economy.",
+      "The bill could also affect Korea's chip industry. If the MATCH Act takes effect, Korean suppliers of equipment and materials to Chinese companies, as well as Samsung Electronics and SK hynix, which operate production facilities in China, could face direct or indirect exposure. On the other hand, some analysts expect Korean companies to benefit if the expansion of Chinese chipmakers' production capacity is constrained."
+    ],
+    "expressions": [
+      [
+        "1",
+        "수출통제",
+        "export controls / export curbs",
+        "Tighter export controls could weigh on the company's China revenue."
+      ],
+      [
+        "2",
+        "접근을 차단하다",
+        "cut off (someone's) access to / block (someone's) access to",
+        "The new rules cut off Chinese buyers' access to high-end GPUs."
+      ],
+      [
+        "3",
+        "법안을 가결하다",
+        "pass a bill / approve a bill",
+        "The legislature passed the bill with broad bipartisan support."
+      ],
+      [
+        "4",
+        "만장일치로",
+        "unanimously / by unanimous vote",
+        "The board unanimously approved the dividend increase."
+      ],
+      [
+        "5",
+        "초당적",
+        "bipartisan",
+        "Bipartisan support for the measure eased investor concerns over policy risk."
+      ],
+      [
+        "6",
+        "서명만 남다",
+        "await (someone's) signature / need only (someone's) signature",
+        "The trade deal now awaits the president's signature."
+      ],
+      [
+        "7",
+        "발효되다",
+        "take effect / become law",
+        "The new tariff schedule will take effect on January 1."
+      ],
+      [
+        "8",
+        "의회 감독",
+        "congressional oversight",
+        "Congressional oversight of chip exports is expected to increase compliance costs."
+      ],
+      [
+        "9",
+        "밀반출",
+        "smuggling / illicit diversion",
+        "Distributors must implement safeguards against the illicit diversion of controlled chips."
+      ],
+      [
+        "10",
+        "의무화하다",
+        "mandate / make mandatory",
+        "Regulators mandated quarterly disclosure of export volumes."
+      ],
+      [
+        "11",
+        "~수준으로 맞추다",
+        "align (something) with / bring (something) up to",
+        "The company aligned its compliance policies with US standards."
+      ],
+      [
+        "12",
+        "불투명하다",
+        "remain unclear / be uncertain",
+        "It remains unclear whether the merger will win regulatory approval."
+      ],
+      [
+        "13",
+        "부정적 입장을 보이다",
+        "be reluctant to / resist",
+        "Management has been reluctant to raise prices amid weak demand."
+      ],
+      [
+        "14",
+        "대응조치를 예고하다",
+        "vow countermeasures / signal retaliation",
+        "Beijing vowed countermeasures, rattling semiconductor stocks."
+      ],
+      [
+        "15",
+        "맞대응하다",
+        "retaliate / hit back",
+        "Exporters fear trading partners will retaliate with tariffs of their own."
+      ],
+      [
+        "16",
+        "무역휴전",
+        "trade truce",
+        "Markets rallied on hopes that the trade truce would be extended."
+      ],
+      [
+        "17",
+        "희토류",
+        "rare earths / rare-earth elements",
+        "Rare-earth supply disruptions could raise costs for EV makers."
+      ],
+      [
+        "18",
+        "영향권에 들다",
+        "face exposure to / be affected by",
+        "Suppliers with large China sales face significant exposure to the new rules."
+      ],
+      [
+        "19",
+        "반사이익",
+        "windfall / indirect benefit",
+        "Korean memory makers could see an indirect benefit from curbs on Chinese rivals."
+      ],
+      [
+        "20",
+        "생산능력 확대",
+        "capacity expansion / expansion of production capacity",
+        "The chipmaker postponed its capacity expansion due to equipment restrictions."
+      ]
+    ]
+  },
+  {
     "id": "d20261222",
     "date": "2026-12-22",
     "dateLabel": "2026년 12월 22일 (화)",
