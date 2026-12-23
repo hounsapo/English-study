@@ -4,6 +4,254 @@
  */
 window.ARTICLES = [
   {
+    "id": "d20261224",
+    "date": "2026-12-24",
+    "dateLabel": "2026년 12월 24일 (목)",
+    "title": "S&P, 엔비디아 신용등급 ‘AA-’로 강등…조사 결과 따라 추가 하향 경고",
+    "outlet": "경향신문 (Kyunghyang Shinmun)",
+    "url": "https://www.khan.co.kr/article/202612230810001/",
+    "published": "2026년 12월 23일 08:10 (KST, 경향신문 입력 기준)",
+    "field": "경제 · 기업/신용등급 · 지배구조",
+    "basis": "이번 실행에서도 네이버 ‘많이 본 뉴스’ 언론사별 랭킹 페이지는 권한 응답 시간 초과로 열리지 않았고, 네이트 기사 페이지는 robots.txt로 자동 접근이 막혀 언론사별 상위 5위 순위는 직접 확인하지 못했습니다(12/24 07시 KST경). 대신 WebSearch(extended)와 보도 범위로 판단했습니다. ‘S&P, 엔비디아 신용등급 AA- 강등’은 12월 23일 아침 경향신문·서울경제·국민일보·이투데이·한국경제TV·알파경제 등이 일제히 보도했고, 네이트 뉴스에도 같은 제목의 기사가 여러 건 올라 경제 섹션 주요 이슈로 다뤄졌습니다. 미국에서도 CNBC·Bloomberg·Yahoo Finance·Investing.com·TechCrunch 등이 22일(현지시간) 주요 기사로 보도해 한·미 공통 화제로 판단했습니다(Yahoo News 메인 순위는 확인하지 못함). 12월 23일 ‘美의회 대중 AI칩 수출통제법 가결’과 배경이 이어지지만, 이번에는 신용평가사의 기업 신용등급·지배구조 평가라는 별개 사건이라 선정했습니다. 네이버 뉴스 링크와 연합뉴스 원문은 확인하지 못해 경향신문 기사로 연결했습니다. 정확한 클릭 수는 공개되지 않아 보도 범위로 대신 판단했습니다.",
+    "summary": "국제 신용평가사 S&P가 22일(현지시간) 엔비디아의 장기 신용등급을 ‘AA’에서 ‘AA-’로 한 단계 내리고 전망을 ‘부정적’으로 제시했습니다. 젠슨 황 CEO와 관련된 대중국 수출통제 위반 의혹 조사가 내부 통제와 위기관리의 취약성을 드러냈다는 판단으로, 조사 결과가 평판·사업 전망을 훼손하면 추가 강등도 가능하다고 경고했습니다. 다만 S&P는 사업·재무 기반은 여전히 견고하다고 평가했으며, 엔비디아 주가는 장중 최대 5% 하락했습니다.",
+    "titleCard": {
+      "no": 1,
+      "ko": "S&P, 엔비디아 신용등급 ‘AA-’로 강등…조사 결과 따라 추가 하향 경고",
+      "ultra": "S&P Cuts Nvidia to AA-, Warns of Further Downgrade",
+      "biz": "S&P has downgraded Nvidia's credit rating to AA- and warned that further cuts may follow, depending on the outcome of an ongoing investigation.",
+      "note": "‘신용등급을 강등하다’는 downgrade / cut (a company's) credit rating, 헤드라인에서는 짧게 cuts (a company) to AA-가 자주 쓰입니다. ‘조사 결과에 따라’는 depending on the outcome of the investigation, ‘추가 하향’은 further downgrade / further cuts로 옮깁니다."
+    },
+    "cards": [
+      {
+        "no": 2,
+        "ko": "국제 신용평가사 S&P가 22일(현지시간) 엔비디아의 신용등급을 ‘AA-’로 강등했다.",
+        "ultra": "S&P downgraded Nvidia to AA- on Monday.",
+        "biz": "S&P Global Ratings downgraded Nvidia's credit rating to AA- on December 22 (local time).",
+        "note": "‘신용평가사’는 credit rating agency, 영어 기사에서는 S&P Global Ratings라는 정식 명칭도 자주 씁니다. ‘(현지시간)’은 영어로 옮길 때 보통 생략하거나 local time을 괄호로 덧붙입니다.",
+        "alts": [
+          "lowered Nvidia's credit rating to AA-",
+          "cut Nvidia's rating by one notch to AA-",
+          "the rating agency downgraded"
+        ]
+      },
+      {
+        "no": 3,
+        "ko": "S&P는 엔비디아의 장기 발행자 신용등급을 ‘AA’에서 ‘AA-’로 한 단계 낮추고, 단기 등급은 ‘A-1+’로 유지했다.",
+        "ultra": "Long-term rating cut one notch; short-term kept at A-1+.",
+        "biz": "The agency lowered Nvidia's long-term issuer credit rating by one notch, from AA to AA-, while affirming its short-term rating at A-1+.",
+        "note": "신용등급의 ‘한 단계’는 one step보다 one notch가 업계 표준 표현입니다. 등급을 ‘유지하다’는 신용평가 용어로 affirm (a rating)을 씁니다. 대조되는 두 조치를 while로 한 문장에 묶었습니다.",
+        "alts": [
+          "cut by one notch",
+          "kept its short-term rating unchanged at A-1+",
+          "long-term issuer credit rating (ICR)"
+        ]
+      },
+      {
+        "no": 4,
+        "ko": "등급 전망은 ‘부정적’으로 제시했다.",
+        "ultra": "The outlook is negative.",
+        "biz": "S&P assigned a negative outlook to the rating.",
+        "note": "‘등급 전망’은 rating outlook이며, ‘부정적’은 negative outlook입니다. 향후 1~2년 내 추가 강등 가능성을 시사하는 신호라는 점에서 투자 문서에서 자주 등장하는 표현입니다.",
+        "alts": [
+          "with a negative outlook",
+          "the outlook remains negative",
+          "placed the rating on a negative outlook"
+        ]
+      },
+      {
+        "no": 5,
+        "ko": "S&P는 진행 중인 조사가 엔비디아의 평판이나 사업 전망을 훼손할 경우 등급을 추가로 내릴 수 있다고 경고했다.",
+        "ultra": "Another cut is possible if the probe hurts Nvidia.",
+        "biz": "S&P warned that it could lower the rating further if the ongoing investigation damages Nvidia's reputation or business prospects.",
+        "note": "‘진행 중인 조사’는 ongoing investigation / ongoing probe입니다. ‘훼손하다’는 damage / undermine / hurt가 자연스럽고, ‘사업 전망’은 business prospects / business outlook으로 옮깁니다.",
+        "alts": [
+          "could cut the rating again",
+          "undermines its reputation or business outlook",
+          "signaled the possibility of a further downgrade"
+        ]
+      },
+      {
+        "no": 6,
+        "ko": "강등의 주된 이유는 젠슨 황 최고경영자(CEO)와 관련된 대중국 수출통제 위반 의혹 조사로, 이 과정에서 내부 통제와 위기관리의 취약성이 드러났다는 것이다.",
+        "ultra": "The cut stems from a China export-control probe tied to CEO Jensen Huang.",
+        "biz": "The downgrade primarily reflects an investigation into alleged violations of China export controls involving CEO Jensen Huang, which S&P said exposed weaknesses in internal controls and crisis management.",
+        "note": "‘주된 이유는 ~이다’는 primarily reflects / is driven mainly by로 옮기면 신용평가 보고서 톤이 됩니다. ‘~ 위반 의혹’은 alleged violations of, ‘드러내다’는 expose / reveal이 적절합니다.",
+        "alts": [
+          "is driven mainly by",
+          "alleged breaches of export controls",
+          "revealed shortcomings in internal controls"
+        ]
+      },
+      {
+        "no": 7,
+        "ko": "S&P는 “엔비디아의 사업·재무 근본이 견고하지만, 잠재적인 수출 통제 위반과 진행 중인 조사가 하방 리스크”라고 밝혔다.",
+        "ultra": "Fundamentals are solid, but the probe is a downside risk.",
+        "biz": "S&P stated that while Nvidia's business and financial fundamentals remain solid, potential export control violations and the ongoing investigation pose downside risks.",
+        "note": "‘근본이 견고하다’는 fundamentals remain solid / strong, ‘하방 리스크’는 downside risk(s)입니다. ‘~지만 ~이다’ 구조는 while ~, ...로 양보절을 앞에 두면 균형 잡힌 평가 문장이 됩니다.",
+        "alts": [
+          "fundamentals remain robust",
+          "represent a downside risk",
+          "despite strong fundamentals"
+        ]
+      },
+      {
+        "no": 8,
+        "ko": "S&P는 경영·지배구조 평가 항목을 ‘중립’에서 ‘다소 부정적’으로 낮추며 “최근 밝혀진 사실들은 경영 통제 환경의 상당한 취약성을 보여준다”고 지적했다.",
+        "ultra": "Governance score cut to moderately negative.",
+        "biz": "S&P revised its management and governance assessment from neutral to moderately negative, noting that recent revelations point to significant weaknesses in the company's control environment.",
+        "note": "‘평가 항목’은 assessment / modifier, ‘다소 부정적’은 S&P 용어 그대로 moderately negative입니다. ‘보여준다’는 show보다 point to / indicate가 분석 보고서에 어울립니다.",
+        "alts": [
+          "management and governance modifier",
+          "highlight material weaknesses",
+          "the control environment"
+        ]
+      },
+      {
+        "no": 9,
+        "ko": "전날 미 의회가 반도체 장비와 AI 칩 수출통제 강화 법안을 통과시킨 가운데, 엔비디아 주가는 장중 최대 5% 하락했다.",
+        "ultra": "Nvidia shares fell as much as 5% intraday.",
+        "biz": "Nvidia shares fell as much as 5% intraday, a day after Congress passed legislation tightening export controls on chipmaking equipment and AI chips.",
+        "note": "‘장중 최대 5% 하락’은 fell as much as 5% intraday가 정형 표현입니다. ‘전날 ~한 가운데’는 a day after ~로 뒤에 붙이면 인과·시간 관계가 간결하게 정리됩니다.",
+        "alts": [
+          "dropped up to 5% during the session",
+          "shares slid as much as 5%",
+          "on the heels of"
+        ]
+      }
+    ],
+    "translation": [
+      "※ 저작권 보호를 위해 원문 전체를 옮기지 않고, 기사 핵심을 비즈니스 영어로 압축 정리한 요약 번역입니다. 원문은 아래 ‘원문 기사’ 링크에서 확인하세요.",
+      "S&P Global Ratings downgraded Nvidia's credit rating to AA- on December 22 (local time). The agency lowered the company's long-term issuer credit rating by one notch, from AA to AA-, while affirming its short-term rating at A-1+. AA- is the fourth-highest level on S&P's rating scale.",
+      "S&P assigned a negative outlook and warned that it could cut the rating further if the ongoing investigation damages Nvidia's reputation or business prospects.",
+      "The downgrade primarily reflects an investigation into alleged violations of China export controls involving CEO Jensen Huang. According to S&P, the matter exposed weaknesses in the company's internal controls and crisis management.",
+      "\"While Nvidia's business and financial fundamentals remain solid, potential export control violations and the ongoing investigation are downside risks,\" S&P said, adding that it questions whether the company has the capacity to identify and manage regulatory and national security risks commensurate with its importance.",
+      "Nvidia has set up a board-level oversight committee on national security and export controls and launched its own internal investigation, but S&P said it is too early to assess how effective these compliance measures will be. The agency revised its management and governance assessment from neutral to moderately negative, citing significant weaknesses in the control environment.",
+      "S&P nonetheless noted that Nvidia's competitive position, technology leadership and financial condition remain strong, and it does not expect governance issues to materially affect earnings or credit metrics. In the market, Nvidia shares fell as much as 5% intraday, a day after Congress passed a bill tightening export controls on chipmaking equipment and AI chips; the Nasdaq 100 dropped 2% and the S&P 500 snapped a four-session winning streak."
+    ],
+    "expressions": [
+      [
+        "1",
+        "신용등급을 강등하다",
+        "downgrade (a company's) credit rating / cut (a company's) credit rating",
+        "S&P downgraded the issuer's credit rating after its leverage rose sharply."
+      ],
+      [
+        "2",
+        "신용평가사",
+        "credit rating agency",
+        "Credit rating agencies closely monitor governance risks at large-cap issuers."
+      ],
+      [
+        "3",
+        "한 단계",
+        "one notch",
+        "The rating was lowered by one notch to A+."
+      ],
+      [
+        "4",
+        "장기 발행자 신용등급",
+        "long-term issuer credit rating",
+        "The long-term issuer credit rating determines the company's borrowing costs."
+      ],
+      [
+        "5",
+        "등급을 유지하다",
+        "affirm (a rating)",
+        "Moody's affirmed the bank's Aa2 rating with a stable outlook."
+      ],
+      [
+        "6",
+        "등급 전망",
+        "rating outlook",
+        "A negative rating outlook signals a possible downgrade within two years."
+      ],
+      [
+        "7",
+        "추가 강등",
+        "further downgrade / further cuts",
+        "Analysts warned of a further downgrade if cash flow weakens."
+      ],
+      [
+        "8",
+        "진행 중인 조사",
+        "ongoing investigation / ongoing probe",
+        "The ongoing investigation has weighed on the company's valuation."
+      ],
+      [
+        "9",
+        "평판을 훼손하다",
+        "damage (someone's) reputation / undermine (someone's) reputation",
+        "A compliance failure could damage the firm's reputation with institutional clients."
+      ],
+      [
+        "10",
+        "사업 전망",
+        "business prospects / business outlook",
+        "Investors remain upbeat about the company's long-term business prospects."
+      ],
+      [
+        "11",
+        "위반 의혹",
+        "alleged violations / alleged breaches",
+        "The board hired outside counsel to review the alleged violations."
+      ],
+      [
+        "12",
+        "수출통제",
+        "export controls / export curbs",
+        "Stricter export controls could reduce the company's China revenue."
+      ],
+      [
+        "13",
+        "내부 통제",
+        "internal controls",
+        "Auditors flagged material weaknesses in the company's internal controls."
+      ],
+      [
+        "14",
+        "위기관리",
+        "crisis management",
+        "Strong crisis management helped the firm contain the reputational damage."
+      ],
+      [
+        "15",
+        "사업·재무 기반이 견고하다",
+        "fundamentals remain solid / fundamentals remain strong",
+        "Although the stock fell, the company's fundamentals remain solid."
+      ],
+      [
+        "16",
+        "하방 리스크",
+        "downside risk",
+        "Rising rates pose a key downside risk to our earnings forecast."
+      ],
+      [
+        "17",
+        "지배구조",
+        "governance / corporate governance",
+        "Weak corporate governance can raise a company's cost of capital."
+      ],
+      [
+        "18",
+        "규정 준수",
+        "compliance",
+        "The company has strengthened its compliance program to address regulatory concerns."
+      ],
+      [
+        "19",
+        "장중 최대 ~% 하락하다",
+        "fall as much as (X)% intraday",
+        "The shares fell as much as 7% intraday before recovering."
+      ],
+      [
+        "20",
+        "연속 상승 행진을 마감하다",
+        "snap a winning streak / end a winning streak",
+        "The index snapped a four-session winning streak on profit-taking."
+      ]
+    ]
+  },
+  {
     "id": "d20261223",
     "date": "2026-12-23",
     "dateLabel": "2026년 12월 23일 (수)",
