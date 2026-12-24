@@ -4,6 +4,254 @@
  */
 window.ARTICLES = [
   {
+    "id": "d20261225",
+    "date": "2026-12-25",
+    "dateLabel": "2026년 12월 25일 (금)",
+    "title": "美·中 무역휴전 6개월 연장",
+    "outlet": "한국경제 (The Korea Economic Daily)",
+    "url": "https://hankyung.com/article/2026122413521",
+    "published": "2026년 12월 24일 17:50 (KST, 한국경제 입력 기준)",
+    "field": "경제 · 통상/미중 무역 · 관세 정책",
+    "basis": "이번 실행에서도 네이버 ‘많이 본 뉴스’ 언론사별 랭킹 페이지는 권한 응답 시간 초과로 열리지 않았고, 네이트 기사 페이지는 robots.txt로 자동 접근이 막혀 언론사별 상위 5위 순위는 직접 확인하지 못했습니다(12/25 07시 KST경). 대신 WebSearch(extended)와 보도 범위로 판단했습니다. ‘미중 무역휴전 6개월 연장’은 12월 24일 한국경제 1면(A1), 디지털데일리, 중기이코노미 등이 일제히 보도했고, 네이트 뉴스에도 ‘中도 美와 무역휴전 6개월 연장 확인’ 기사가 올랐으며, 비즈니스포스트 12월 25일자 아침 주요기사에서도 반도체 공급망 관점의 후속 분석이 다뤄졌습니다. 미국에서도 AP(지역 방송사 전재)·Fortune·Fox Business 등이 23~24일(현지시간) 주요 기사로 보도했고, Newsquawk 24일 미국 개장 전 뉴스의 첫 항목이어서 한·미 공통 화제로 판단했습니다(Yahoo News 메인 순위는 확인하지 못함). 12월 23일 기사(美의회 대중 AI칩 수출통제법 가결)와 배경이 이어지지만, 이번에는 양국 정부의 관세 휴전 연장이라는 별개 합의라 선정했습니다. 네이버 뉴스 링크와 연합뉴스 원문은 확인하지 못해 한국경제 기사로 연결했습니다. 정확한 클릭 수는 공개되지 않아 보도 범위로 대신 판단했습니다.",
+    "summary": "미국과 중국이 내년 1월 10일 끝나는 무역 휴전을 7월 10일까지 6개월 연장하기로 합의했습니다. 스콧 베선트 재무장관과 제이미슨 그리어 USTR 대표가 23일(현지시간) 공동성명으로 발표했고, 중국 상무부도 24일 연장을 확인했지만 구체적인 조건은 공개되지 않았습니다. 관세전쟁 재개 위험은 줄었으나, 미 의회의 대중 반도체 수출통제 강화 법안과 중국의 희토류 보복 검토 등 첨단기술 갈등은 이어지고 있습니다.",
+    "titleCard": {
+      "no": 1,
+      "ko": "美·中 무역휴전 6개월 연장",
+      "ultra": "US, China Extend Trade Truce by Six Months",
+      "biz": "The U.S. and China have agreed to extend their trade truce by another six months.",
+      "note": "‘무역휴전’은 trade truce가 표준 표현입니다. ‘6개월 연장하다’는 extend ... by six months(기간만큼 연장)이며, 종료 시점을 말할 때는 extend ... to/through July 10처럼 전치사를 바꿉니다. 헤드라인에서는 관사와 be동사를 생략하고 현재형을 씁니다."
+    },
+    "cards": [
+      {
+        "no": 2,
+        "ko": "미국과 중국이 내년 1월 10일 종료되는 무역 휴전을 7월 10일까지 6개월 연장하기로 합의했다.",
+        "ultra": "The US-China truce now runs to July 10.",
+        "biz": "The U.S. and China have agreed to extend their trade truce, originally set to expire on January 10, by six months to July 10.",
+        "note": "‘종료되는’은 set to expire / due to expire로 옮기면 예정된 만료를 자연스럽게 표현합니다. by six months(연장 폭)와 to July 10(새 만료일)을 한 문장에 함께 써서 정보를 압축했습니다.",
+        "alts": [
+          "agreed to prolong the truce until July 10",
+          "pushed back the expiry of the truce by six months",
+          "the truce, which was due to lapse on January 10"
+        ]
+      },
+      {
+        "no": 3,
+        "ko": "스콧 베선트 미국 재무장관과 제이미슨 그리어 미국무역대표부(USTR) 대표는 23일(현지시간) 공동성명을 통해 무역 휴전 연장에 합의했다고 발표했다.",
+        "ultra": "Bessent and Greer announced the deal on Wednesday.",
+        "biz": "Treasury Secretary Scott Bessent and U.S. Trade Representative Jamieson Greer announced the extension in a joint statement on December 23 (local time).",
+        "note": "‘공동성명을 통해 발표하다’는 announce ... in a joint statement가 자연스럽고, through보다 in이 일반적입니다. 직함은 이름 앞에 붙여 Treasury Secretary Scott Bessent처럼 관사 없이 씁니다.",
+        "alts": [
+          "said in a joint statement",
+          "unveiled the extension in a joint statement",
+          "U.S. Trade Representative (USTR)"
+        ]
+      },
+      {
+        "no": 4,
+        "ko": "중국 상무부도 지난 15일 미국 마이애미 정상회담에서 이룬 합의를 바탕으로 양국 경제·무역팀이 협의를 거쳐 휴전을 연장하기로 했다고 24일 밝혔다.",
+        "ultra": "Beijing confirmed the extension on Thursday.",
+        "biz": "China's Ministry of Commerce confirmed on December 24 that the two sides' economic and trade teams had agreed to extend the truce following consultations, building on the consensus reached at the December 15 summit in Miami.",
+        "note": "‘~을 바탕으로’는 building on / based on, 외교 문맥의 ‘이룬 합의’는 the consensus reached가 자주 쓰입니다. ‘협의를 거쳐’는 following consultations로 간결하게 옮겼습니다.",
+        "alts": [
+          "based on the agreement reached at the summit",
+          "after consultations between the two teams",
+          "the Chinese Commerce Ministry confirmed"
+        ]
+      },
+      {
+        "no": 5,
+        "ko": "지난해 10월 부산 정상회담에서 1년간의 무역 휴전에 합의한 뒤 올해 9월 휴전 시한을 두 달 늦춘 데 이어 이번에 두 번째로 연장했다.",
+        "ultra": "This is the second extension since Busan.",
+        "biz": "This marks the second extension since the two sides agreed to a one-year truce at their Busan summit in October last year, following a two-month extension of the deadline in September.",
+        "note": "‘두 번째로 연장했다’는 This marks the second extension이 투자 문서에 어울리는 표현입니다. 시간 순서가 복잡한 문장은 since와 following으로 사건의 선후를 정리하면 읽기 쉬워집니다.",
+        "alts": [
+          "the truce has now been extended twice",
+          "after pushing back the deadline by two months in September",
+          "a one-year truce agreed in Busan"
+        ]
+      },
+      {
+        "no": 6,
+        "ko": "양국은 구체적인 연장 조건은 공개하지 않았다.",
+        "ultra": "Terms were not disclosed.",
+        "biz": "Neither side disclosed the specific terms of the extension.",
+        "note": "‘양국은 ~하지 않았다’는 Neither side ...로 쓰면 간결하고 강조 효과가 있습니다. ‘공개하다’는 disclose / make public / reveal이 적절하며, ‘조건’은 terms입니다.",
+        "alts": [
+          "did not make the terms public",
+          "the details of the extension were not released",
+          "terms were left undisclosed"
+        ]
+      },
+      {
+        "no": 7,
+        "ko": "이번 합의로 관세전쟁이 재개될 위험은 줄었지만 첨단기술을 둘러싼 양국 갈등은 여전히 풀리지 않고 있다.",
+        "ultra": "Tariff-war risk eases, but tech tensions persist.",
+        "biz": "While the agreement reduces the risk of a renewed tariff war, tensions between the two countries over advanced technology remain unresolved.",
+        "note": "‘A는 줄었지만 B는 여전하다’는 While A, B 구문으로 대조를 살렸습니다. ‘관세전쟁 재개’는 a renewed tariff war / a resumption of the tariff war, ‘풀리지 않다’는 remain unresolved입니다.",
+        "alts": [
+          "lowers the risk of the tariff war reigniting",
+          "the tech rivalry shows no sign of easing",
+          "disputes over cutting-edge technology persist"
+        ]
+      },
+      {
+        "no": 8,
+        "ko": "미국 의회가 대중국 반도체 수출 통제를 강화하는 법안을 통과시키자 중국은 희토류 수출 제한 등 보복 조치를 검토하고 있다.",
+        "ultra": "China weighs retaliation after the US chip bill.",
+        "biz": "After the U.S. Congress passed a bill tightening semiconductor export controls on China, Beijing is weighing retaliatory measures, including restrictions on rare-earth exports.",
+        "note": "‘보복 조치’는 retaliatory measures / countermeasures, ‘검토하다’는 weigh / consider가 기사체에서 흔합니다. ‘~하자’는 인과·시간 관계를 함께 담는 After / Following으로 옮깁니다.",
+        "alts": [
+          "is considering countermeasures",
+          "following the passage of the chip export-control bill",
+          "curbs on rare-earth exports"
+        ]
+      },
+      {
+        "no": 9,
+        "ko": "도널드 트럼프 미국 대통령은 이 법안에 서명할지 확정하지 않은 상태다.",
+        "ultra": "Trump hasn't decided whether to sign it.",
+        "biz": "President Donald Trump has yet to decide whether to sign the bill into law.",
+        "note": "‘아직 ~하지 않은 상태다’는 has yet to + 동사원형이 격식 있는 표현입니다. ‘법안에 서명해 법으로 만들다’는 sign ... into law라는 관용구를 씁니다.",
+        "alts": [
+          "has not committed to signing the bill",
+          "remains undecided on the bill",
+          "it is unclear whether Trump will sign the bill"
+        ]
+      }
+    ],
+    "translation": [
+      "※ 저작권 보호를 위해 원문 전체를 옮기지 않고, 기사 핵심을 비즈니스 영어로 압축 정리한 요약 번역입니다. 원문은 아래 ‘원문 기사’ 링크에서 확인하세요.",
+      "The United States and China have agreed to extend their trade truce, originally set to expire on January 10, by six months to July 10.",
+      "Treasury Secretary Scott Bessent and U.S. Trade Representative Jamieson Greer announced the extension in a joint statement on December 23 (local time). China's Ministry of Commerce confirmed on December 24 that the two sides' economic and trade teams had agreed to the extension following consultations, building on the consensus reached at the December 15 summit in Miami.",
+      "This is the second extension of the truce. The two countries agreed to a one-year truce at their Busan summit in October last year and pushed back the deadline by two months in September.",
+      "Neither side disclosed the specific terms of the extension.",
+      "While the agreement reduces the risk of a renewed tariff war, tensions over advanced technology remain unresolved. After the U.S. Congress passed a bill tightening semiconductor export controls on China, Beijing is weighing retaliatory measures, including restrictions on rare-earth exports.",
+      "President Donald Trump has yet to decide whether to sign the bill into law."
+    ],
+    "expressions": [
+      [
+        "1",
+        "무역 휴전",
+        "trade truce",
+        "The trade truce has given exporters some breathing room to plan next year's shipments."
+      ],
+      [
+        "2",
+        "~을 6개월 연장하다",
+        "extend (something) by six months",
+        "The lender agreed to extend the loan's maturity by six months."
+      ],
+      [
+        "3",
+        "~까지 연장하다",
+        "extend (something) to / extend (something) through",
+        "The board extended the CEO's contract through 2028."
+      ],
+      [
+        "4",
+        "만료될 예정인",
+        "set to expire / due to expire",
+        "The tax credit is set to expire at the end of the year."
+      ],
+      [
+        "5",
+        "공동성명을 통해 발표하다",
+        "announce in a joint statement",
+        "The two companies announced the merger in a joint statement on Monday."
+      ],
+      [
+        "6",
+        "미국무역대표부 대표",
+        "U.S. Trade Representative",
+        "The U.S. Trade Representative will lead the next round of tariff talks."
+      ],
+      [
+        "7",
+        "상무부",
+        "Ministry of Commerce / Commerce Ministry",
+        "China's Commerce Ministry said it would review the impact on domestic exporters."
+      ],
+      [
+        "8",
+        "~을 바탕으로",
+        "building on / based on",
+        "Building on last year's results, the fund raised its return target."
+      ],
+      [
+        "9",
+        "합의에 이르다",
+        "reach a consensus",
+        "Shareholders reached a consensus on the new dividend policy."
+      ],
+      [
+        "10",
+        "협의를 거쳐",
+        "following consultations",
+        "Following consultations with creditors, the company revised its repayment schedule."
+      ],
+      [
+        "11",
+        "시한을 늦추다",
+        "push back the deadline",
+        "Regulators pushed back the deadline for the new capital rules by one year."
+      ],
+      [
+        "12",
+        "두 번째 연장이다",
+        "mark the second extension",
+        "The move marks the second extension of the bond's maturity this year."
+      ],
+      [
+        "13",
+        "조건을 공개하다",
+        "disclose the terms",
+        "The buyer did not disclose the terms of the acquisition."
+      ],
+      [
+        "14",
+        "관세전쟁 재개",
+        "a renewed tariff war / a resumption of the tariff war",
+        "Investors priced in a lower risk of a renewed tariff war."
+      ],
+      [
+        "15",
+        "위험을 줄이다",
+        "reduce the risk / lower the risk",
+        "Diversifying suppliers helps reduce the risk of supply disruptions."
+      ],
+      [
+        "16",
+        "여전히 풀리지 않다",
+        "remain unresolved",
+        "Several issues in the licensing dispute remain unresolved."
+      ],
+      [
+        "17",
+        "수출 통제를 강화하다",
+        "tighten export controls",
+        "Tighter export controls could weigh on chip equipment makers' sales."
+      ],
+      [
+        "18",
+        "보복 조치를 검토하다",
+        "weigh retaliatory measures / consider countermeasures",
+        "The government is weighing retaliatory measures against the new tariffs."
+      ],
+      [
+        "19",
+        "희토류 수출 제한",
+        "restrictions on rare-earth exports / rare-earth export curbs",
+        "Rare-earth export curbs pushed up input costs for battery makers."
+      ],
+      [
+        "20",
+        "법안에 서명해 법으로 만들다",
+        "sign (a bill) into law",
+        "The president is expected to sign the budget bill into law next week."
+      ]
+    ]
+  },
+  {
     "id": "d20261224",
     "date": "2026-12-24",
     "dateLabel": "2026년 12월 24일 (목)",
