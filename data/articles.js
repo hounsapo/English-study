@@ -4,6 +4,254 @@
  */
 window.ARTICLES = [
   {
+    "id": "d20261226",
+    "date": "2026-12-26",
+    "dateLabel": "2026년 12월 26일 (토)",
+    "title": "SK하이닉스, AI·반도체 펀드에 13.4조 출자…유망기업 투자",
+    "outlet": "이투데이 (Etoday)",
+    "url": "https://www.etoday.co.kr/news/view/2664898",
+    "published": "2026년 12월 24일 08:29 (KST, 이투데이 입력 기준)",
+    "field": "경제 · 기업/반도체 · 자본배분·투자",
+    "basis": "이번 실행에서도 네이버 ‘많이 본 뉴스’ 언론사별 랭킹 페이지는 권한 응답 시간 초과로 열리지 않았고, 네이트 랭킹 페이지는 robots.txt로 자동 접근이 막혀 언론사별 상위 5위 순위는 직접 확인하지 못했습니다(12/26 07시 KST경). 대신 WebSearch(extended)와 보도 범위로 판단했습니다. SK하이닉스의 100억 달러(약 13조4000억 원) AI·반도체 펀드 출자 공시는 12월 24일 이투데이·전자신문·뉴데일리·아주경제·헤럴드경제·뉴시스 계열 등 국내 경제매체가 일제히 보도했고, 네이트 뉴스에도 관련 기사가 여러 건 올랐으며 Korea JoongAng Daily·Korea Times도 다뤘습니다. 미국에서도 Reuters(Investing.com 전재)·CNBC·Benzinga 등이 24일 보도해 한·미 공통 경제 화제로 판단했습니다(Yahoo News 메인 순위는 확인하지 못함). 26일 아침 다른 상위 이슈(관세청 해킹, 한파, 정치 공방)는 사건사고·정치라 제외했고, 최근 7일 다룬 미중 무역휴전·엔비디아 신용등급·AI칩 수출통제와도 겹치지 않습니다. 네이버 뉴스 링크와 연합뉴스 원문은 확인하지 못해 이투데이 기사로 연결했습니다. 정확한 클릭 수는 공개되지 않아 보도 범위로 대신 판단했습니다.",
+    "summary": "SK하이닉스가 새로 설립될 외부 AI·반도체 펀드에 100억 달러(약 13조4000억 원)를 출자한다고 24일 공시했습니다. 출자금은 내년 1~12월 분기별로 현금 납입하며, 외부 전문 운용사가 투자 가이드라인 안에서 AI·반도체 생태계 유망 기업을 독립적으로 골라 투자합니다. 회사는 유휴 현금을 효율적으로 활용하려는 것이라며, 설비투자 계획과 잉여현금흐름(FCF) 50% 이상 주주환원 정책은 그대로 유지한다고 밝혔습니다.",
+    "titleCard": {
+      "no": 1,
+      "ko": "SK하이닉스, AI·반도체 펀드에 13.4조 출자…유망기업 투자",
+      "ultra": "SK Hynix Commits $10B to AI, Chip Fund",
+      "biz": "SK Hynix will commit KRW 13.4 trillion (USD 10B) to an AI and semiconductor fund that will invest in promising companies.",
+      "note": "‘출자하다’는 펀드 맥락에서 commit (capital) to / invest in이 표준입니다. 헤드라인에서는 관사를 빼고 현재형 Commits를 쓰며, 13.4조 원은 영어 기사 관례대로 $10B(달러 기준 발표액)로 표기하는 것이 더 간결합니다. ‘유망기업’은 promising companies가 가장 무난합니다."
+    },
+    "cards": [
+      {
+        "no": 2,
+        "ko": "SK하이닉스가 AI·반도체 펀드에 100억 달러(약 13조4000억 원)를 출자한다고 24일 공시했다.",
+        "ultra": "SK Hynix will put $10B into an AI fund.",
+        "biz": "SK Hynix said in a regulatory filing on December 24 that it will invest USD 10 billion (approximately KRW 13.4 trillion) in an AI and semiconductor fund.",
+        "note": "‘공시했다’는 said in a regulatory filing / disclosed in a filing이 자연스럽습니다. 금액은 발표 통화(달러)를 먼저 쓰고 원화를 괄호로 병기하면 투자 문서에서 읽기 쉽습니다. ‘약’은 approximately 또는 about입니다.",
+        "alts": [
+          "disclosed in a regulatory filing",
+          "announced plans to commit $10 billion to",
+          "roughly KRW 13.4 trillion"
+        ]
+      },
+      {
+        "no": 3,
+        "ko": "이번 투자는 새로 설립되는 외부 펀드를 통한 간접 투자 방식으로 이뤄진다.",
+        "ultra": "It will invest indirectly via an outside fund.",
+        "biz": "The investment will be made indirectly through a newly established external fund.",
+        "note": "‘간접 투자 방식으로 이뤄진다’는 will be made indirectly로 부사 처리하면 ‘방식’을 굳이 번역하지 않아도 됩니다. ‘새로 설립되는’은 newly established / to be set up이 일반적입니다.",
+        "alts": [
+          "through a vehicle to be set up externally",
+          "via a third-party fund",
+          "take the form of an indirect investment"
+        ]
+      },
+      {
+        "no": 4,
+        "ko": "출자금은 내년 1월부터 12월까지 분기별로 나눠 현금으로 납입할 예정이다.",
+        "ultra": "Cash goes in quarterly through next year.",
+        "biz": "The capital will be paid in cash in quarterly installments from January through December next year.",
+        "note": "‘분기별로 나눠 납입하다’는 pay in quarterly installments가 정확한 금융 표현입니다. 펀드 출자금 납입은 pay in / contribute capital로도 씁니다. ‘1월부터 12월까지’는 from January through December로 기간 전체를 포함함을 분명히 합니다.",
+        "alts": [
+          "contributed in cash on a quarterly basis",
+          "paid in over four quarterly tranches",
+          "capital calls spread across next year"
+        ]
+      },
+      {
+        "no": 5,
+        "ko": "다만 출자 금액과 시기는 투자 진행 상황과 경영 여건에 따라 변경될 수 있다.",
+        "ultra": "Size and timing may change.",
+        "biz": "However, the amount and timing of the contributions are subject to change depending on investment progress and business conditions.",
+        "note": "공시 문구의 ‘변경될 수 있다’는 are subject to change가 가장 격식 있는 표현입니다. ‘~에 따라’는 depending on, ‘경영 여건’은 business conditions / operating environment로 옮깁니다.",
+        "alts": [
+          "may be adjusted depending on",
+          "could vary with market and business conditions",
+          "depending on how the investments progress"
+        ]
+      },
+      {
+        "no": 6,
+        "ko": "펀드는 외부 전문 운용사가 투자 가이드라인 내에서 독립적으로 종목을 선정하며, SK하이닉스는 투자 대상을 미리 지정하지 않는다.",
+        "ultra": "An outside manager picks the stocks.",
+        "biz": "An external asset manager will select investments independently within set investment guidelines, and SK Hynix will not designate targets in advance.",
+        "note": "‘전문 운용사’는 professional asset manager / external fund manager, ‘종목을 선정하다’는 select investments / pick stocks입니다. ‘미리 지정하지 않는다’는 will not pre-designate / designate in advance로, 운용 독립성을 강조하는 구문입니다.",
+        "alts": [
+          "make investment decisions independently",
+          "within the parameters of its investment guidelines",
+          "will not hand-pick portfolio companies"
+        ]
+      },
+      {
+        "no": 7,
+        "ko": "투자 대상은 AI와 반도체를 비롯해 관련 생태계 전반의 다양한 유망 기업이다.",
+        "ultra": "Targets span the AI and chip ecosystem.",
+        "biz": "The fund will target a broad range of promising companies across AI, semiconductors and the wider related ecosystem.",
+        "note": "‘~을 비롯해 ~전반’은 across A, B and the wider ecosystem으로 범위를 넓히는 구조가 자연스럽습니다. ‘투자 대상이다’를 동사 target으로 바꿔 문장을 능동형으로 만들었습니다.",
+        "alts": [
+          "spanning the broader AI value chain",
+          "a diverse set of high-potential companies",
+          "invest across the entire ecosystem"
+        ]
+      },
+      {
+        "no": 8,
+        "ko": "회사 측은 AI 확산으로 반도체, 데이터센터, 로봇, 자율주행 등에서 투자 기회가 커지고 있으며, 안정적인 현금 창출 기반을 바탕으로 유휴 현금을 효율적으로 활용하려는 것이라고 설명했다.",
+        "ultra": "AI is opening up new deals; idle cash will be put to work.",
+        "biz": "The company explained that the spread of AI is expanding investment opportunities in semiconductors, data centers, robotics and autonomous driving, and that the move aims to deploy idle cash more efficiently on the back of its stable cash generation.",
+        "note": "‘유휴 현금을 활용하다’는 deploy idle cash / put idle cash to work가 투자 업계 표현입니다. ‘~을 바탕으로’는 on the back of가 비즈니스 영어에서 자주 쓰이며, ‘현금 창출 기반’은 cash generation (capacity)로 간결하게 옮겼습니다.",
+        "alts": [
+          "put surplus cash to work",
+          "backed by robust cash flow generation",
+          "AI adoption is creating new investment opportunities"
+        ]
+      },
+      {
+        "no": 9,
+        "ko": "SK하이닉스는 설비투자를 계획대로 진행하고, 잉여현금흐름(FCF)의 50% 이상을 주주에게 환원하는 기존 정책도 유지한다고 밝혔다.",
+        "ultra": "Capex and payouts stay on track.",
+        "biz": "SK Hynix said it will proceed with capital expenditures as planned and maintain its existing policy of returning at least 50% of free cash flow (FCF) to shareholders.",
+        "note": "‘설비투자’는 capital expenditures(capex), ‘주주환원’은 shareholder returns / return (cash) to shareholders입니다. ‘50% 이상’은 at least 50%로, more than 50%(초과)와 구분해야 합니다. ‘계획대로 진행하다’는 proceed as planned / remain on track입니다.",
+        "alts": [
+          "keep its capex plans on track",
+          "return no less than half of its FCF to shareholders",
+          "its shareholder return policy remains unchanged"
+        ]
+      }
+    ],
+    "translation": [
+      "※ 저작권 보호를 위해 원문 전체를 옮기지 않고, 기사 핵심을 비즈니스 영어로 압축 정리한 요약 번역입니다. 원문은 아래 ‘원문 기사’ 링크에서 확인하세요.",
+      "SK Hynix said in a regulatory filing on December 24 that it will invest USD 10 billion (approximately KRW 13.4 trillion) in an AI and semiconductor fund.",
+      "The investment will be made indirectly through a newly established external fund, with the capital paid in cash in quarterly installments from January through December next year. The amount and timing are subject to change depending on investment progress and business conditions.",
+      "The fund will target a broad range of promising companies across AI, semiconductors and the related ecosystem. A professional external asset manager will select investments independently within set guidelines; SK Hynix will not designate specific targets in advance.",
+      "Explaining the rationale, the company said the spread of AI is creating growing investment opportunities in semiconductors, data centers, robotics and autonomous driving.",
+      "It added that, backed by a stable cash-generation base, the move is intended to deploy idle cash more efficiently while continuing to fund capital expenditures, research and development, and shareholder returns.",
+      "SK Hynix emphasized that its capex plans will proceed as scheduled and that it will maintain its existing policy of returning at least 50% of free cash flow to shareholders."
+    ],
+    "expressions": [
+      [
+        "1",
+        "출자하다",
+        "commit (capital) to / invest in",
+        "The pension fund committed USD 500 million to the new infrastructure fund."
+      ],
+      [
+        "2",
+        "공시하다",
+        "disclose in a regulatory filing / say in a filing",
+        "The company disclosed the share buyback in a regulatory filing on Monday."
+      ],
+      [
+        "3",
+        "간접 투자",
+        "indirect investment",
+        "Indirect investment through funds allows the firm to diversify its exposure."
+      ],
+      [
+        "4",
+        "외부 펀드",
+        "external fund / third-party fund",
+        "The insurer allocated part of its portfolio to an external fund."
+      ],
+      [
+        "5",
+        "새로 설립되는",
+        "newly established / to be set up",
+        "The capital will be injected into a newly established holding company."
+      ],
+      [
+        "6",
+        "분기별로 나눠 납입하다",
+        "pay in quarterly installments",
+        "Investors will pay in their commitments in quarterly installments."
+      ],
+      [
+        "7",
+        "현금으로 납입하다",
+        "pay in cash",
+        "The acquirer agreed to pay in cash rather than issue new shares."
+      ],
+      [
+        "8",
+        "변경될 수 있다",
+        "be subject to change",
+        "The offering timetable is subject to change depending on market conditions."
+      ],
+      [
+        "9",
+        "경영 여건",
+        "business conditions / operating environment",
+        "Management will revisit the dividend plan if business conditions deteriorate."
+      ],
+      [
+        "10",
+        "전문 운용사",
+        "professional asset manager / external fund manager",
+        "The family office hired a professional asset manager to run its equity portfolio."
+      ],
+      [
+        "11",
+        "종목을 선정하다",
+        "select investments / pick stocks",
+        "The manager picks stocks based on long-term earnings visibility."
+      ],
+      [
+        "12",
+        "투자 가이드라인 내에서",
+        "within (the) investment guidelines",
+        "All trades must be executed within the investment guidelines approved by the board."
+      ],
+      [
+        "13",
+        "미리 지정하다",
+        "designate in advance / pre-designate",
+        "The sponsor did not designate any portfolio companies in advance."
+      ],
+      [
+        "14",
+        "유망 기업",
+        "promising companies / high-potential companies",
+        "The fund backs promising companies in the AI infrastructure space."
+      ],
+      [
+        "15",
+        "생태계 전반",
+        "across the (wider) ecosystem",
+        "The partnership aims to create value across the semiconductor ecosystem."
+      ],
+      [
+        "16",
+        "투자 기회가 커지다",
+        "investment opportunities expand / grow",
+        "Investment opportunities in data centers have expanded as AI demand surges."
+      ],
+      [
+        "17",
+        "유휴 현금을 활용하다",
+        "deploy idle cash / put idle cash to work",
+        "The company plans to put idle cash to work through strategic investments."
+      ],
+      [
+        "18",
+        "안정적인 현금 창출",
+        "stable cash generation",
+        "Stable cash generation gives the firm room to raise dividends."
+      ],
+      [
+        "19",
+        "설비투자를 계획대로 진행하다",
+        "proceed with capex as planned / keep capex on track",
+        "Despite the slowdown, the chipmaker will proceed with capex as planned."
+      ],
+      [
+        "20",
+        "잉여현금흐름의 50% 이상을 주주에게 환원하다",
+        "return at least 50% of free cash flow to shareholders",
+        "The board pledged to return at least 50% of free cash flow to shareholders through 2027."
+      ]
+    ]
+  },
+  {
     "id": "d20261225",
     "date": "2026-12-25",
     "dateLabel": "2026년 12월 25일 (금)",
