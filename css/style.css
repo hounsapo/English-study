@@ -335,6 +335,7 @@ a.chunk-hit:hover{background:#dbe7fe}
 .dlg-test.ok{background:var(--green-soft);color:var(--green)}
 .dlg-test.no{background:var(--red-soft);color:var(--red)}
 .dlg-privacy{margin-top:10px}
+.dlg-scn-grid{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
 .dlg-scn{display:flex;flex-direction:column;cursor:pointer}
 .dlg-scn:hover{border-color:#c7d7fb}
 .dlg-scn-emoji{font-size:26px;line-height:1}

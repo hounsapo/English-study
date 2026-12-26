@@ -510,13 +510,13 @@ function mockGemini(ctx, responder) {
   return calls;
 }
 
-test("dialogue data: 3 branching scenario packs are well-formed (tone branching at every turn)", function () {
+test("dialogue data: 4 branching scenario packs are well-formed (tone branching at every turn)", function () {
   var vm = require("vm");
   var ctx = { window: {}, console: console };
   ctx.window = ctx;
   vm.runInNewContext(fs.readFileSync(path.join(ROOT, "data/dialogue.js"), "utf8"), ctx, { filename: "dialogue.js" });
   var scns = ctx.DIALOGUE_SCENARIOS;
-  assert.ok(Array.isArray(scns) && scns.length === 3, "3 scenarios");
+  assert.ok(Array.isArray(scns) && scns.length === 4, "4 scenarios");
   var ids = {}, toneSet = ["casual", "native", "formal"];
   scns.forEach(function (sc) {
     assert.ok(sc.id && !ids[sc.id], "unique scenario id " + sc.id); ids[sc.id] = 1;
@@ -540,7 +540,7 @@ test("dialogue data: 3 branching scenario packs are well-formed (tone branching 
     });
   });
   var titles = scns.map(function (s) { return s.title; }).join("|");
-  assert.ok(/부동산/.test(titles) && /골프/.test(titles) && /여행/.test(titles), titles);
+  assert.ok(/부동산/.test(titles) && /골프/.test(titles) && /여행/.test(titles) && /데이트/.test(titles), titles);
 });
 
 test("dialogue module: JSON parsing, AI reply normalization and error guards", function () {
@@ -590,7 +590,7 @@ test("dialogue offline: no-key hub, tone branching, 4 turns to end, save, Korean
   var bar = d.querySelector(".dlg-ai-bar").textContent;
   assert.ok(/미연결 · 기본 분기 모드/.test(bar), bar);
   assert.ok(/AI 설정/.test(bar));
-  assert.strictEqual(d.querySelectorAll("[data-dlg-scenario]").length, 3);
+  assert.strictEqual(d.querySelectorAll("[data-dlg-scenario]").length, 4);
   var golf = w.DIALOGUE_SCENARIOS.filter(function (s) { return s.title === "골프 라운딩"; })[0];
   d.querySelector('[data-dlg-scenario="' + golf.id + '"]').click();
   return tick(30).then(function () {
@@ -881,6 +881,59 @@ test("dialogue: finished offline branch can continue with AI using the same hist
     assert.ok(d.getElementById("app").textContent.indexOf("Continuing with AI") !== -1);
     assert.strictEqual(d.querySelectorAll("[data-dlg-option]").length, 3);
     assert.ok(!d.querySelector(".dlg-end"), "end card gone after AI continues");
+    ctx.dom.window.close();
+  });
+});
+
+test("dialogue: 데이트 · 연인 일상 pack is on the hub and plays offline with tone branching to a 4-turn ending", function () {
+  var ctx = loadApp();
+  var d = ctx.document, w = ctx.window;
+  go(ctx, "#/dialogue");
+  var date = w.DIALOGUE_SCENARIOS.filter(function (s) { return s.id === "date"; })[0];
+  assert.ok(date, "date scenario exists");
+  assert.strictEqual(date.title, "데이트 · 연인 일상");
+  assert.strictEqual(date.partner, "Emma (My Girlfriend)");
+  assert.strictEqual(date.partnerShort, "Emma");
+  assert.strictEqual(date.turns.length, 4);
+  var card = d.querySelector('.dlg-scn[data-dlg-scn="date"]');
+  assert.ok(card, "hub card for the dating pack");
+  assert.ok(card.textContent.indexOf("데이트 · 연인 일상") !== -1, card.textContent);
+  assert.ok(card.textContent.indexOf("Emma (My Girlfriend)") !== -1, card.textContent);
+  assert.ok(card.textContent.indexOf("4턴") !== -1, card.textContent);
+  d.querySelector('[data-dlg-scenario="date"]').click();
+  return tick(30).then(function () {
+    assert.ok(/^#\/dialogue\/s_/.test(w.location.hash), w.location.hash);
+    assert.ok(d.getElementById("app").textContent.indexOf(date.opening.en) !== -1, "opening shown");
+    assert.strictEqual(d.querySelectorAll("[data-dlg-option]").length, 3);
+    /* turn 1 casual */
+    d.querySelector('[data-dlg-option="0"]').click();
+    var text = d.getElementById("app").textContent;
+    assert.ok(text.indexOf(date.replies[0].casual.en) !== -1, "casual reply on turn 1");
+    assert.ok(text.indexOf(date.replies[0].native.en) === -1, "native branch not shown");
+    /* turn 2 native */
+    d.querySelector('[data-dlg-option="1"]').click();
+    text = d.getElementById("app").textContent;
+    assert.ok(text.indexOf(date.replies[1].native.en) !== -1, "native reply on turn 2");
+    assert.ok(text.indexOf(date.replies[1].formal.en) === -1, "formal branch not shown");
+    /* turn 3 formal */
+    d.querySelector('[data-dlg-option="2"]').click();
+    text = d.getElementById("app").textContent;
+    assert.ok(text.indexOf(date.replies[2].formal.en) !== -1, "formal reply on turn 3");
+    /* turn 4 casual → ending */
+    d.querySelector('[data-dlg-option="0"]').click();
+    text = d.getElementById("app").textContent;
+    assert.ok(text.indexOf(date.replies[3].casual.en) !== -1, "closing reply on turn 4");
+    assert.ok(d.querySelector(".dlg-end"), "end card after 4 turns");
+    assert.ok(text.indexOf("이 시나리오의 4턴을 마쳤어요") !== -1, "end card counts 4 turns");
+    var st = JSON.parse(w.localStorage.getItem("english_study_dialogue_v1"));
+    var sess = st.sessions[w.location.hash.split("/")[2]];
+    assert.strictEqual(sess.scenarioId, "date");
+    assert.strictEqual(sess.partnerName, "Emma");
+    assert.strictEqual(sess.ended, true);
+    assert.strictEqual(sess.messages.filter(function (m) { return m.role === "user"; }).length, 4);
+    assert.strictEqual(sess.messages.filter(function (m) { return m.role === "partner"; }).length, 5);
+    assert.strictEqual(sess.messages[sess.messages.length - 1].en, date.replies[3].casual.en, "last partner line is the casual closing reply");
+    assert.strictEqual(w.localStorage.getItem("englishStudy.progress.v1"), null, "existing progress key untouched");
     ctx.dom.window.close();
   });
 });

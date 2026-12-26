@@ -193,7 +193,7 @@
     h += '<a class="unit-card" href="#/grammar"><div class="t">📚 문법 구문 전체</div><div class="s">접속사부터 비즈니스 연결표현까지 ' + GRAMMAR.length + "개 유닛</div></a>";
     h += '<a class="unit-card" href="#/chunks"><div class="t">🗣 표현 덩어리</div><div class="s">연어·이디엄·담화 표지어를 통째로 외우고 내 문장을 만들어 보세요.</div></a>';
     h += '<a class="unit-card" href="#/train"><div class="t">✍️ 출력 훈련</div><div class="s">오늘의 기사 핵심 표현을 뜻만 보고 영어로 떠올리기</div></a>';
-    h += '<a class="unit-card" href="#/dialogue"><div class="t">💬 대화 연습</div><div class="s">시나리오 3개로 분기형 대화, 내 말로 답하기·자유 주제(Gemini 연결)</div></a>';
+    h += '<a class="unit-card" href="#/dialogue"><div class="t">💬 대화 연습</div><div class="s">시나리오 4개로 분기형 대화, 내 말로 답하기·자유 주제(Gemini 연결)</div></a>';
     h += '<a class="unit-card" href="#/review"><div class="t">🔁 오늘의 복습</div><div class="s">간격 반복, 떠올리기, 빈칸 채우기, 따라 말하기</div></a>';
     h += '<a class="unit-card" href="#/progress"><div class="t">✅ 진도 관리</div><div class="s">완료 기록 보기, 내보내기/가져오기, 초기화</div></a>';
     h += "</div></div>";

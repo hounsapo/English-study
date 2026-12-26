@@ -1,7 +1,7 @@
 /* 대화 연습 · 분기형 역할극 + Gemini 무한 대화 (#/dialogue, #/dialogue/<sessionId>)
  *
  * 1) 기본 분기 모드 (키 없이 바로 동작)
- *    data/dialogue.js 의 시나리오 3개 · 턴마다 캐주얼/원어민/포멀 3갈래 선택지.
+ *    data/dialogue.js 의 시나리오 4개 · 턴마다 캐주얼/원어민/포멀 3갈래 선택지.
  *    고른 선택지의 톤·내용에 맞춰 상대의 다음 대사가 달라집니다(replies[turn][tone]).
  * 2) Gemini 무한 대화 (사용자가 이 브라우저에 넣은 자기 키로만 동작)
  *    · 키는 localStorage(english_study_gemini_key_v1)에만 저장 — 저장소/GitHub에는 절대 올리지 않습니다.
@@ -573,7 +573,7 @@
     if (!topic) { toast("주제를 입력하거나 예시를 눌러 보세요."); return; }
     if (!hasKey()) {
       ui.aiOpen = true;
-      ui.notice = "자유 주제 대화는 ⚙️ AI 설정에서 Gemini 키를 연결하면 시작할 수 있어요. 위의 3개 시나리오는 키 없이도 바로 대화할 수 있어요.";
+      ui.notice = "자유 주제 대화는 ⚙️ AI 설정에서 Gemini 키를 연결하면 시작할 수 있어요. 위의 4개 시나리오는 키 없이도 바로 대화할 수 있어요.";
       refresh(); toast("Gemini 키를 먼저 연결해 주세요");
       return;
     }
@@ -718,7 +718,7 @@
       '<span class="dlg-ai-caret">' + (open ? "접기 ▲" : "열기 ▼") + '</span></button>';
     if (open) {
       h += '<div class="dlg-ai-body">' +
-        '<p class="small muted" style="margin:0 0 10px">키를 연결하면 <b>선택할 때마다 AI가 실제로 반응</b>하고 대화가 끝없이 이어져요. <b>내 말로 답하기·자유 주제 시작</b>도 열립니다. 키가 없어도 아래 3개 시나리오는 기본 분기 모드로 바로 동작해요.</p>' +
+        '<p class="small muted" style="margin:0 0 10px">키를 연결하면 <b>선택할 때마다 AI가 실제로 반응</b>하고 대화가 끝없이 이어져요. <b>내 말로 답하기·자유 주제 시작</b>도 열립니다. 키가 없어도 아래 4개 시나리오는 기본 분기 모드로 바로 동작해요.</p>' +
         '<div class="row dlg-key-row">' +
           '<input id="dlgKey" class="dlg-input" type="password" autocomplete="off" spellcheck="false" placeholder="' + (keyOn ? "•••• 저장된 키 사용 중 · 바꾸려면 새 키 입력" : "Gemini API 키 붙여넣기 (AIza…)") + '" aria-label="Gemini API 키">' +
           '<select id="dlgModel" aria-label="Gemini 모델">' + MODELS.map(function (m) { return '<option value="' + m + '"' + (S.model === m ? " selected" : "") + '>' + m + (m === DEFAULT_MODEL ? " (권장)" : " (대체)") + '</option>'; }).join("") + '</select>' +

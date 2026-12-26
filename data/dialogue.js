@@ -494,5 +494,166 @@ window.DIALOGUE_SCENARIOS = [
         }
       }
     ]
+  },
+  {
+    id: "date",
+    emoji: "💕",
+    title: "데이트 · 연인 일상",
+    tag: "연애 · 일상",
+    desc: "금요일 저녁 약속부터 디저트 산책, 장난스러운 티키타카, 집 앞 배웅 인사까지 — 연인과의 자연스러운 일상 대화.",
+    partner: "Emma (My Girlfriend)",
+    partnerShort: "Emma",
+    opening: {
+      en: "Hey you — it's almost the weekend! What do you feel like doing on Friday night? I was thinking dinner somewhere nice, just the two of us.",
+      ko: "자기야 — 이제 거의 주말이네! 금요일 밤에 뭐 하고 싶어? 우리 둘만 조용히 맛있는 저녁 어때?"
+    },
+    turns: [
+      {
+        options: [
+          {
+            tone: "casual",
+            en: "Honestly? Anything works as long as it's with you. But maybe that little pasta place we always walk past?",
+            ko: "솔직히? 너랑 같이면 아무 데나 좋아. 그런데 우리 맨날 지나치기만 하는 그 작은 파스타집 어때?",
+            tip: "'as long as it's with you'는 '너랑 같이면 뭐든 좋다'는 다정한 표현이에요."
+          },
+          {
+            tone: "native",
+            en: "Let's finally try that Italian spot we keep bookmarking. I'll book us a table for Friday night.",
+            ko: "우리 계속 찜해 두기만 한 그 이탈리안 집 드디어 가 보자. 내가 금요일 밤으로 자리 예약할게.",
+            tip: "'bookmarking'은 나중에 가 보려고 찜해 둔다는 뜻, 'book a table'은 자리를 예약하다예요."
+          },
+          {
+            tone: "formal",
+            en: "I'd love to take you somewhere special this weekend. Would Friday evening work for you?",
+            ko: "이번 주말에 너를 특별한 곳에 데려가고 싶어. 금요일 저녁 괜찮아?",
+            tip: "'take you somewhere special'은 데이트를 정중하게 제안하는 표현이에요."
+          }
+        ]
+      },
+      {
+        options: [
+          {
+            tone: "casual",
+            en: "And after dinner, let's grab ice cream and wander by the river. No plans, just us.",
+            ko: "그리고 저녁 먹고 나서는 아이스크림 사 들고 강변을 어슬렁대자. 계획 같은 건 없이, 그냥 우리 둘만.",
+            tip: "'wander'는 정해진 목적 없이 어슬렁어슬렁 걷는다는 뜻이에요."
+          },
+          {
+            tone: "native",
+            en: "How about gelato after? There's a little shop by the bridge, and then we can take a slow walk along the river.",
+            ko: "저녁 다음엔 젤라토 어때? 다리 옆에 작은 가게가 있는데, 그다음엔 천천히 강변을 걷는 거야.",
+            tip: "'take a slow walk'는 서두르지 않고 천천히 걷는 데이트 코스 표현이에요."
+          },
+          {
+            tone: "formal",
+            en: "After dinner, I was hoping we could get some dessert and take a quiet walk by the river together.",
+            ko: "저녁을 먹고 나서는 같이 디저트를 좀 먹고 강가를 조용히 걸으면 어떨까 해.",
+            tip: "'I was hoping we could ~'는 부담 없이 부드럽게 제안하는 정중한 패턴이에요."
+          }
+        ]
+      },
+      {
+        options: [
+          {
+            tone: "casual",
+            en: "Careful — if you get ice cream on your nose, I'm definitely taking a picture.",
+            ko: "조심해 — 코에 아이스크림 묻히면 사진 확실히 찍어 둘 거야.",
+            tip: "'Careful —'으로 시작해 '코에 뭐 묻었어'처럼 살짝 놀려 주는 장난 표현이에요."
+          },
+          {
+            tone: "native",
+            en: "You've got a little something right there… nope, just kidding. You're pretty cute when you're this happy about dessert.",
+            ko: "딱 거기 뭐 좀 묻었는데… 아, 아니야, 농담이야. 디저트 앞에서 이렇게 신 나 하는 너 진짜 귀여워.",
+            tip: "'nope, just kidding'으로 살짝 놀린 뒤 'cute'로 받아 주면 장난스러운 분위기가 살아요."
+          },
+          {
+            tone: "formal",
+            en: "Forgive me for teasing, but you look genuinely happy whenever there's dessert in front of you — it's rather charming.",
+            ko: "놀린 거 미안한데, 디저트만 앞에 있으면 진심으로 행복해 보여서 — 참 사랑스러워.",
+            tip: "'Forgive me for teasing'은 장난을 정중하게 시작하는 표현이에요."
+          }
+        ]
+      },
+      {
+        options: [
+          {
+            tone: "casual",
+            en: "It's getting late, so let's head home. I'll walk you to your door — I don't want tonight to end yet.",
+            ko: "늦었으니 이제 집에 가자. 문 앞까지 바래다줄게 — 오늘 밤이 아직 안 끝났으면 좋겠거든.",
+            tip: "'walk you to your door'는 집 문 앞까지 바래다준다는 다정한 표현이에요."
+          },
+          {
+            tone: "native",
+            en: "Let me walk you home — I'm not ready for tonight to be over yet. Same time next Friday?",
+            ko: "집까지 바래다줄게 — 오늘 밤이 벌써 끝나는 건 아쉬우니까. 다음 주 금요일 같은 시간에 또 볼까?",
+            tip: "'I'm not ready for tonight to be over'는 아쉬움을 센스 있게 표현하는 말이에요."
+          },
+          {
+            tone: "formal",
+            en: "It's getting late, so I'll walk you home. Thank you for such a lovely evening — I'd love to do this again soon.",
+            ko: "늦어서 집까지 바래다줄게. 정말 근사한 저녁이었어, 고마워 — 조만간 또 이렇게 한번 하자.",
+            tip: "'I'd love to do this again soon'은 다음 약속을 자연스럽게 암시하는 마무리 멘트예요."
+          }
+        ]
+      }
+    ],
+    replies: [
+      {
+        casual: {
+          en: "Ha, you're so cheesy — I love it. That little pasta place? Yes! I've been dying to try their carbonara. Pick me up at seven?",
+          ko: "하, 완전 오글거려 — 그런데 좋아. 그 작은 파스타집? 좋아! 나 그 집 카르보나라 꼭 먹어 보고 싶었어. 7시에 데리러 와 줄 거지?"
+        },
+        native: {
+          en: "Oh, good call — I've been eyeing that place too. Seven on Friday works. And let's ask for the table by the window.",
+          ko: "오, 좋은 선택이야 — 나도 그 집 계속 눈여겨봤어. 금요일 7시 괜찮아. 창가 자리로 부탁하자."
+        },
+        formal: {
+          en: "That sounds lovely — thank you for thinking of it. Friday evening works for me. Shall we say seven?",
+          ko: "정말 근사하겠다 — 먼저 생각해 줘서 고마워. 나 금요일 저녁 괜찮아. 7시로 할까?"
+        }
+      },
+      {
+        casual: {
+          en: "Yes! Ice cream at night is my favorite. And there's a new gelato shop right by the river — let's check it out.",
+          ko: "좋아! 밤에 먹는 아이스크림이 제일 맛있지. 마침 강가에 새로 생긴 젤라토 가게도 있어 — 가 보자."
+        },
+        native: {
+          en: "You read my mind — a slow walk by the river sounds perfect. I know a tiny gelato place right by the bridge.",
+          ko: "내 마음 읽었네 — 강변을 천천히 걷는 거 완벽해. 나 다리 바로 옆에 작은 젤라토집 알아."
+        },
+        formal: {
+          en: "That sounds wonderful. A quiet walk along the river after dinner is exactly what I'd like.",
+          ko: "정말 멋질 것 같아. 저녁 후에 강가를 조용히 걷는 게 바로 내가 바라는 거야."
+        }
+      },
+      {
+        casual: {
+          en: "Haha, don't you dare! … Okay, fine, one photo. Wow, look at the time — it's already past ten. So what's the plan now, mister?",
+          ko: "하하, 절대 안 돼! … 아, 알았어, 한 장만. 와, 시간 좀 봐 — 벌써 10시 넘었네. 그래서 이제 뭐 할 건데, 이 양반?"
+        },
+        native: {
+          en: "Oh please, I'm not going to lose to an ice cream cone that easily. … Hey, it's getting late already. One more stop, or call it a night?",
+          ko: "에이, 내가 아이스크림 하나에 그렇게 쉽게 지진 않아. … 어, 벌써 늦었네. 한 군데 더 들를까, 아니면 오늘은 여기서 마무리할까?"
+        },
+        formal: {
+          en: "Haha, I'll let it slide just this once. … My, it's already past ten. Shall we head home, or would you like to go somewhere else?",
+          ko: "하하, 이번 한 번만 봐줄게. … 어머, 벌써 10시가 넘었네. 집에 갈까, 아니면 다른 데 좀 더 들를까?"
+        }
+      },
+      {
+        casual: {
+          en: "I'd love that. Tonight was exactly what I needed — good food, a long walk, and you. Text me when you're home, okay? Good night!",
+          ko: "나도 그래. 오늘 진짜 딱 내가 필요했던 저녁이었어 — 맛있는 거, 긴 산책, 그리고 너. 집에 도착하면 문자해, 알았지? 잘 자!"
+        },
+        native: {
+          en: "I'd like that. Same time next Friday — and hey, I'm bringing the ice cream. Good night, you.",
+          ko: "그렇게 하자. 다음 주 금요일 같은 시간에 — 그리고 아이스크림은 내가 사 갈게. 잘 자, 자기야."
+        },
+        formal: {
+          en: "I'd be glad to have you walk me home. Thank you for a truly wonderful evening — let's do this again soon. Good night.",
+          ko: "바래다줘서 고마워. 정말 멋진 저녁이었어 — 조만간 또 이렇게 하자. 잘 자."
+        }
+      }
+    ]
   }
 ];
