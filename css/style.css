@@ -424,7 +424,7 @@ a.chunk-hit:hover{background:#dbe7fe}
   .dlg-inputbar .btn{padding:8px 10px;font-size:13.5px}
   .dlg-head-actions .btn{padding:5px 9px;font-size:13px}
   .dlg-title{font-size:20px}
-  .dlg-ai{padding:10px 12px}
+  .dlg-ai{padding:10px 12px;scroll-margin-top:104px}
   .dlg-scn-body{padding:14px 16px 16px}
   .dlg-banner{min-height:104px;border-radius:14px}
   .dlg-banner-text{padding:10px 12px 9px}
