@@ -98,6 +98,15 @@
   function focusEl(id) {
     root.setTimeout(function () { try { var el = document.getElementById(id); if (el && el.focus) el.focus(); } catch (e) {} }, 0);
   }
+  /* AI 설정을 열면 화면 맨 위의 .dlg-ai 패널이 보이도록 부드럽게 스크롤(모바일에서 아래로 내려가 있을 때 대비) */
+  function revealAiPanel() {
+    root.setTimeout(function () {
+      try {
+        var el = document.querySelector(".dlg-ai");
+        if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      } catch (e) {}
+    }, 0);
+  }
 
   /* ---------- store ---------- */
   function defaultStore() { return { v: 1, activeId: null, showKo: true, model: DEFAULT_MODEL, sessions: {}, order: [], saved: [] }; }
@@ -574,7 +583,7 @@
     if (!hasKey()) {
       ui.aiOpen = true;
       ui.notice = "자유 주제 대화는 ⚙️ AI 설정에서 Gemini 키를 연결하면 시작할 수 있어요. 위의 4개 시나리오는 키 없이도 바로 대화할 수 있어요.";
-      refresh(); toast("Gemini 키를 먼저 연결해 주세요");
+      refresh(); revealAiPanel(); toast("Gemini 키를 먼저 연결해 주세요");
       return;
     }
     ui.notice = null;
@@ -640,7 +649,7 @@
     if (!hasKey()) {
       ui.aiOpen = true;
       ui.notice = "기사·표현 덩어리 주제 대화는 ⚙️ AI 설정에서 Gemini 키를 연결하면 시작할 수 있어요.";
-      refresh(); toast("Gemini 키를 먼저 연결해 주세요");
+      refresh(); revealAiPanel(); toast("Gemini 키를 먼저 연결해 주세요");
       return;
     }
     ui.notice = null;
@@ -876,9 +885,12 @@
     var e = sess.error || { message: "" };
     var h = '<div class="card dlg-error"><b>⚠️ ' + (e.needsKey ? "Gemini 키가 필요해요" : "응답을 받지 못했어요") + '</b>' +
       '<div class="dlg-error-msg">' + esc(e.message) + '</div><div class="row" style="margin-top:10px">';
-    if (e.needsKey) h += '<button type="button" class="btn primary sm" data-dlg-ai-open>⚙️ AI 설정 열기</button>';
-    else h += '<button type="button" class="btn primary sm" data-dlg-retry' + (ui.busy ? " disabled" : "") + '>다시 시도</button>';
-    h += '<button type="button" class="btn sm" data-dlg-ai-toggle>⚙️ AI 설정</button>';
+    if (e.needsKey) {
+      h += '<button type="button" class="btn primary sm" data-dlg-ai-open>⚙️ AI 설정 열기</button>';
+    } else {
+      h += '<button type="button" class="btn primary sm" data-dlg-retry' + (ui.busy ? " disabled" : "") + '>다시 시도</button>';
+      h += '<button type="button" class="btn sm" data-dlg-ai-toggle>⚙️ AI 설정</button>';
+    }
     h += '</div><div class="small muted" style="margin-top:8px">대화 내용은 그대로 남아 있어요.</div></div>';
     return h;
   }
@@ -935,7 +947,7 @@
     }
 
     h += '<div class="dlg-inputbar">' +
-      '<input id="dlgFree" class="dlg-input dlg-free" type="text" autocomplete="off" placeholder="' + (hasKey() ? "내 말로 직접 답하기 (영어로, 짧은 한국어도 OK)" : "내 말로 답하기 — Gemini 연결 시 사용 가능") + '" value="' + esc(ui.freeDraft[sess.id] || "") + '" aria-label="내 말로 답하기">' +
+      '<input id="dlgFree" class="dlg-input dlg-free" type="text" autocomplete="off" placeholder="내 말로 답하기..." value="' + esc(ui.freeDraft[sess.id] || "") + '" aria-label="내 말로 답하기">' +
       '<button type="button" class="btn primary" data-dlg-send' + (ui.busy ? " disabled" : "") + '>보내기</button>' +
       '<a class="btn" href="#/dialogue">➕ 새 대화</a>' +
       '</div>';
@@ -970,8 +982,13 @@
     if (t.closest("[data-speak]")) return false;      /* app.js 의 🔊 처리로 넘김 */
     if (t.closest("a[href]")) return false;           /* 링크 이동은 그대로 */
 
-    if (t.closest("[data-dlg-ai-toggle]")) { ui.aiOpen = !ui.aiOpen; refresh(); return true; }
-    if (t.closest("[data-dlg-ai-open]")) { ui.aiOpen = true; refresh(); return true; }
+    if (t.closest("[data-dlg-ai-toggle]")) {
+      ui.aiOpen = !ui.aiOpen;
+      refresh();
+      if (ui.aiOpen) revealAiPanel();
+      return true;
+    }
+    if (t.closest("[data-dlg-ai-open]")) { ui.aiOpen = true; refresh(); revealAiPanel(); return true; }
     var sv = t.closest("[data-dlg-save]");
     if (sv) { toggleSaveFromEl(sv); refresh(); return true; }
     var un = t.closest("[data-dlg-unsave]");

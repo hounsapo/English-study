@@ -1078,6 +1078,48 @@ test("dialogue scenes: every scenario ships a lightweight illustration on disk, 
   });
 });
 
+test("dialogue AI settings: opening the panel scrolls it into view, needsKey error shows one AI button, short free-input placeholder", function () {
+  var ctx = loadApp();
+  var d = ctx.document, w = ctx.window;
+  var scrolled = [];
+  w.HTMLElement.prototype.scrollIntoView = function () { scrolled.push(this); };
+  go(ctx, "#/dialogue");
+  var toggle = d.querySelector("[data-dlg-ai-toggle]");
+  toggle.click();
+  assert.ok(d.getElementById("dlgKey"), "AI settings panel opens on toggle");
+  return tick(15).then(function () {
+    var last = scrolled[scrolled.length - 1];
+    assert.ok(last && last.classList.contains("dlg-ai"), "panel scrolled into view on open");
+    var before = scrolled.length;
+    d.querySelector("[data-dlg-ai-toggle]").click();
+    return tick(15).then(function () {
+      assert.ok(!d.getElementById("dlgKey"), "panel closes on second toggle");
+      assert.strictEqual(scrolled.length, before, "closing does not scroll");
+      var re = w.DIALOGUE_SCENARIOS[0];
+      d.querySelector("[data-dlg-scenario='" + re.id + "']").click();
+      return tick(30);
+    }).then(function () {
+      var free = d.getElementById("dlgFree");
+      assert.strictEqual(free.getAttribute("placeholder"), "내 말로 답하기...", "short placeholder");
+      free.value = "Hello there";
+      free.dispatchEvent(new w.Event("input", { bubbles: true }));
+      free.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }));
+      var err = d.querySelector(".dlg-error");
+      assert.ok(err, "needsKey error card shown");
+      assert.strictEqual(err.querySelectorAll("[data-dlg-ai-open]").length, 1, "single primary AI settings button");
+      assert.strictEqual(err.querySelectorAll("[data-dlg-ai-toggle]").length, 0, "no duplicate AI settings button for needsKey");
+      var count = scrolled.length;
+      err.querySelector("[data-dlg-ai-open]").click();
+      assert.ok(d.getElementById("dlgKey"), "AI settings opens from the error card");
+      return tick(15).then(function () {
+        var el = scrolled[scrolled.length - 1];
+        assert.ok(scrolled.length > count && el && el.classList.contains("dlg-ai"), "error-card button scrolls panel into view");
+        ctx.dom.window.close();
+      });
+    });
+  });
+});
+
 test("dialogue files: no hardcoded API keys or personal data", function () {
   ["data/dialogue.js", "js/dialogue.js"].forEach(function (rel) {
     var src = fs.readFileSync(path.join(ROOT, rel), "utf8");
