@@ -4,6 +4,255 @@
  */
 window.ARTICLES = [
   {
+    "id": "d20261227",
+    "date": "2026-12-27",
+    "dateLabel": "2026년 12월 27일 (일)",
+    "title": "연말 코스피 11조 팔고 떠난 외국인...새해엔 돌아올까",
+    "outlet": "서울경제 (Seoul Economic Daily)",
+    "url": "https://www.sedaily.com/article/20131167",
+    "published": "2026년 12월 26일 16:32 (KST, 서울경제 입력 기준)",
+    "field": "경제 · 증권/외국인 수급 · 반도체",
+    "basis": "이번 실행에서도 네이버 ‘많이 본 뉴스’ 언론사별 랭킹 페이지는 권한 응답 시간 초과로 열리지 않았고, 네이트 랭킹 페이지는 robots.txt로 자동 접근이 막혀 언론사별 상위 5위 순위는 직접 확인하지 못했습니다(12/27 07시 KST경). 대신 WebSearch(extended)와 보도 범위로 판단했습니다. ‘외국인 12월 코스피 11.5조 순매도·보유 비중 8개월 만에 최저·삼성전자 외국인 지분 17년 만에 최저’는 12월 26일 서울경제·베타뉴스·글로벌이코노믹·한국경제TV·제민일보 등이 일제히 보도했고, 네이트 뉴스에도 관련 기사(‘코스피 외국인 순매도 행렬…보유비중 4월이래 최저’)가 올랐습니다. 서울경제 영문판(Seoul Economic Daily) 첫 화면 경제 주요 기사에도 올랐습니다. 미국 쪽에서는 같은 날 Yahoo News 톱 기사 중 경제 이슈가 AI칩 수출통제법(12/23에 이미 다룸)이어서 한·미 공통 화제는 아니라고 판단했습니다. 26일 다른 상위 이슈(한파, 화재, 탄핵 공방)는 사건사고·정치라 제외했고, 최근 7일 다룬 SK하이닉스 펀드 출자·미중 무역휴전·엔비디아 신용등급·회사채/CP 금리와도 겹치지 않습니다. 네이버 뉴스 링크와 연합뉴스 원문은 확인하지 못해 서울경제 기사로 연결했습니다. 정확한 클릭 수는 공개되지 않아 보도 범위로 대신 판단했습니다.",
+    "summary": "외국인 투자자가 12월 들어 22일까지 유가증권시장에서 11조5000억 원을 순매도해, 코스피 시가총액 중 외국인 보유 비중이 23일 기준 37.27%로 8개월 만에 최저로 떨어졌습니다. 매도액 가운데 9조9000억 원이 전기·전자 업종에 몰렸고, 삼성전자 외국인 보유 비중은 45.53%로 2009년 6월 이후 최저입니다. 증권가는 이를 한국 시장 이탈보다 반도체 재평가에 따른 위험 노출 축소로 보며, 새해 외국인 복귀는 반도체 이익 전망과 환율 안정에 달렸다고 분석했습니다.",
+    "titleCard": {
+      "no": 1,
+      "ko": "연말 코스피 11조 팔고 떠난 외국인...새해엔 돌아올까",
+      "ultra": "Foreigners Dump KRW 11T in KOSPI Stocks; Will They Return?",
+      "biz": "Foreign investors offloaded more than KRW 11 trillion in KOSPI shares at year-end, raising the question of whether they will return in the new year.",
+      "note": "‘팔고 떠난’은 dump / offload가 헤드라인 톤에 맞습니다. sell보다 ‘대량으로 내다 판다’는 뉘앙스가 살아납니다. ‘돌아올까’는 질문형 헤드라인으로 Will They Return?을 붙이거나, 본문형에서는 raising the question of whether ~로 풀면 자연스럽습니다. 11조 원은 KRW 11T(trillion)로 표기합니다."
+    },
+    "cards": [
+      {
+        "no": 2,
+        "ko": "외국인 투자자들이 이달 들어서만 국내 증시에서 11조원이 넘는 주식을 팔아치우면서 코스피 시가총액에서 차지하는 외국인 보유 비중이 8개월 만에 최저 수준으로 떨어졌다.",
+        "ultra": "Foreign stake in KOSPI hits 8-month low.",
+        "biz": "Foreign investors have sold more than KRW 11 trillion in Korean equities this month alone, driving their share of KOSPI market capitalization to an eight-month low.",
+        "note": "‘~하면서 …떨어졌다’의 인과는 분사구문 driving ~ to로 압축하면 깔끔합니다. ‘시가총액에서 차지하는 보유 비중’은 share of market capitalization 또는 foreign ownership of the market이 표준 표현입니다. ‘이달 들어서만’은 this month alone으로 강조를 살립니다.",
+        "alts": [
+          "pushing foreign ownership to its lowest level in eight months",
+          "unloaded over KRW 11 trillion of local stocks",
+          "the foreign share of total market cap"
+        ]
+      },
+      {
+        "no": 3,
+        "ko": "한국거래소에 따르면 지난 23일 기준 코스피 시가총액 중 외국인 보유 비중은 37.27%로, 4월 9일(37.19%) 이후 약 8개월 만에 가장 낮았다.",
+        "ultra": "Foreign ownership: 37.27%, lowest since April.",
+        "biz": "According to the Korea Exchange, foreign investors held 37.27% of KOSPI market capitalization as of December 23, the lowest level since April 9 (37.19%).",
+        "note": "‘~에 따르면’은 According to ~ / data from ~ showed가 기본입니다. ‘기준’은 as of로 옮기며, ‘~이후 가장 낮았다’는 the lowest since ~ 구문이 숫자 비교에 가장 간결합니다.",
+        "alts": [
+          "Korea Exchange data showed",
+          "the lowest reading since April 9",
+          "as of the close on December 23"
+        ]
+      },
+      {
+        "no": 4,
+        "ko": "6월 고점(41.58%)과 비교하면 반년 만에 4%포인트 넘게 하락했다.",
+        "ultra": "Down over 4 points from June peak.",
+        "biz": "That represents a decline of more than four percentage points from the June peak of 41.58% in just six months.",
+        "note": "비율의 차이는 percent가 아니라 percentage points로 써야 오해가 없습니다. ‘고점’은 peak, ‘반년 만에’는 in just six months / over six months로 속도감을 줍니다.",
+        "alts": [
+          "down more than 4 percentage points from its June high",
+          "a drop of over 400 basis points",
+          "within half a year"
+        ]
+      },
+      {
+        "no": 5,
+        "ko": "외국인은 이달 들어 22일까지 유가증권시장에서 총 11조5000억원을 순매도했는데, 이 가운데 전기·전자 업종에서만 9조9000억원어치를 팔았다.",
+        "ultra": "KRW 11.5T net sold; KRW 9.9T in tech.",
+        "biz": "From the start of December through the 22nd, foreign investors net sold KRW 11.5 trillion on the main board, with KRW 9.9 trillion—about 86%—concentrated in electrical and electronics stocks.",
+        "note": "‘순매도하다’는 net sell (과거형 net sold), 명사는 net selling입니다. ‘유가증권시장’은 the main board / the KOSPI market으로 옮깁니다. ‘~에서만’은 concentrated in ~으로 쏠림을 표현하면 투자 문서 톤에 맞습니다.",
+        "alts": [
+          "posted net sales of KRW 11.5 trillion",
+          "of which KRW 9.9 trillion came from",
+          "electronics and electrical equipment sector"
+        ]
+      },
+      {
+        "no": 6,
+        "ko": "특히 삼성전자의 외국인 보유 비중은 23일 기준 45.53%로 떨어져 2009년 6월 이후 약 17년 만에 최저를 기록했다.",
+        "ultra": "Samsung foreign stake: 17-year low.",
+        "biz": "Notably, foreign ownership of Samsung Electronics fell to 45.53% as of December 23, its lowest level since June 2009—roughly a 17-year low.",
+        "note": "‘특히’는 문두에서 Notably / In particular로 시작하면 강조가 자연스럽습니다. ‘~년 만에 최저’는 a 17-year low라는 복합 형용사로 압축하는 것이 경제 기사 관례입니다.",
+        "alts": [
+          "hit a 17-year low",
+          "the lowest since the global financial crisis",
+          "foreign holdings in Samsung Electronics"
+        ]
+      },
+      {
+        "no": 7,
+        "ko": "증권가에서는 최근 외국인의 매도세를 단순한 한국 증시 이탈로만 해석하기는 어렵다고 보고 있다.",
+        "ultra": "Analysts: not a simple exit from Korea.",
+        "biz": "Market analysts caution against interpreting the recent foreign selling as a simple exodus from the Korean market.",
+        "note": "‘증권가’는 brokerages / market analysts / the securities industry로 옮깁니다. ‘~로만 해석하기는 어렵다’는 caution against interpreting ~ as / it is hard to read ~ simply as가 자연스럽습니다. exodus는 ‘대거 이탈’을 생생하게 전하는 표현입니다.",
+        "alts": [
+          "it would be a stretch to view this as",
+          "not merely a retreat from Korea",
+          "brokerages say"
+        ]
+      },
+      {
+        "no": 8,
+        "ko": "메리츠증권 이상현 연구원은 외국인 매도를 한국 비중 축소라기보다 반도체 위험 노출을 줄이는 과정으로 봤다.",
+        "ultra": "Selling = cutting chip risk, not Korea.",
+        "biz": "Lee Sang-hyun of Meritz Securities characterized the selling as a reduction in semiconductor risk exposure rather than a cut in Korea allocations, describing it as the channel through which a repricing of chips reaches the local market.",
+        "note": "‘~라기보다 …로 봤다’는 characterize A as B rather than C 구문이 딱 맞습니다. ‘비중 축소’는 underweight / cut allocations, ‘위험 노출’은 risk exposure가 운용업계 표준 용어입니다.",
+        "alts": [
+          "de-risking from semiconductors",
+          "trimming chip exposure",
+          "rather than reducing Korea weighting"
+        ]
+      },
+      {
+        "no": 9,
+        "ko": "환율이 안정적인 흐름을 유지하는 가운데 반도체 투자심리 회복이 외국인 순매수 전환으로 이어질 경우 국내 증시의 반등 탄력이 강화될 것으로 기대된다.",
+        "ultra": "Chip rebound + stable won = foreign buying.",
+        "biz": "If a recovery in semiconductor sentiment leads foreign investors to turn net buyers while the won remains stable, the domestic market's rebound could gain momentum.",
+        "note": "‘~로 이어질 경우’는 If ~ leads to / translates into로, ‘순매수 전환’은 turn net buyers / shift to net buying으로 옮깁니다. ‘반등 탄력이 강화되다’는 the rebound gains momentum이 자연스러운 시장 표현입니다.",
+        "alts": [
+          "shift to net buying",
+          "strengthen the market's recovery",
+          "amid a stable currency"
+        ]
+      }
+    ],
+    "translation": [
+      "※ 저작권 보호를 위해 원문 전체를 옮기지 않고, 기사 핵심을 비즈니스 영어로 압축 정리한 요약 번역입니다. 원문은 아래 ‘원문 기사’ 링크에서 확인하세요.",
+      "Foreign investors have sold more than KRW 11 trillion in Korean equities this month alone, pushing their share of KOSPI market capitalization to an eight-month low, while foreign ownership of Samsung Electronics has fallen to its lowest level in about 17 years.",
+      "According to the Korea Exchange, foreigners held 37.27% of KOSPI market capitalization as of December 23, the lowest since April 9 (37.19%) and more than four percentage points below the June peak of 41.58%. Foreign investors were net sellers for 13 consecutive sessions through December 22.",
+      "From the start of December through the 22nd, foreigners net sold KRW 11.5 trillion on the main board, of which KRW 9.9 trillion came from electrical and electronics stocks. Foreign ownership of Samsung Electronics dropped to 45.53%, the lowest since June 2009, while SK hynix fell to 49.02% after a temporary rise following its treasury share cancellation in early November.",
+      "Brokerages argue the selling should not be read simply as an exit from Korea. They attribute it to weaker chip sentiment, driven by doubts over the profitability of AI investment and a possible slowdown in Big Tech spending, as well as tighter global liquidity and uncertainty over the memory outlook.",
+      "Meritz Securities analyst Lee Sang-hyun described the foreign selling as the channel through which a repricing of semiconductors is being transmitted to the Korean market—a reduction in chip risk exposure rather than in Korea allocations—and said stabilization in the Philadelphia Semiconductor Index and chip earnings forecasts must come first.",
+      "There are signs of easing: the Philadelphia Semiconductor Index has rebounded about 10% since mid-December, and foreigners halted their net selling on December 23 after 14 sessions. They returned to net selling on December 24, but only in the KRW 300 billion range.",
+      "Whether foreign capital returns in the new year will hinge on how quickly chip fundamentals and earnings forecasts stabilize. Daishin Securities' Lee Kyung-min expects the market's rebound to gain momentum if improving chip sentiment turns foreigners into net buyers while the won remains stable."
+    ],
+    "expressions": [
+      [
+        "1",
+        "순매도하다",
+        "net sell / be a net seller",
+        "Foreign investors net sold KRW 2 trillion worth of bank shares last week."
+      ],
+      [
+        "2",
+        "순매수로 전환하다",
+        "turn net buyers / shift to net buying",
+        "Pension funds turned net buyers after the index fell below its 200-day average."
+      ],
+      [
+        "3",
+        "팔아치우다",
+        "dump / offload",
+        "Hedge funds dumped their positions in the stock ahead of the earnings release."
+      ],
+      [
+        "4",
+        "외국인 보유 비중",
+        "foreign ownership / foreign share of market capitalization",
+        "Foreign ownership of the company has risen to 52% since the buyback was announced."
+      ],
+      [
+        "5",
+        "시가총액",
+        "market capitalization / market cap",
+        "The firm's market capitalization surpassed USD 100 billion for the first time."
+      ],
+      [
+        "6",
+        "8개월 만에 최저",
+        "an eight-month low / the lowest in eight months",
+        "The currency slid to an eight-month low against the dollar on Friday."
+      ],
+      [
+        "7",
+        "고점",
+        "peak / high",
+        "The stock is now trading 20% below its June peak."
+      ],
+      [
+        "8",
+        "%포인트",
+        "percentage points",
+        "The default rate rose by 1.2 percentage points year over year."
+      ],
+      [
+        "9",
+        "~거래일 연속",
+        "(number) consecutive sessions / (number) straight trading days",
+        "The index has gained for five consecutive sessions."
+      ],
+      [
+        "10",
+        "유가증권시장",
+        "the main board / the KOSPI market",
+        "Retail investors dominated trading on the main board this year."
+      ],
+      [
+        "11",
+        "~에 집중되다",
+        "be concentrated in",
+        "About 70% of the outflows were concentrated in large-cap tech stocks."
+      ],
+      [
+        "12",
+        "증권가",
+        "brokerages / market analysts",
+        "Brokerages expect the central bank to hold rates steady next month."
+      ],
+      [
+        "13",
+        "증시 이탈",
+        "an exodus from the market / a pullback from the market",
+        "Analysts warned of an exodus from emerging markets if the dollar strengthens further."
+      ],
+      [
+        "14",
+        "재평가",
+        "repricing / re-rating",
+        "The sector is undergoing a sharp repricing as growth expectations cool."
+      ],
+      [
+        "15",
+        "위험 노출을 줄이다",
+        "reduce (one's) risk exposure / de-risk",
+        "The fund reduced its risk exposure to Chinese property developers."
+      ],
+      [
+        "16",
+        "투자심리",
+        "investor sentiment / market sentiment",
+        "Investor sentiment improved after the inflation data came in below expectations."
+      ],
+      [
+        "17",
+        "유동성 축소",
+        "tightening liquidity / shrinking liquidity",
+        "Tightening liquidity has weighed on valuations of high-growth companies."
+      ],
+      [
+        "18",
+        "자사주 소각",
+        "treasury share cancellation / cancel treasury shares",
+        "The board approved a treasury share cancellation worth KRW 500 billion."
+      ],
+      [
+        "19",
+        "반등 탄력이 강화되다",
+        "the rebound gains momentum",
+        "The rebound gained momentum as foreign buyers returned to the market."
+      ],
+      [
+        "20",
+        "~에 달려 있다",
+        "hinge on / depend on",
+        "The deal's success will hinge on regulatory approval in Europe."
+      ]
+    ]
+  },
+  {
     "id": "d20261226",
     "date": "2026-12-26",
     "dateLabel": "2026년 12월 26일 (토)",
