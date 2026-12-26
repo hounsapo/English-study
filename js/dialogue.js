@@ -1,0 +1,1049 @@
+/* 대화 연습 · 분기형 역할극 + Gemini 무한 대화 (#/dialogue, #/dialogue/<sessionId>)
+ *
+ * 1) 기본 분기 모드 (키 없이 바로 동작)
+ *    data/dialogue.js 의 시나리오 3개 · 턴마다 캐주얼/원어민/포멀 3갈래 선택지.
+ *    고른 선택지의 톤·내용에 맞춰 상대의 다음 대사가 달라집니다(replies[turn][tone]).
+ * 2) Gemini 무한 대화 (사용자가 이 브라우저에 넣은 자기 키로만 동작)
+ *    · 키는 localStorage(english_study_gemini_key_v1)에만 저장 — 저장소/GitHub에는 절대 올리지 않습니다.
+ *    · 선택지를 고를 때마다 최근 대화 기록과 함께 Gemini(generateContent, responseMimeType: application/json)에
+ *      보내 상대의 다음 대사와 새 선택지 3개를 받아 대화가 끝없이 이어집니다.
+ *    · 내 말로 답하기: 교정(rewrite + 한국어 설명) + 상대 반응 + 새 선택지 3개.
+ *    · 자유 주제 시작 / 오늘 기사 주제 / 표현 덩어리로 대화 시작.
+ * 3) 대화·복습장은 english_study_dialogue_v1 에 따로 저장합니다(기존 학습 진도 키는 건드리지 않음).
+ *
+ * app.js 가 Dialogue.init({ getMem, rerender }) 로 진도 저장소와 다시 그리기 함수를 넘겨 줍니다.
+ */
+(function (root) {
+  "use strict";
+
+  var STORE_KEY = "english_study_dialogue_v1";
+  var KEY_KEY = "english_study_gemini_key_v1";
+  var MODELS = ["gemini-2.5-flash", "gemini-2.0-flash"];
+  var DEFAULT_MODEL = "gemini-2.5-flash";
+  var TONES = ["casual", "native", "formal"];
+  var TONE_LABEL = { casual: "캐주얼", native: "원어민", formal: "포멀", free: "내 말" };
+  var API_BASE = "https://generativelanguage.googleapis.com/v1beta/models/";
+  var HISTORY_LIMIT = 16;
+  var TIMEOUT_MS = 45000;
+  var FREE_EXAMPLES = [
+    "미국 친구와 주말 브런치 약속",
+    "투자 미팅에서 일정 조율",
+    "공항 체크인 카운터에서 좌석 변경",
+    "동료와 프로젝트 마감 논의"
+  ];
+
+  var SYSTEM_PROMPT = [
+    "You are a warm, witty English conversation partner inside a Korean learner's English-study web app.",
+    "The learner is a busy professional who wants natural, practical English (business meetings, golf small talk, travel, daily life).",
+    "Run a realistic roleplay: stay in the partner's character, keep the partner's lines to 1-2 natural sentences, and say something that moves the conversation forward.",
+    "The learner answers by picking a tone option (casual / native / formal) or by typing their own line.",
+    "- casual = relaxed, informal, contractions and light slang.",
+    "- native = natural, idiomatic, polished but conversational.",
+    "- formal = business-formal, full sentences, no slang.",
+    "IMPORTANT: Your reply must directly acknowledge the specific content and tone of the learner's latest line. Never answer generically.",
+    "Provide exactly 3 next-turn options written as what the LEARNER would say next (first person), one per tone: casual, native, formal. Each option must be a new line that advances the conversation; include en, ko (natural Korean translation) and tip (one short Korean sentence about a useful expression or nuance).",
+    "When ACTION is say, also correct the learner's typed line: correction = { rewrite: a natural English version that keeps their meaning, note: short Korean explanation of what changed (or praise if already natural) }. Otherwise correction is null.",
+    "Reply with ONLY valid JSON, no markdown, no extra text, in exactly this shape:",
+    '{"partnerName":"Alex","partner":{"en":"...","ko":"..."},"options":[{"tone":"casual","en":"...","ko":"...","tip":"..."},{"tone":"native","en":"...","ko":"...","tip":"..."},{"tone":"formal","en":"...","ko":"...","tip":"..."}],"correction":null}'
+  ].join("\n");
+
+  var B = null; /* bridge from app.js: { getMem, rerender } */
+  var ui = { aiOpen: false, busy: false, testing: false, testResult: null, notice: null, topicDraft: "", freeDraft: {} };
+  var curId = null;
+  var renderedId = null;
+  var lastPromise = null;
+  var S = loadStore();
+
+  /* ---------- utils ---------- */
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function hashStr(s) {
+    var h = 5381, i;
+    s = String(s == null ? "" : s);
+    for (i = 0; i < s.length; i++) h = ((h << 5) + h) ^ s.charCodeAt(i);
+    return (h >>> 0).toString(36);
+  }
+  function uid(prefix) { return prefix + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function nowIso() { return new Date().toISOString(); }
+  function fmtDate(iso) {
+    if (!iso) return "";
+    var d = new Date(iso);
+    if (isNaN(d)) return "";
+    return d.getFullYear() + "." + String(d.getMonth() + 1).padStart(2, "0") + "." + String(d.getDate()).padStart(2, "0") + " " + String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+  }
+  function toast(msg) {
+    var t = document.getElementById("toast");
+    if (!t) { t = document.createElement("div"); t.id = "toast"; t.className = "toast"; document.body.appendChild(t); }
+    t.textContent = msg; t.classList.add("show");
+    root.clearTimeout(t._h); t._h = root.setTimeout(function () { t.classList.remove("show"); }, 1800);
+  }
+  function makeErr(message) { var e = new Error(message); e.userMessage = message; return e; }
+  function errMessage(e, fallback) { return (e && e.userMessage) ? e.userMessage : fallback; }
+  function refresh() { if (B && B.rerender) B.rerender(); }
+  function go(hash) {
+    if (root.location.hash === hash) refresh();
+    else root.location.hash = hash;
+  }
+  function scrollBottom() {
+    root.setTimeout(function () {
+      try {
+        var el = document.getElementById("dlgEnd");
+        if (el && el.scrollIntoView) el.scrollIntoView({ block: "end" });
+      } catch (e) {}
+    }, 0);
+  }
+  function focusEl(id) {
+    root.setTimeout(function () { try { var el = document.getElementById(id); if (el && el.focus) el.focus(); } catch (e) {} }, 0);
+  }
+
+  /* ---------- store ---------- */
+  function defaultStore() { return { v: 1, activeId: null, showKo: true, model: DEFAULT_MODEL, sessions: {}, order: [], saved: [] }; }
+  function loadStore() {
+    var d = defaultStore();
+    try {
+      var raw = root.localStorage.getItem(STORE_KEY);
+      if (!raw) return d;
+      var p = JSON.parse(raw);
+      if (!p || typeof p !== "object") return d;
+      d.activeId = typeof p.activeId === "string" ? p.activeId : null;
+      d.showKo = p.showKo !== false;
+      d.model = MODELS.indexOf(p.model) >= 0 ? p.model : DEFAULT_MODEL;
+      d.sessions = p.sessions && typeof p.sessions === "object" ? p.sessions : {};
+      Object.keys(d.sessions).forEach(function (id) {
+        var s = d.sessions[id];
+        if (!s || typeof s !== "object") { delete d.sessions[id]; return; }
+        if (!Array.isArray(s.messages)) s.messages = [];
+        if (!Array.isArray(s.options)) s.options = [];
+      });
+      d.order = Array.isArray(p.order) ? p.order.filter(function (id) { return !!d.sessions[id]; }) : Object.keys(d.sessions);
+      Object.keys(d.sessions).forEach(function (id) { if (d.order.indexOf(id) === -1) d.order.push(id); });
+      d.saved = Array.isArray(p.saved) ? p.saved.filter(function (x) { return x && x.id && x.en; }) : [];
+      return d;
+    } catch (e) { return d; }
+  }
+  function saveStore() { try { root.localStorage.setItem(STORE_KEY, JSON.stringify(S)); } catch (e) {} }
+
+  /* ---------- Gemini API key (this browser only) ---------- */
+  function getKey() { try { return root.localStorage.getItem(KEY_KEY) || ""; } catch (e) { return ""; } }
+  function setKey(k) {
+    try { if (k) root.localStorage.setItem(KEY_KEY, k); else root.localStorage.removeItem(KEY_KEY); } catch (e) {}
+  }
+  function hasKey() { return !!getKey(); }
+
+  /* ---------- scenarios ---------- */
+  function scenarios() { return root.DIALOGUE_SCENARIOS || []; }
+  function scenarioById(id) {
+    var list = scenarios();
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+  function optionId(scnId, turn, tone) { return scnId + "-t" + (turn + 1) + "-" + tone; }
+  function decorateOption(scnId, turn, o) {
+    return { id: optionId(scnId, turn, o.tone), tone: o.tone, en: o.en, ko: o.ko || "", tip: o.tip || "" };
+  }
+  function optionsFor(scn, turn) {
+    return (scn.turns[turn].options || []).map(function (o) { return decorateOption(scn.id, turn, o); });
+  }
+  function latestSessionFor(scnId) {
+    var best = null;
+    S.order.forEach(function (id) {
+      var s = S.sessions[id];
+      if (!s || s.scenarioId !== scnId) return;
+      if (!best || String(s.updatedAt || "") > String(best.updatedAt || "")) best = s;
+    });
+    return best;
+  }
+  function sortedSessions() {
+    return S.order.map(function (id) { return S.sessions[id]; }).filter(Boolean).sort(function (a, b) {
+      return String(b.updatedAt || "").localeCompare(String(a.updatedAt || ""));
+    });
+  }
+  function curSession() { return curId ? S.sessions[curId] || null : null; }
+  function turnCount(sess) { return (sess.messages || []).filter(function (m) { return m.role === "user"; }).length; }
+
+  /* ---------- session helpers ---------- */
+  function createSession(init) {
+    var s = {
+      id: uid("s_"), title: "", kind: "scenario", scenarioId: null, partnerName: "AI 파트너", desc: "", topic: "",
+      createdAt: nowIso(), updatedAt: nowIso(), messages: [], options: [], turn: 0, ended: false,
+      aiUsed: false, error: null, lastAction: null
+    };
+    Object.keys(init || {}).forEach(function (k) { s[k] = init[k]; });
+    S.sessions[s.id] = s;
+    S.order = [s.id].concat(S.order.filter(function (x) { return x !== s.id; }));
+    S.activeId = s.id;
+    saveStore();
+    return s;
+  }
+  function startScenario(scnId) {
+    var scn = scenarioById(scnId);
+    if (!scn) return null;
+    return createSession({
+      title: scn.title, kind: "scenario", scenarioId: scn.id, partnerName: scn.partnerShort || scn.partner,
+      desc: scn.desc, messages: [{ role: "partner", en: scn.opening.en, ko: scn.opening.ko }],
+      options: optionsFor(scn, 0), turn: 0, ended: false
+    });
+  }
+  function startCustom(topic, title) {
+    return createSession({
+      title: title, kind: "custom", scenarioId: null, partnerName: "AI 파트너", desc: topic, topic: topic,
+      messages: [], options: [], ended: false, aiUsed: true, lastAction: "start"
+    });
+  }
+
+  /* ---------- saved expressions (복습장) ---------- */
+  function isSaved(id) { return S.saved.some(function (x) { return x.id === id; }); }
+  function toggleSaveFromEl(el) {
+    var id = el.getAttribute("data-dlg-save");
+    if (!id) return;
+    if (isSaved(id)) {
+      S.saved = S.saved.filter(function (x) { return x.id !== id; });
+      saveStore(); toast("복습장에서 뺐어요");
+      return;
+    }
+    var item = {
+      id: id,
+      tone: el.getAttribute("data-dlg-save-tone") || "",
+      en: el.getAttribute("data-dlg-save-en") || "",
+      ko: el.getAttribute("data-dlg-save-ko") || "",
+      tip: el.getAttribute("data-dlg-save-tip") || "",
+      source: el.getAttribute("data-dlg-save-src") || "",
+      savedAt: nowIso()
+    };
+    if (!item.en) return;
+    S.saved.unshift(item);
+    saveStore(); toast("복습장에 저장했어요 📌");
+  }
+  function removeSaved(id) {
+    S.saved = S.saved.filter(function (x) { return x.id !== id; });
+    saveStore(); toast("복습장에서 뺐어요");
+  }
+
+  /* ---------- Gemini ---------- */
+  function httpErrorMessage(status, bodyText) {
+    var apiMsg = "";
+    try { var j = JSON.parse(bodyText); apiMsg = (j && j.error && j.error.message) || ""; } catch (e) {}
+    if (status === 400 && /API key not valid|API_KEY_INVALID|invalid api key/i.test(apiMsg)) return "API 키가 올바르지 않아요. ⚙️ AI 설정에서 키를 다시 확인해 주세요.";
+    if (status === 400 && /API key/i.test(apiMsg)) return "API 키에 문제가 있어요. ⚙️ AI 설정에서 키를 다시 확인해 주세요.";
+    if (status === 400) return "요청 형식에 문제가 있어요" + (apiMsg ? " (" + apiMsg.slice(0, 100) + ")" : "") + ". 모델을 바꾸거나 다시 시도해 주세요.";
+    if (status === 401 || status === 403) return "이 API 키에는 권한이 없어요. Google AI Studio에서 새 키를 만들어 주세요.";
+    if (status === 404) return "선택한 모델을 찾을 수 없어요. ⚙️ AI 설정에서 다른 모델(gemini-2.0-flash)을 선택해 보세요.";
+    if (status === 429) return "무료 사용 한도(분당 요청 수)에 걸렸어요. 잠시(30초~1분) 후에 다시 시도해 주세요.";
+    if (status >= 500) return "Gemini 서버가 일시적으로 응답하지 않아요. 잠시 후 다시 시도해 주세요.";
+    return "Gemini 요청에 실패했어요 (HTTP " + status + "). 잠시 후 다시 시도해 주세요.";
+  }
+
+  /* Gemini generateContent 호출 → 응답 텍스트(문자열)로 resolve */
+  function geminiFetch(key, model, payload) {
+    var f = root.fetch;
+    if (typeof f !== "function") return Promise.reject(makeErr("이 브라우저에서는 네트워크 요청을 지원하지 않아요."));
+    var ctrl = null, timer = null;
+    try { if (typeof root.AbortController === "function") ctrl = new root.AbortController(); } catch (e) {}
+    var opts = {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+      body: JSON.stringify(payload)
+    };
+    if (ctrl) opts.signal = ctrl.signal;
+    var req;
+    try { req = Promise.resolve(f(API_BASE + encodeURIComponent(model) + ":generateContent", opts)); }
+    catch (e) { return Promise.reject(makeErr("네트워크 오류예요. 인터넷 연결을 확인하고 다시 시도해 주세요.")); }
+    var timeout = new Promise(function (_, reject) {
+      timer = root.setTimeout(function () {
+        try { if (ctrl) ctrl.abort(); } catch (e) {}
+        reject(makeErr("응답이 너무 오래 걸려요(45초). 잠시 후 다시 시도해 주세요."));
+      }, TIMEOUT_MS);
+    });
+    return Promise.race([req, timeout]).then(function (res) {
+      root.clearTimeout(timer);
+      if (!res) throw makeErr("Gemini 응답이 비어 있어요. 다시 시도해 주세요.");
+      if (!res.ok) {
+        var status = res.status || 0;
+        if (typeof res.text === "function") {
+          return Promise.resolve(res.text()).catch(function () { return ""; }).then(function (txt) { throw makeErr(httpErrorMessage(status, txt)); });
+        }
+        throw makeErr(httpErrorMessage(status, ""));
+      }
+      if (typeof res.text === "function") return Promise.resolve(res.text()).then(function (t) { return t || ""; });
+      if (typeof res.json === "function") return Promise.resolve(res.json()).then(function (j) { return JSON.stringify(j); });
+      return "";
+    }, function (err) {
+      root.clearTimeout(timer);
+      if (err && err.userMessage) throw err;
+      if (err && String(err.name) === "AbortError") throw makeErr("응답이 너무 오래 걸려요(45초). 잠시 후 다시 시도해 주세요.");
+      throw makeErr("네트워크 오류예요. 인터넷 연결을 확인하고 다시 시도해 주세요.");
+    }).then(function (raw) {
+      var data;
+      try { data = JSON.parse(raw); } catch (e) { throw makeErr("Gemini 응답을 읽지 못했어요. 다시 시도해 주세요."); }
+      return extractText(data);
+    });
+  }
+
+  function extractText(data) {
+    if (data && data.promptFeedback && data.promptFeedback.blockReason) throw makeErr("AI가 이 요청에는 답하지 않았어요. 표현을 바꿔 다시 시도해 주세요.");
+    var cand = data && data.candidates && data.candidates[0];
+    if (!cand) {
+      if (data && data.error && data.error.message) throw makeErr("Gemini 오류: " + String(data.error.message).slice(0, 140));
+      throw makeErr("Gemini 응답이 비어 있어요. 다시 시도해 주세요.");
+    }
+    var parts = (cand.content && cand.content.parts) || [];
+    var text = parts.map(function (x) { return x && typeof x.text === "string" ? x.text : ""; }).join("");
+    if (!text.trim()) {
+      if (cand.finishReason === "SAFETY" || cand.finishReason === "PROHIBITED_CONTENT") throw makeErr("AI가 이 요청에는 답하지 않았어요. 표현을 바꿔 다시 시도해 주세요.");
+      throw makeErr("Gemini 응답이 비어 있어요. 다시 시도해 주세요.");
+    }
+    return text;
+  }
+
+  function parseJsonLoose(text) {
+    var s = String(text == null ? "" : text).trim();
+    s = s.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim();
+    try { return JSON.parse(s); } catch (e) {}
+    var a = s.indexOf("{"), b = s.lastIndexOf("}");
+    if (a >= 0 && b > a) {
+      var sub = s.slice(a, b + 1).replace(/,\s*([}\]])/g, "$1");
+      try { return JSON.parse(sub); } catch (e2) {}
+    }
+    throw makeErr("AI 응답을 해석하지 못했어요. 다시 시도해 주세요.");
+  }
+
+  function normalizeReply(raw) {
+    var obj = raw;
+    if (typeof obj === "string") obj = parseJsonLoose(obj);
+    if (!obj || typeof obj !== "object" || Object.prototype.toString.call(obj) === "[object Array]") throw makeErr("AI 응답 형식이 올바르지 않아요. 다시 시도해 주세요.");
+    var p = obj.partner;
+    var pEn = (p && typeof p === "object") ? String(p.en || "").trim() : (typeof p === "string" ? p.trim() : "");
+    var pKo = (p && typeof p === "object") ? String(p.ko || "").trim() : "";
+    if (!pEn) throw makeErr("AI 응답에 상대 대사가 없어요. 다시 시도해 주세요.");
+    var rawOpts = Object.prototype.toString.call(obj.options) === "[object Array]" ? obj.options : [];
+    var byTone = {}, rest = [];
+    rawOpts.forEach(function (o) {
+      if (!o || typeof o !== "object") return;
+      var en = String(o.en || "").trim();
+      if (!en) return;
+      var tone = String(o.tone || "").trim().toLowerCase();
+      var item = { tone: tone, en: en, ko: String(o.ko || "").trim(), tip: String(o.tip || "").trim() };
+      if (TONES.indexOf(tone) >= 0 && !byTone[tone]) byTone[tone] = item;
+      else rest.push(item);
+    });
+    rest.forEach(function (item) {
+      for (var i = 0; i < TONES.length; i++) {
+        if (!byTone[TONES[i]]) { item.tone = TONES[i]; byTone[TONES[i]] = item; return; }
+      }
+    });
+    var options = [];
+    for (var i = 0; i < TONES.length; i++) {
+      if (!byTone[TONES[i]]) throw makeErr("AI가 선택지 3개(캐주얼·원어민·포멀)를 다 주지 않았어요. 다시 시도해 주세요.");
+      var it = byTone[TONES[i]];
+      options.push({ id: "ai-" + hashStr(it.tone + "|" + it.en), tone: it.tone, en: it.en, ko: it.ko, tip: it.tip });
+    }
+    var corr = null;
+    if (obj.correction && typeof obj.correction === "object") {
+      var rw = String(obj.correction.rewrite || "").trim();
+      if (rw) corr = { rewrite: rw, note: String(obj.correction.note || "").trim() };
+    }
+    return {
+      partnerName: typeof obj.partnerName === "string" ? obj.partnerName.trim() : "",
+      partner: { en: pEn, ko: pKo },
+      options: options,
+      correction: corr
+    };
+  }
+
+  function callGemini(key, model, userText) {
+    var gen = { temperature: 0.9, topP: 0.95, maxOutputTokens: 2048, responseMimeType: "application/json" };
+    if (/2\.5/.test(model)) gen.thinkingConfig = { thinkingBudget: 0 };
+    var payload = {
+      systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+      contents: [{ role: "user", parts: [{ text: userText }] }],
+      generationConfig: gen
+    };
+    return geminiFetch(key, model, payload).then(function (text) { return normalizeReply(text); });
+  }
+
+  function pingGemini(key, model) {
+    var gen = { temperature: 0, maxOutputTokens: 64, responseMimeType: "application/json" };
+    if (/2\.5/.test(model)) gen.thinkingConfig = { thinkingBudget: 0 };
+    var payload = {
+      contents: [{ role: "user", parts: [{ text: "Reply with exactly this JSON: {\"ok\":true}" }] }],
+      generationConfig: gen
+    };
+    return geminiFetch(key, model, payload);
+  }
+
+  /* ---------- prompt building ---------- */
+  function lastUserMessage(sess) {
+    for (var i = sess.messages.length - 1; i >= 0; i--) if (sess.messages[i].role === "user") return sess.messages[i];
+    return null;
+  }
+  function toneWord(m) {
+    if (!m) return "casual";
+    return m.tone === "free" ? "free-text" : (m.tone || "casual");
+  }
+  function buildPrompt(sess, action) {
+    var scn = sess.scenarioId ? scenarioById(sess.scenarioId) : null;
+    var lines = [];
+    lines.push("SCENARIO TITLE: " + (sess.title || "Free conversation"));
+    if (scn && scn.desc) lines.push("SITUATION: " + scn.desc);
+    if (sess.topic) lines.push("TOPIC (from the learner): " + sess.topic);
+    var role = (sess.partnerName && sess.partnerName !== "AI 파트너") ? sess.partnerName : (scn ? scn.partner : "an appropriate partner for the topic — make one up and set partnerName");
+    lines.push("PARTNER ROLE: " + role);
+    lines.push("");
+    lines.push("CONVERSATION SO FAR (oldest → newest):");
+    var msgs = sess.messages.slice(-HISTORY_LIMIT);
+    if (!msgs.length) lines.push("(no lines yet — this is the very beginning)");
+    msgs.forEach(function (m) {
+      if (m.role === "partner") lines.push(sess.partnerName + ": " + m.en);
+      else lines.push("LEARNER (" + (m.tone === "free" ? "typed it themselves" : TONE_LABEL[m.tone] + " tone") + "): " + m.en);
+    });
+    lines.push("");
+    var lu = lastUserMessage(sess);
+    if (action === "start") {
+      lines.push("ACTION: start — begin a brand-new roleplay for the topic above.");
+      lines.push("Invent a realistic partner for this topic and put their short name and role in partnerName (for example \"Emily (colleague)\"). Write the partner's opening line in partner, and 3 reply options for the LEARNER. Set correction to null.");
+    } else if (action === "say") {
+      lines.push("ACTION: say — the learner just typed their last line themselves; it may contain Korean or mistakes: \"" + (lu ? lu.en : "") + "\"");
+      lines.push("1) Reply as the partner directly to what they actually said (understand Korean or mixed language). 2) Fill correction with a natural English rewrite of their line and a short Korean note explaining what changed; if it is already natural, lightly polish it and praise them in the note. 3) Give 3 next options for the LEARNER.");
+    } else if (action === "continue") {
+      lines.push("ACTION: continue — the learner wants to keep the conversation going from here.");
+      lines.push("Their last line was a " + toneWord(lu) + "-tone line: \"" + (lu ? lu.en : "") + "\". Pick up from that line and your own last line, react to it naturally and specifically, continue as the partner, and give 3 fresh next options for the LEARNER. Set correction to null.");
+    } else {
+      lines.push("ACTION: choose — the learner just picked a " + toneWord(lu) + "-tone line: \"" + (lu ? lu.en : "") + "\"");
+      lines.push("React specifically to that line's content AND its tone/register (for example mirror the casual wording, or acknowledge the formal phrasing) while staying in character. Then give 3 fresh next options for the LEARNER. Set correction to null.");
+    }
+    return lines.join("\n");
+  }
+
+  /* ---------- AI request flow ---------- */
+  function isActive(id) {
+    var h = String(root.location.hash || "").replace(/^#\/?/, "");
+    var parts = h.split("/").filter(Boolean);
+    return parts[0] === "dialogue" && parts[1] === id;
+  }
+  function afterAsync(sess) {
+    if (isActive(sess.id)) { refresh(); scrollBottom(); }
+  }
+  function applyReply(sess, reply, action) {
+    if (reply.partnerName && (action === "start" || !sess.partnerName || sess.partnerName === "AI 파트너")) sess.partnerName = reply.partnerName;
+    sess.messages.push({ role: "partner", en: reply.partner.en, ko: reply.partner.ko });
+    if (action === "say") {
+      var i = sess.messages.length - 2;
+      var lu = sess.messages[i];
+      if (lu && lu.role === "user") {
+        lu.correction = reply.correction || null;
+        lu.evaluated = true;
+      }
+    }
+    sess.options = reply.options;
+    sess.aiUsed = true;
+    sess.ended = false;
+  }
+  function requestAI(sess, action) {
+    var key = getKey();
+    if (!key) {
+      ui.busy = false;
+      sess.error = { message: "Gemini 키가 없어요. ⚙️ AI 설정에서 키를 연결하면 계속할 수 있어요.", needsKey: true };
+      saveStore();
+      return Promise.resolve();
+    }
+    ui.busy = true; sess.error = null; saveStore();
+    var p = callGemini(key, S.model, buildPrompt(sess, action))
+      .then(function (reply) {
+        applyReply(sess, reply, action);
+        sess.error = null;
+        sess.lastAction = null;
+      })
+      .catch(function (err) {
+        sess.error = { message: errMessage(err, "요청을 처리하지 못했어요. 다시 시도해 주세요.") };
+      })
+      .then(function () {
+        ui.busy = false;
+        sess.updatedAt = nowIso();
+        saveStore();
+        afterAsync(sess);
+      });
+    lastPromise = p;
+    return p;
+  }
+
+  /* ---------- actions ---------- */
+  function pickOption(idx) {
+    var sess = curSession();
+    if (!sess) return;
+    if (ui.busy) { toast("응답을 기다리는 중이에요…"); return; }
+    if (sess.ended) return;
+    var opt = (sess.options || [])[idx];
+    if (!opt) return;
+    var scn = sess.scenarioId ? scenarioById(sess.scenarioId) : null;
+    var offlineOk = !hasKey() && !sess.aiUsed && sess.kind === "scenario" && scn && sess.turn < scn.turns.length && scn.replies[sess.turn] && scn.replies[sess.turn][opt.tone];
+    if (!hasKey() && !offlineOk) {
+      sess.error = { message: "이 대화는 AI로 이어지도록 만들어진 대화예요. ⚙️ AI 설정에서 Gemini 키를 연결하면 계속할 수 있어요.", needsKey: true };
+      saveStore(); refresh();
+      return;
+    }
+    sess.error = null;
+    sess.messages.push({ role: "user", tone: opt.tone, en: opt.en, ko: opt.ko || "", tip: opt.tip || "", optionId: opt.id || null });
+    sess.options = [];
+    sess.updatedAt = nowIso();
+    if (hasKey()) {
+      sess.aiUsed = true;
+      sess.lastAction = "choose";
+      ui.busy = true;
+      saveStore(); refresh(); scrollBottom();
+      requestAI(sess, "choose");
+      return;
+    }
+    /* 기본 분기 모드: 고른 톤·내용에 맞춘 상대 반응으로 이어 감 */
+    var reply = scn.replies[sess.turn][opt.tone];
+    sess.messages.push({ role: "partner", en: reply.en, ko: reply.ko });
+    sess.turn += 1;
+    if (sess.turn < scn.turns.length) {
+      sess.options = optionsFor(scn, sess.turn);
+    } else {
+      sess.options = [];
+      sess.ended = true;
+    }
+    saveStore(); refresh(); scrollBottom();
+  }
+
+  function sendFree(textArg) {
+    var sess = curSession();
+    if (!sess) return;
+    if (ui.busy) { toast("응답을 기다리는 중이에요…"); return; }
+    var text = String(textArg != null ? textArg : (ui.freeDraft[sess.id] || "")).trim();
+    if (!text) { toast("답할 내용을 입력해 주세요."); return; }
+    if (!hasKey()) {
+      sess.error = { message: "내 말로 답하기는 Gemini 키를 연결하면 쓸 수 있어요. ⚙️ AI 설정에서 키를 붙여 넣어 주세요.", needsKey: true };
+      saveStore(); refresh();
+      return;
+    }
+    sess.messages.push({ role: "user", tone: "free", en: text, ko: "", evaluated: false });
+    ui.freeDraft[sess.id] = "";
+    sess.options = [];
+    sess.ended = false;
+    sess.aiUsed = true;
+    sess.error = null;
+    sess.lastAction = "say";
+    sess.updatedAt = nowIso();
+    ui.busy = true;
+    saveStore(); refresh(); scrollBottom();
+    requestAI(sess, "say");
+    focusEl("dlgFree");
+  }
+
+  function continueWithAi() {
+    var sess = curSession();
+    if (!sess) return;
+    if (ui.busy) { toast("응답을 기다리는 중이에요…"); return; }
+    if (!hasKey()) {
+      sess.error = { message: "AI로 이어서 계속하려면 Gemini 키가 필요해요. ⚙️ AI 설정에서 키를 연결해 주세요(무료).", needsKey: true };
+      saveStore(); refresh();
+      return;
+    }
+    sess.error = null;
+    sess.ended = false;
+    sess.aiUsed = true;
+    sess.lastAction = "continue";
+    sess.updatedAt = nowIso();
+    ui.busy = true;
+    saveStore(); refresh(); scrollBottom();
+    requestAI(sess, "continue");
+  }
+
+  function retryLast() {
+    var sess = curSession();
+    if (!sess) return;
+    if (ui.busy) return;
+    var action = sess.lastAction;
+    if (!action) {
+      if (sess.messages.length && sess.messages[sess.messages.length - 1].role === "user") action = sess.messages[sess.messages.length - 1].tone === "free" ? "say" : "choose";
+      else action = "continue";
+    }
+    sess.error = null;
+    ui.busy = true;
+    saveStore(); refresh();
+    requestAI(sess, action);
+  }
+
+  function startTopic(rawTopic) {
+    var topic = String(rawTopic == null ? ui.topicDraft : rawTopic).trim();
+    if (!topic) { toast("주제를 입력하거나 예시를 눌러 보세요."); return; }
+    if (!hasKey()) {
+      ui.aiOpen = true;
+      ui.notice = "자유 주제 대화는 ⚙️ AI 설정에서 Gemini 키를 연결하면 시작할 수 있어요. 위의 3개 시나리오는 키 없이도 바로 대화할 수 있어요.";
+      refresh(); toast("Gemini 키를 먼저 연결해 주세요");
+      return;
+    }
+    ui.notice = null;
+    var title = topic.length > 34 ? topic.slice(0, 34) + "…" : topic;
+    var s = startCustom(topic, title);
+    ui.topicDraft = "";
+    saveStore();
+    go("#/dialogue/" + s.id);
+    requestAI(s, "start");
+  }
+
+  function latestArticle() {
+    var arts = (root.ARTICLES || []).slice();
+    arts.sort(function (a, b) { return String(a.date || "") < String(b.date || "") ? 1 : String(a.date || "") > String(b.date || "") ? -1 : 0; });
+    return arts[0] || null;
+  }
+  function pickChunks() {
+    var chunks = root.CHUNKS || [];
+    var mem = B && B.getMem ? B.getMem() : null;
+    var done = (mem && mem.items) || {};
+    var all = [];
+    chunks.forEach(function (t) {
+      ((t && t.items) || []).forEach(function (it) {
+        if (it && it.id && it.chunk) all.push({ key: "chunk:" + it.id, chunk: it.chunk, meaning: it.meaning || "", typeTitle: t.title || "" });
+      });
+    });
+    if (!all.length) return [];
+    var fresh = all.filter(function (x) { return !done[x.key]; });
+    var pool = fresh.length >= 3 ? fresh : all;
+    var picked = [], seen = {}, guard = 0;
+    while (picked.length < Math.min(3, pool.length) && guard < 300) {
+      guard++;
+      var x = pool[Math.floor(Math.random() * pool.length)];
+      if (!x || seen[x.key]) continue;
+      seen[x.key] = 1; picked.push(x);
+    }
+    return picked;
+  }
+  function starterTopic(kind) {
+    if (kind === "article") {
+      var a = latestArticle();
+      if (!a) return null;
+      var sum = String(a.summary || "").replace(/\s+/g, " ").trim();
+      return {
+        title: "오늘 기사 주제로 대화하기",
+        topic: "오늘의 뉴스 기사 주제로 자연스러운 영어 대화를 나누기. 기사 제목: 「" + a.title + "」 (분야: " + (a.field || "") + "). 기사 요약: " + sum.slice(0, 600) + ". 상대는 이 기사에 관심 있는 동료나 친구로 설정하고, 기사 내용에 대해 의견을 묻고 이야기를 이어 가세요."
+      };
+    }
+    if (kind === "chunks") {
+      var picked = pickChunks();
+      if (!picked.length) return null;
+      var list = picked.map(function (p) { return "\"" + p.chunk + "\" (" + p.meaning + ")"; }).join(", ");
+      return {
+        title: "표현 덩어리로 대화하기",
+        topic: "배운 표현 덩어리를 실제 대화에서 자연스럽게 써 보는 연습. 오늘의 표현: " + list + ". 상대는 이 표현들이 나올 만한 일상·업무 상황을 만들고(예: 동료와의 티타임 스몰토크), 학습자의 선택지에도 이 표현들을 자연스럽게 활용하세요."
+      };
+    }
+    return null;
+  }
+  function startFromStarter(kind) {
+    var st = starterTopic(kind);
+    if (!st) { toast("시작할 자료(기사·표현 덩어리)가 없어요."); return; }
+    if (!hasKey()) {
+      ui.aiOpen = true;
+      ui.notice = "기사·표현 덩어리 주제 대화는 ⚙️ AI 설정에서 Gemini 키를 연결하면 시작할 수 있어요.";
+      refresh(); toast("Gemini 키를 먼저 연결해 주세요");
+      return;
+    }
+    ui.notice = null;
+    var s = startCustom(st.topic, st.title);
+    saveStore();
+    go("#/dialogue/" + s.id);
+    requestAI(s, "start");
+  }
+
+  function resetSession(sess) {
+    sess.messages = []; sess.options = []; sess.turn = 0; sess.ended = false; sess.aiUsed = false;
+    sess.error = null; sess.lastAction = null; ui.freeDraft[sess.id] = "";
+  }
+  function handleRestart() {
+    var sess = curSession();
+    if (!sess) return;
+    var msg = sess.kind === "scenario"
+      ? "이 대화를 처음부터 다시 시작할까요? 지금까지의 대화 내용은 지워져요."
+      : "이 대화를 처음부터 다시 시작할까요? 지금까지의 대화 내용을 지우고 처음부터 새로 시작해요.";
+    if (typeof root.confirm === "function" && !root.confirm(msg)) return;
+    var scn = sess.scenarioId ? scenarioById(sess.scenarioId) : null;
+    resetSession(sess);
+    if (sess.kind === "scenario" && scn) {
+      sess.partnerName = scn.partnerShort || scn.partner;
+      sess.messages = [{ role: "partner", en: scn.opening.en, ko: scn.opening.ko }];
+      sess.options = optionsFor(scn, 0);
+      saveStore(); refresh(); scrollBottom();
+      return;
+    }
+    if (hasKey()) {
+      sess.lastAction = "start";
+      saveStore(); refresh();
+      requestAI(sess, "start");
+    } else {
+      sess.error = { message: "이 대화를 다시 시작하려면 Gemini 키가 필요해요. ⚙️ AI 설정에서 키를 연결해 주세요.", needsKey: true };
+      saveStore(); refresh();
+    }
+  }
+  function handleDelete(id) {
+    var sess = S.sessions[id];
+    if (!sess) return;
+    if (typeof root.confirm === "function" && !root.confirm("‘" + sess.title + "’ 대화를 삭제할까요? 되돌릴 수 없어요.")) return;
+    delete S.sessions[id];
+    S.order = S.order.filter(function (x) { return x !== id; });
+    if (S.activeId === id) S.activeId = null;
+    saveStore();
+    toast("대화를 삭제했어요");
+    if (curId === id) { curId = null; renderedId = null; go("#/dialogue"); }
+    else refresh();
+  }
+
+  function runTest() {
+    var key = getKey();
+    if (!key) { ui.testResult = { ok: false, message: "먼저 Gemini API 키를 입력해 주세요." }; refresh(); return; }
+    if (ui.testing) return;
+    var model = S.model;
+    ui.testing = true; ui.testResult = null; refresh();
+    lastPromise = pingGemini(key, model).then(function () {
+      ui.testing = false;
+      ui.testResult = { ok: true, message: "연결 성공! " + model + " 모델로 대화할 수 있어요." };
+    }).catch(function (err) {
+      ui.testing = false;
+      ui.testResult = { ok: false, message: errMessage(err, "연결에 실패했어요. 키와 모델을 다시 확인해 주세요.") };
+    }).then(function () { refresh(); });
+  }
+
+  /* ---------- HTML: AI 설정 bar ---------- */
+  function aiSettingsHtml() {
+    var open = ui.aiOpen;
+    var keyOn = hasKey();
+    var h = '<div class="card dlg-ai' + (keyOn ? " connected" : "") + '">';
+    h += '<button type="button" class="dlg-ai-bar" data-dlg-ai-toggle aria-expanded="' + (open ? "true" : "false") + '">' +
+      '<span class="dlg-ai-title">⚙️ AI 설정</span>' +
+      '<span class="pill ' + (keyOn ? "green" : "") + '">' + (keyOn ? "🔗 Gemini 연결됨 · 무한 대화" : "미연결 · 기본 분기 모드") + '</span>' +
+      '<span class="dlg-ai-caret">' + (open ? "접기 ▲" : "열기 ▼") + '</span></button>';
+    if (open) {
+      h += '<div class="dlg-ai-body">' +
+        '<p class="small muted" style="margin:0 0 10px">키를 연결하면 <b>선택할 때마다 AI가 실제로 반응</b>하고 대화가 끝없이 이어져요. <b>내 말로 답하기·자유 주제 시작</b>도 열립니다. 키가 없어도 아래 3개 시나리오는 기본 분기 모드로 바로 동작해요.</p>' +
+        '<div class="row dlg-key-row">' +
+          '<input id="dlgKey" class="dlg-input" type="password" autocomplete="off" spellcheck="false" placeholder="' + (keyOn ? "•••• 저장된 키 사용 중 · 바꾸려면 새 키 입력" : "Gemini API 키 붙여넣기 (AIza…)") + '" aria-label="Gemini API 키">' +
+          '<select id="dlgModel" aria-label="Gemini 모델">' + MODELS.map(function (m) { return '<option value="' + m + '"' + (S.model === m ? " selected" : "") + '>' + m + (m === DEFAULT_MODEL ? " (권장)" : " (대체)") + '</option>'; }).join("") + '</select>' +
+          '<button type="button" class="btn" data-dlg-test' + (ui.testing ? " disabled" : "") + '>' + (ui.testing ? "확인 중…" : "연결 테스트") + '</button>' +
+          '<button type="button" class="btn danger" data-dlg-key-clear>키 삭제</button>' +
+        '</div>' +
+        '<div class="row dlg-key-links"><a class="small" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">🔑 무료 Gemini API 키 발급 (Google AI Studio) ↗</a></div>' +
+        (ui.testResult ? '<div class="dlg-test ' + (ui.testResult.ok ? "ok" : "no") + '">' + (ui.testResult.ok ? "✅ " : "⚠️ ") + esc(ui.testResult.message) + '</div>' : "") +
+        '<div class="small muted dlg-privacy">🔒 키는 이 브라우저에만 저장되며 GitHub에는 올라가지 않아요. 학습 진도와도 따로 보관돼요.</div>' +
+      '</div>';
+    }
+    h += '</div>';
+    return h;
+  }
+
+  /* ---------- HTML: hub (#/dialogue) ---------- */
+  function kindLabel(s) {
+    return (s.kind === "custom" ? "자유 주제" : "시나리오") + (s.aiUsed ? " · AI" : " · 분기");
+  }
+  function savedCardHtml(it) {
+    var tone = TONES.indexOf(it.tone) >= 0 ? it.tone : "";
+    return '<div class="dlg-saved">' +
+      '<div class="row" style="justify-content:space-between;gap:6px">' +
+        '<span>' + (tone ? '<span class="dlg-tone t-' + tone + '">' + TONE_LABEL[tone] + '</span>' : '<span class="pill">표현</span>') +
+        (it.source ? ' <span class="small muted">' + esc(it.source) + '</span>' : '') + '</span>' +
+        '<span class="small muted">' + esc(fmtDate(it.savedAt)) + '</span>' +
+      '</div>' +
+      '<div class="dlg-saved-en" style="margin-top:6px">' + esc(it.en) + '<button type="button" class="speak-btn" data-speak="' + esc(it.en) + '" title="듣기" aria-label="저장한 표현 듣기">🔊</button></div>' +
+      (it.ko ? '<div class="dlg-saved-ko">' + esc(it.ko) + '</div>' : '') +
+      (it.tip ? '<div class="dlg-saved-tip">💡 ' + esc(it.tip) + '</div>' : '') +
+      '<div class="dlg-saved-foot"><button type="button" class="btn sm danger" data-dlg-unsave="' + esc(it.id) + '">복습장에서 빼기</button></div>' +
+    '</div>';
+  }
+
+  function viewHub() {
+    var h = '<div class="dlg-page">';
+    h += aiSettingsHtml();
+    h += '<section class="hero" style="margin-top:14px"><h1>💬 대화 연습</h1><p class="lead" style="margin:0">상황을 고르고 <b>캐주얼 · 원어민 · 포멀</b> 톤 중 하나를 골라 말해 보세요. 상대는 <b>방금 고른 말과 톤</b>에 맞춰 반응하고 대화가 계속 이어져요. 마음에 드는 표현은 📌로 저장해 복습장에 모아 둘 수 있어요.</p></section>';
+    if (ui.notice) h += '<div class="tip dlg-notice"><b>안내</b>' + esc(ui.notice) + '</div>';
+
+    h += '<div class="section"><div class="section-title">🎬 시나리오로 바로 시작 <span class="pill">키 없이 바로 · 분기형 4턴</span></div><div class="grid dlg-scn-grid">';
+    var list = scenarios();
+    if (!list.length) h += '<div class="card muted">시나리오 데이터를 불러오지 못했어요.</div>';
+    list.forEach(function (sc) {
+      var last = latestSessionFor(sc.id);
+      h += '<div class="unit-card dlg-scn" data-dlg-scn="' + esc(sc.id) + '">' +
+        '<div class="row" style="justify-content:space-between;align-items:flex-start;gap:6px"><span class="dlg-scn-emoji">' + esc(sc.emoji || "💬") + '</span><span class="pill accent">' + esc(sc.tag || "") + '</span></div>' +
+        '<div class="t" style="margin-top:8px">' + esc(sc.title) + '</div>' +
+        '<div class="s">' + esc(sc.desc) + '</div>' +
+        '<div class="small muted">상대: ' + esc(sc.partner) + ' · ' + (sc.turns ? sc.turns.length : 4) + '턴</div>' +
+        '<div class="row" style="margin-top:12px">' +
+          '<button type="button" class="btn primary sm" data-dlg-scenario="' + esc(sc.id) + '">새로 시작</button>' +
+          (last ? '<a class="btn sm" href="#/dialogue/' + esc(last.id) + '">이어하기 (' + (last.ended ? "완료" : Math.min(sc.turns ? sc.turns.length : 4, last.turn + 1) + "턴째") + ')</a>' : "") +
+        '</div></div>';
+    });
+    h += '</div><div class="small muted" style="margin-top:8px">상대의 첫마디가 나오면, 매 턴 3가지 톤 중 하나를 골라 답합니다. 고른 말에 맞춰 상대의 대사가 달라져요.</div></div>';
+
+    h += '<div class="section"><div class="section-title">✨ 자유 주제로 새 대화 <span class="pill accent">Gemini 연결 필요</span></div><div class="card dlg-topic-card">' +
+      '<div class="row dlg-topic-row"><input id="dlgTopic" class="dlg-input" type="text" autocomplete="off" placeholder="예: 미국 친구와 주말 브런치 약속 · 투자 미팅에서 일정 조율" value="' + esc(ui.topicDraft) + '" aria-label="새 대화 주제"><button type="button" class="btn primary" data-dlg-start-topic>대화 시작</button></div>' +
+      '<div class="chips" style="margin-top:10px">' + FREE_EXAMPLES.map(function (x) { return '<button type="button" class="chip dlg-chip" data-dlg-example="' + esc(x) + '">' + esc(x) + '</button>'; }).join("") + '</div>' +
+      '<div class="row" style="margin-top:12px"><button type="button" class="btn" data-dlg-starter="article">📰 오늘 기사 주제로 대화하기</button><button type="button" class="btn" data-dlg-starter="chunks">🧩 표현 덩어리로 대화하기</button></div>' +
+      '<div class="small muted" style="margin-top:8px">' + (hasKey() ? "AI가 새 상황의 상대역을 정하고 첫마디와 선택지 3개를 만들어요." : "⚙️ AI 설정에서 Gemini 키를 연결하면 쓸 수 있어요(위 ⚙️ AI 설정 열기).") + '</div>' +
+    '</div></div>';
+
+    var sessList = sortedSessions();
+    h += '<div class="section"><div class="section-title">💬 대화방 목록 <span class="pill">' + sessList.length + '개</span></div>';
+    if (!sessList.length) h += '<div class="card muted">아직 대화가 없어요. 위에서 시나리오를 골라 첫 대화를 시작해 보세요.</div>';
+    else {
+      h += '<div class="dlg-sess-list">';
+      sessList.forEach(function (s) {
+        h += '<div class="dlg-sess-item">' +
+          '<a class="dlg-sess-main" href="#/dialogue/' + esc(s.id) + '">' +
+            '<span class="dlg-sess-title">' + esc(s.title) + '</span>' +
+            '<span class="small muted">' + esc(s.partnerName) + ' · ' + turnCount(s) + '턴 · ' + esc(kindLabel(s)) + ' · ' + esc(fmtDate(s.updatedAt)) + (s.ended ? ' · 완료' : '') + '</span>' +
+          '</a>' +
+          '<button type="button" class="btn sm danger" data-dlg-del="' + esc(s.id) + '">삭제</button></div>';
+      });
+      h += '</div>';
+    }
+    h += '</div>';
+
+    var savedSorted = S.saved.slice().sort(function (a, b) { return String(b.savedAt || "").localeCompare(String(a.savedAt || "")); });
+    h += '<div class="section"><div class="section-title">📌 저장한 표현 (복습장) <span class="pill">' + savedSorted.length + '개</span></div>';
+    if (!savedSorted.length) h += '<div class="card muted">대화 중 선택지나 상대 대사의 📌 버튼을 누르면 여기에 모여요.</div>';
+    else h += '<div class="dlg-saved-list">' + savedSorted.map(savedCardHtml).join("") + '</div>';
+    h += '</div>';
+    h += '</div>';
+    return h;
+  }
+
+  /* ---------- HTML: chat (#/dialogue/<id>) ---------- */
+  function saveBtnHtml(id, item, label) {
+    var on = isSaved(id);
+    return '<button type="button" class="dlg-save-btn' + (on ? " on" : "") + '" data-dlg-save="' + esc(id) + '"' +
+      ' data-dlg-save-en="' + esc(item.en) + '" data-dlg-save-ko="' + esc(item.ko || "") + '" data-dlg-save-tip="' + esc(item.tip || "") + '"' +
+      ' data-dlg-save-tone="' + esc(item.tone || "") + '" data-dlg-save-src="' + esc(item.source || "") + '"' +
+      ' aria-pressed="' + (on ? "true" : "false") + '" title="' + (on ? "복습장에서 빼기" : "복습장에 저장") + '" aria-label="' + esc(label || "표현") + ' 복습장">' +
+      '📌 ' + (on ? "저장됨" : "저장") + '</button>';
+  }
+  function messageHtml(sess, m) {
+    if (m.role === "partner") {
+      var msgSaveId = "msg:" + hashStr(m.en);
+      return '<div class="dlg-msg dlg-partner">' +
+        '<div class="dlg-who">' + esc(sess.partnerName) + '</div>' +
+        '<div class="dlg-bubble">' +
+          '<div class="dlg-en">' + esc(m.en) + '<button type="button" class="speak-btn" data-speak="' + esc(m.en) + '" title="듣기" aria-label="파트너 대사 듣기">🔊</button>' +
+          saveBtnHtml(msgSaveId, { tone: "", en: m.en, ko: m.ko || "", tip: "", source: sess.title }, "상대 대사") + '</div>' +
+          (S.showKo && m.ko ? '<div class="dlg-ko">' + esc(m.ko) + '</div>' : '') +
+        '</div></div>';
+    }
+    var label = TONE_LABEL[m.tone] || "내 말";
+    var cls = TONES.indexOf(m.tone) >= 0 ? m.tone : "free";
+    var optSaveId = m.optionId || ("opt:" + hashStr(m.en + "|" + m.tone));
+    var h = '<div class="dlg-msg dlg-user">' +
+      '<div class="dlg-who">나 · <span class="dlg-tone t-' + esc(cls) + '">' + esc(label) + '</span></div>' +
+      '<div class="dlg-bubble">' +
+        '<div class="dlg-en">' + esc(m.en) + '<button type="button" class="speak-btn" data-speak="' + esc(m.en) + '" title="듣기" aria-label="내 대사 듣기">🔊</button>' +
+        (m.tone !== "free" ? saveBtnHtml(optSaveId, { tone: m.tone, en: m.en, ko: m.ko || "", tip: m.tip || "", source: sess.title }, "내 선택지") : "") + '</div>' +
+        (S.showKo && m.ko ? '<div class="dlg-ko">' + esc(m.ko) + '</div>' : '') +
+      '</div>';
+    if (m.evaluated) {
+      if (m.correction) {
+        h += '<div class="dlg-fix"><div class="dlg-fix-head">✍️ 더 자연스럽게</div>' +
+          '<div class="dlg-fix-en">' + esc(m.correction.rewrite) + '<button type="button" class="speak-btn" data-speak="' + esc(m.correction.rewrite) + '" title="듣기" aria-label="교정 문장 듣기">🔊</button></div>' +
+          (m.correction.note ? '<div class="dlg-fix-note">' + esc(m.correction.note) + '</div>' : '') + '</div>';
+      } else {
+        h += '<div class="dlg-fix ok"><b>👍 이미 자연스러워요!</b></div>';
+      }
+    }
+    return h + '</div>';
+  }
+  function optionHtml(o, i) {
+    var tone = TONES.indexOf(o.tone) >= 0 ? o.tone : (TONES[i] || "casual");
+    var id = o.id || ("opt:" + hashStr(o.en + "|" + tone));
+    return '<div class="dlg-opt t-' + tone + '" data-dlg-option="' + i + '" role="button" tabindex="0">' +
+      '<div class="dlg-opt-top"><span class="dlg-tone t-' + tone + '">' + esc(TONE_LABEL[tone]) + '</span>' +
+      '<span class="dlg-opt-en">' + esc(o.en) + '</span>' +
+      '<button type="button" class="speak-btn" data-speak="' + esc(o.en) + '" title="듣기" aria-label="선택지 듣기">🔊</button>' +
+      saveBtnHtml(id, { tone: tone, en: o.en, ko: o.ko || "", tip: o.tip || "", source: curSession() ? curSession().title : "" }, "선택지") +
+      '</div>' +
+      (S.showKo && o.ko ? '<div class="dlg-opt-ko">' + esc(o.ko) + '</div>' : '') +
+      (o.tip ? '<div class="dlg-opt-tip">💡 ' + esc(o.tip) + '</div>' : '') +
+    '</div>';
+  }
+  function errorHtml(sess) {
+    var e = sess.error || { message: "" };
+    var h = '<div class="card dlg-error"><b>⚠️ ' + (e.needsKey ? "Gemini 키가 필요해요" : "응답을 받지 못했어요") + '</b>' +
+      '<div class="dlg-error-msg">' + esc(e.message) + '</div><div class="row" style="margin-top:10px">';
+    if (e.needsKey) h += '<button type="button" class="btn primary sm" data-dlg-ai-open>⚙️ AI 설정 열기</button>';
+    else h += '<button type="button" class="btn primary sm" data-dlg-retry' + (ui.busy ? " disabled" : "") + '>다시 시도</button>';
+    h += '<button type="button" class="btn sm" data-dlg-ai-toggle>⚙️ AI 설정</button>';
+    h += '</div><div class="small muted" style="margin-top:8px">대화 내용은 그대로 남아 있어요.</div></div>';
+    return h;
+  }
+  function endCardHtml(sess, scn) {
+    return '<div class="card dlg-end"><h2>🎉 이 시나리오의 ' + (scn && scn.turns ? scn.turns.length : 4) + '턴을 마쳤어요</h2>' +
+      '<p class="muted" style="margin-top:0">' + (hasKey() ? "이 대화를 그대로 이어서 AI와 끝없이 계속할 수 있어요." : "⚙️ AI 설정에서 Gemini 키를 연결하면 이 대화를 그대로 이어서 계속할 수 있어요(무료).") + '</p>' +
+      '<div class="row">' +
+        '<button type="button" class="btn primary" data-dlg-continue>✨ 이 대화 AI로 이어서 계속</button>' +
+        (scn ? '<button type="button" class="btn" data-dlg-restart>🔁 처음부터 다시</button>' : '') +
+        '<a class="btn" href="#/dialogue">다른 시나리오</a>' +
+      '</div></div>';
+  }
+
+  function viewChat(sess) {
+    var scn = sess.scenarioId ? scenarioById(sess.scenarioId) : null;
+    var h = '<div class="dlg-page dlg-chat-page">';
+    h += '<div class="breadcrumb"><a href="#/dialogue">대화 연습</a> › ' + esc(sess.title) + '</div>';
+    h += '<div class="dlg-head"><div><h1 class="dlg-title">' + esc(sess.title) + '</h1><div class="small muted">상대: ' + esc(sess.partnerName) + ' · ' +
+      (sess.kind === "custom" ? "자유 주제" : "시나리오 분기") + ' · ' + (sess.aiUsed ? "Gemini 무한 대화" : (hasKey() ? "Gemini 연결됨" : "기본 분기 모드")) + ' · ' + turnCount(sess) + '턴</div></div>' +
+      '<div class="row dlg-head-actions">' +
+        '<button type="button" class="btn sm" data-dlg-toggle-ko aria-pressed="' + (S.showKo ? "true" : "false") + '">' + (S.showKo ? "한글 해석 숨기기" : "한글 해석 보기") + '</button>' +
+        '<button type="button" class="btn sm" data-dlg-restart>대화 초기화</button>' +
+        '<button type="button" class="btn sm danger" data-dlg-del="' + esc(sess.id) + '">대화 삭제</button>' +
+        '<a class="btn sm" href="#/dialogue">대화방 목록</a>' +
+      '</div></div>';
+    h += aiSettingsHtml();
+    h += '<div class="dlg-chat">';
+    h += '<div class="dlg-meta small muted">' + (scn ? (esc(scn.emoji || "") + " " + esc(scn.desc || "")) : esc(sess.topic || sess.desc || "")) + '</div>';
+    (sess.messages || []).forEach(function (m) { h += messageHtml(sess, m); });
+    if (ui.busy) h += '<div class="dlg-msg dlg-partner dlg-typing"><div class="dlg-who">' + esc(sess.partnerName) + '</div><div class="dlg-bubble"><span class="dlg-dots">●●●</span> 답하는 중…</div></div>';
+    if (sess.error) h += errorHtml(sess);
+    if (!ui.busy && sess.ended && !sess.error) h += endCardHtml(sess, scn);
+    h += '<div id="dlgEnd" aria-hidden="true"></div>';
+    h += '</div>';
+
+    if (!sess.ended && !ui.busy && sess.options && sess.options.length) {
+      h += '<div class="dlg-options" aria-label="다음 말 고르기"><div class="dlg-options-head"><b>다음 말 고르기</b><span class="small muted">톤을 고르면 ' + esc(sess.partnerName) + '가 그 말에 맞춰 답해요</span></div>';
+      sess.options.forEach(function (o, i) { h += optionHtml(o, i); });
+      h += '</div>';
+    }
+
+    h += '<div class="dlg-inputbar">' +
+      '<input id="dlgFree" class="dlg-input dlg-free" type="text" autocomplete="off" placeholder="' + (hasKey() ? "내 말로 직접 답하기 (영어로, 짧은 한국어도 OK)" : "내 말로 답하기 — Gemini 연결 시 사용 가능") + '" value="' + esc(ui.freeDraft[sess.id] || "") + '" aria-label="내 말로 답하기">' +
+      '<button type="button" class="btn primary" data-dlg-send' + (ui.busy ? " disabled" : "") + '>보내기</button>' +
+      '<a class="btn" href="#/dialogue">➕ 새 대화</a>' +
+      '</div>';
+    h += '</div>';
+    return h;
+  }
+
+  /* ---------- view entry ---------- */
+  function view(parts) {
+    if (parts && parts[1]) {
+      var sess = S.sessions[parts[1]];
+      if (!sess) {
+        curId = null;
+        return '<div class="dlg-page"><div class="card"><h2>대화를 찾을 수 없어요</h2><p>삭제된 대화일 수 있어요. <a href="#/dialogue">대화 연습으로 돌아가기</a></p></div></div>';
+      }
+      curId = sess.id;
+      S.activeId = sess.id;
+      var html = viewChat(sess);
+      if (renderedId !== sess.id) { renderedId = sess.id; scrollBottom(); }
+      return html;
+    }
+    curId = null;
+    renderedId = null;
+    return viewHub();
+  }
+
+  /* ---------- events ---------- */
+  function onClick(e) {
+    var t = e.target;
+    if (!t || !t.closest) return false;
+    if (!t.closest(".dlg-page")) return false;
+    if (t.closest("[data-speak]")) return false;      /* app.js 의 🔊 처리로 넘김 */
+    if (t.closest("a[href]")) return false;           /* 링크 이동은 그대로 */
+
+    if (t.closest("[data-dlg-ai-toggle]")) { ui.aiOpen = !ui.aiOpen; refresh(); return true; }
+    if (t.closest("[data-dlg-ai-open]")) { ui.aiOpen = true; refresh(); return true; }
+    var sv = t.closest("[data-dlg-save]");
+    if (sv) { toggleSaveFromEl(sv); refresh(); return true; }
+    var un = t.closest("[data-dlg-unsave]");
+    if (un) { removeSaved(un.getAttribute("data-dlg-unsave")); refresh(); return true; }
+    if (t.closest("[data-dlg-key-clear]")) { setKey(""); ui.testResult = null; toast("저장된 키를 삭제했어요"); refresh(); return true; }
+    if (t.closest("[data-dlg-test]")) { runTest(); return true; }
+    var scBtn = t.closest("[data-dlg-scenario]");
+    if (scBtn) {
+      if (ui.busy) { toast("응답을 기다리는 중이에요…"); return true; }
+      var s1 = startScenario(scBtn.getAttribute("data-dlg-scenario"));
+      if (s1) { go("#/dialogue/" + s1.id); }
+      return true;
+    }
+    var card = t.closest(".dlg-scn");
+    if (card && !t.closest("button")) {
+      var scnId = card.getAttribute("data-dlg-scn");
+      if (scnId) {
+        if (ui.busy) { toast("응답을 기다리는 중이에요…"); return true; }
+        var s2 = startScenario(scnId);
+        if (s2) go("#/dialogue/" + s2.id);
+        return true;
+      }
+    }
+    var ex = t.closest("[data-dlg-example]");
+    if (ex) { ui.topicDraft = ex.getAttribute("data-dlg-example"); refresh(); focusEl("dlgTopic"); return true; }
+    if (t.closest("[data-dlg-start-topic]")) { startTopic(); return true; }
+    var st = t.closest("[data-dlg-starter]");
+    if (st) { startFromStarter(st.getAttribute("data-dlg-starter")); return true; }
+    var del = t.closest("[data-dlg-del]");
+    if (del) { handleDelete(del.getAttribute("data-dlg-del")); return true; }
+    if (t.closest("[data-dlg-toggle-ko]")) { S.showKo = !S.showKo; saveStore(); refresh(); return true; }
+    if (t.closest("[data-dlg-restart]")) { handleRestart(); return true; }
+    if (t.closest("[data-dlg-continue]")) { continueWithAi(); return true; }
+    if (t.closest("[data-dlg-retry]")) { retryLast(); return true; }
+    var op = t.closest("[data-dlg-option]");
+    if (op) { pickOption(parseInt(op.getAttribute("data-dlg-option"), 10)); return true; }
+    if (t.closest("[data-dlg-send]")) { sendFree(); return true; }
+    return false;
+  }
+
+  function onInput(e) {
+    var t = e.target;
+    if (!t) return false;
+    if (t.id === "dlgKey") { setKey(String(t.value || "").trim()); return true; }
+    if (t.id === "dlgTopic") { ui.topicDraft = t.value; return true; }
+    if (t.id === "dlgFree") {
+      var sess = curSession();
+      if (sess) ui.freeDraft[sess.id] = t.value;
+      return true;
+    }
+    return false;
+  }
+  function onChange(e) {
+    var t = e.target;
+    if (!t) return false;
+    if (t.id === "dlgModel") {
+      S.model = MODELS.indexOf(t.value) >= 0 ? t.value : DEFAULT_MODEL;
+      saveStore(); toast("모델: " + S.model); refresh();
+      return true;
+    }
+    if (t.id === "dlgKey") {
+      setKey(String(t.value || "").trim()); refresh();
+      toast(getKey() ? "키를 이 브라우저에 저장했어요" : "키를 비웠어요");
+      return true;
+    }
+    return false;
+  }
+  function onKey(e) {
+    if (e.key !== "Enter" || !e.target) return false;
+    var id = e.target.id;
+    if (id === "dlgFree") {
+      e.preventDefault();
+      sendFree(e.target.value);
+      return true;
+    }
+    if (id === "dlgTopic") { e.preventDefault(); ui.topicDraft = e.target.value; startTopic(e.target.value); return true; }
+    if (id === "dlgKey") { e.preventDefault(); setKey(String(e.target.value || "").trim()); refresh(); toast(getKey() ? "키를 이 브라우저에 저장했어요" : "키를 비웠어요"); return true; }
+    return false;
+  }
+
+  function init(bridge) { B = bridge || null; }
+  function leave() {}
+
+  root.Dialogue = {
+    init: init,
+    view: view,
+    onClick: onClick,
+    onInput: onInput,
+    onChange: onChange,
+    onKey: onKey,
+    leave: leave,
+    _state: function () { return { ui: ui, store: S, curId: curId, hasKey: hasKey, getKey: getKey }; },
+    _lastPromise: function () { return lastPromise || Promise.resolve(); },
+    _normalize: normalizeReply,
+    _parse: parseJsonLoose,
+    _buildPrompt: buildPrompt
+  };
+})(window);

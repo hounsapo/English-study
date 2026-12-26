@@ -6,14 +6,16 @@
 
 ## 구조
 ```
-index.html          페이지 틀 (해시 라우팅: #/, #/articles, #/articles/<id>, #/grammar, #/grammar/<id>, #/chunks, #/chunks/<id>, #/review, #/review/recall, #/review/cloze, #/review/shadow, #/review/misses, #/progress)
+index.html          페이지 틀 (해시 라우팅: #/, #/articles, #/articles/<id>, #/grammar, #/grammar/<id>, #/chunks, #/chunks/<id>, #/review, #/review/recall, #/review/cloze, #/review/shadow, #/review/misses, #/progress, #/train, #/dialogue, #/dialogue/<sessionId>)
 css/style.css       스타일 (색상 코드: 원문 회색 / Ultra short 파랑 / 비즈니스 번역 굵은 초록+왼쪽 바 / 설명 연회색)
 js/study.js         간격 반복 · 채점 · 기사↔표현 연결 · 음성 읽기 (DOM 없음)
 js/app.js           렌더링 · 진도 저장(localStorage) · 내보내기/가져오기
+js/dialogue.js      대화 연습: 분기형 역할극 · 대화 저장 · Gemini 무한 대화(키는 사용자 브라우저에만)
 data/articles.js    오늘의 학습 기사 데이터  ← 매일 자동화가 여기만 수정
 data/grammar.js     문법 구문 유닛 데이터
 data/chunks.js      표현 덩어리(6유형) 데이터
-tests/run.js        node + jsdom 테스트 (speechSynthesis 목)
+data/dialogue.js    대화 연습 시나리오 3개(턴마다 캐주얼/원어민/포멀 3갈래 분기)
+tests/run.js        node + jsdom 테스트 (speechSynthesis · fetch 목)
 screenshots/        확인용 스크린샷
 ```
 
@@ -56,6 +58,12 @@ screenshots/        확인용 스크린샷
 - 듣고 따라 말하기(`#/review/shadow`): 브라우저 Web Speech API(`speechSynthesis`, en-US, 0.8×/1×)로 재생한 뒤 따라 말할 시간을 줍니다. 지원되는 브라우저에서는 마이크 녹음 후 바로 들어볼 수 있고, 지원하지 않으면 문장만 보여 줍니다. 표현·예문·기사 문장에도 듣기 버튼이 있습니다.
 - 오답 노트(`#/review/misses`)는 어려움이거나 틀린 답을 모읍니다.
 - 기사 영어 문장에 `data/chunks.js`의 표현이 나타나면 실행 시점에 찾아 하이라이트하고 카드로 연결합니다. 앞으로 매일 추가되는 기사에도 별도 하드코딩 없이 동작합니다. 카드에는 ‘기사에서 만난 문장’이 표시됩니다.
+
+## 대화 연습 (#/dialogue)
+- **기본 분기 모드(키 없이 바로)**: 시나리오 3개(부동산 미팅 · 골프 라운딩 · 여행 & 바) · 각 4턴. 매 턴 같은 뜻을 **캐주얼 / 원어민 / 포멀** 톤으로 말하는 선택지 3개가 나오고, 고른 톤·내용에 맞춰 상대의 다음 대사가 달라집니다(`data/dialogue.js`의 `replies[턴][톤]`).
+- **Gemini 무한 대화(선택)**: 페이지 위의 ⚙️ AI 설정에서 본인 Gemini API 키를 넣으면(무료, Google AI Studio 발급) 선택할 때마다 최근 대화 기록과 함께 Gemini에 보내 상대의 다음 대사와 새 선택지 3개를 받습니다. `내 말로 답하기`(교정 + 반응 + 새 선택지), `자유 주제 시작`, 오늘 기사 주제·표현 덩어리 시작, 끝난 분기 대화를 AI로 이어서 계속하기도 열립니다.
+- **저장 위치**: 대화·복습장·한글 해석 토글은 `english_study_dialogue_v1`, Gemini 키는 `english_study_gemini_key_v1`(브라우저 localStorage에만 저장, 저장소에는 절대 넣지 않음). 기존 진도 키(`englishStudy.progress.v1`)와는 완전히 분리되어 있습니다.
+- 시나리오 추가: `data/dialogue.js`의 `window.DIALOGUE_SCENARIOS`에 `opening`, `turns[4].options[3]`, `replies[4][tone]` 형식으로 추가하면 됩니다. `node tests/run.js`가 톤별 분기와 형식을 검사합니다.
 
 ## 테스트
 `node tests/run.js` — Node와 jsdom이 필요합니다 (`npm install jsdom`). speechSynthesis는 테스트에서 목으로 대체합니다.

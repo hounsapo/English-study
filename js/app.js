@@ -167,6 +167,8 @@
 
     h += goalWidget();
 
+    h += '<a class="card dlg-cta" href="#/dialogue"><b>💬 대화 연습</b><span class="small muted">상황을 고르고 캐주얼·원어민·포멀 톤으로 말해 보세요 — 상대가 방금 고른 말에 바로 반응하는 분기형 대화. Gemini를 연결하면 무한 대화로 이어져요</span></a>';
+
     h += '<div class="section"><div class="section-title">📰 오늘의 학습 기사</div>';
     if (a) {
       h += '<a class="card today" href="#/articles/' + esc(a.id) + '"><div class="row"><span class="pill green">' + esc(a.dateLabel) + '</span><span class="pill">' + esc(a.field) + "</span>" +
@@ -191,6 +193,7 @@
     h += '<a class="unit-card" href="#/grammar"><div class="t">📚 문법 구문 전체</div><div class="s">접속사부터 비즈니스 연결표현까지 ' + GRAMMAR.length + "개 유닛</div></a>";
     h += '<a class="unit-card" href="#/chunks"><div class="t">🗣 표현 덩어리</div><div class="s">연어·이디엄·담화 표지어를 통째로 외우고 내 문장을 만들어 보세요.</div></a>';
     h += '<a class="unit-card" href="#/train"><div class="t">✍️ 출력 훈련</div><div class="s">오늘의 기사 핵심 표현을 뜻만 보고 영어로 떠올리기</div></a>';
+    h += '<a class="unit-card" href="#/dialogue"><div class="t">💬 대화 연습</div><div class="s">시나리오 3개로 분기형 대화, 내 말로 답하기·자유 주제(Gemini 연결)</div></a>';
     h += '<a class="unit-card" href="#/review"><div class="t">🔁 오늘의 복습</div><div class="s">간격 반복, 떠올리기, 빈칸 채우기, 따라 말하기</div></a>';
     h += '<a class="unit-card" href="#/progress"><div class="t">✅ 진도 관리</div><div class="s">완료 기록 보기, 내보내기/가져오기, 초기화</div></a>';
     h += "</div></div>";
@@ -912,6 +915,7 @@
     var section = parts[0] || "home", html;
     if (section !== "review" || parts[1] !== "shadow") stopShadow();
     if (section !== "train" && window.Train) window.Train.leave();
+    if (section !== "dialogue" && window.Dialogue) window.Dialogue.leave();
     if (section === "home") html = viewHome();
     else if (section === "articles") html = parts[1] ? viewArticle(decodeURIComponent(parts[1])) : viewArticles();
     else if (section === "grammar") html = parts[1] ? viewUnit(decodeURIComponent(parts[1])) : viewGrammar();
@@ -925,10 +929,11 @@
     }
     else if (section === "progress") html = viewProgress();
     else if (section === "train" && window.Train) html = window.Train.view(parts.map(decodeURIComponent), ARTICLES);
+    else if (section === "dialogue" && window.Dialogue) html = window.Dialogue.view(parts.map(decodeURIComponent));
     else html = notFound();
     app.innerHTML = html;
     document.querySelectorAll("[data-nav]").forEach(function (a) { a.classList.toggle("active", a.getAttribute("data-nav") === section); });
-    var titles = { home: "홈", articles: "오늘의 학습 기사", grammar: "문법 구문", chunks: "표현 덩어리", review: "오늘의 복습", progress: "진도", train: "출력 훈련" };
+    var titles = { home: "홈", articles: "오늘의 학습 기사", grammar: "문법 구문", chunks: "표현 덩어리", review: "오늘의 복습", progress: "진도", train: "출력 훈련", dialogue: "대화 연습" };
     var pageTitle = titles[section] || "영어 공부방";
     if (section === "review") {
       var sub = { recall: "떠올리기", cloze: "빈칸 채우기", shadow: "듣고 따라 말하기", misses: "오답 노트" };
@@ -959,12 +964,14 @@
   /* ---------- events ---------- */
   app.addEventListener("input", function (e) {
     var t = e.target;
+    if (window.Dialogue && window.Dialogue.onInput && window.Dialogue.onInput(e)) return;
     if (t.matches("textarea[data-note]")) setNote(t.getAttribute("data-note"), t.value);
     if (t.id === "recallInput") quiz.typed = t.value;
   });
   app.addEventListener("change", function (e) {
     var t = e.target;
     if (window.Train && window.Train.onChange(e)) return;
+    if (window.Dialogue && window.Dialogue.onChange && window.Dialogue.onChange(e)) return;
     if (t.matches('input[type="checkbox"][data-key]')) {
       flushNotes();
       setDone(t.getAttribute("data-key"), t.checked);
@@ -1005,6 +1012,7 @@
   });
   app.addEventListener("keydown", function (e) {
     if (window.Train && window.Train.onKey && window.Train.onKey(e)) return;
+    if (window.Dialogue && window.Dialogue.onKey && window.Dialogue.onKey(e)) return;
     if (e.key === "Enter" && e.target && e.target.id === "recallInput") {
       e.preventDefault();
       var chk = document.getElementById("btnCheckAnswer");
@@ -1013,6 +1021,7 @@
   });
   app.addEventListener("click", function (e) {
     if (window.Train && window.Train.onClick(e, rerender)) return;
+    if (window.Dialogue && window.Dialogue.onClick && window.Dialogue.onClick(e, rerender)) return;
     var sp = e.target.closest("[data-speak]");
     if (sp) {
       e.preventDefault();
@@ -1111,5 +1120,6 @@
     shadow: shadow
   };
   if (window.Train && window.Train.init) window.Train.init({ getMem: function () { return mem; }, save: save, getNote: getNote });
+  if (window.Dialogue && window.Dialogue.init) window.Dialogue.init({ getMem: function () { return mem; }, rerender: rerender });
   route();
 })();

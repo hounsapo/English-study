@@ -11,13 +11,16 @@ Module._initPaths();
 
 var ROOT = path.resolve(__dirname, "..");
 var failed = 0, passed = 0;
+var pending = [];
 function test(name, fn) {
   try {
     var r = fn();
     if (r && typeof r.then === "function") {
-      return r.then(function () { passed += 1; console.log("ok  " + name); }).catch(function (e) {
+      var pr = r.then(function () { passed += 1; console.log("ok  " + name); }).catch(function (e) {
         failed += 1; console.error("FAIL " + name + "\n  " + (e && e.stack || e));
       });
+      pending.push(pr);
+      return pr;
     }
     passed += 1;
     console.log("ok  " + name);
@@ -227,7 +230,10 @@ function loadApp(opts) {
   if (opts.store) {
     w.localStorage.setItem("englishStudy.progress.v1", JSON.stringify(opts.store));
   }
-  ["data/articles.js", "data/grammar.js", "data/chunks.js", "js/study.js", "js/train.js", "js/app.js"].forEach(function (rel) {
+  if (opts.ls) {
+    Object.keys(opts.ls).forEach(function (k) { w.localStorage.setItem(k, opts.ls[k]); });
+  }
+  ["data/articles.js", "data/grammar.js", "data/chunks.js", "data/dialogue.js", "js/study.js", "js/train.js", "js/dialogue.js", "js/app.js"].forEach(function (rel) {
     w.eval(fs.readFileSync(path.join(ROOT, rel), "utf8"));
   });
   return { dom: dom, window: w, document: w.document, spoken: spoken };
@@ -466,10 +472,503 @@ test("home and article pages link to output training", function () {
   ctx.dom.window.close();
 });
 
-var code = failed ? 1 : 0;
-process.exitCode = code;
-if (failed) {
-  console.error("\n" + failed + " failed, " + passed + " passed");
-} else {
-  console.log("\n" + passed + " passed");
+/* ---------------- 대화 연습 (#/dialogue) ---------------- */
+function tick(ms) { return new Promise(function (r) { setTimeout(r, ms == null ? 15 : ms); }); }
+function gemReply(en, extra) {
+  var r = {
+    partnerName: "Emily (colleague)",
+    partner: { en: en, ko: "해석: " + en },
+    options: [
+      { tone: "casual", en: "AI casual option for " + en.slice(0, 14), ko: "AI 캐주얼 해석", tip: "AI 캐주얼 팁" },
+      { tone: "native", en: "AI native option for " + en.slice(0, 14), ko: "AI 원어민 해석", tip: "AI 원어민 팁" },
+      { tone: "formal", en: "AI formal option for " + en.slice(0, 14), ko: "AI 포멀 해석", tip: "AI 포멀 팁" }
+    ],
+    correction: null
+  };
+  if (extra && extra.correction) r.correction = extra.correction;
+  return r;
 }
+function gemBody(reply) {
+  return JSON.stringify({ candidates: [{ content: { parts: [{ text: typeof reply === "string" ? reply : JSON.stringify(reply) }] } }] });
+}
+function mockGemini(ctx, responder) {
+  var calls = [];
+  ctx.window.fetch = function (url, opts) {
+    var call = { url: url, opts: opts || {}, headers: (opts && opts.headers) || {}, body: {}, prompt: "", system: "" };
+    try { call.body = JSON.parse(opts.body); } catch (e) {}
+    var parts = call.body.contents && call.body.contents[0] && call.body.contents[0].parts;
+    call.prompt = parts && parts[0] ? String(parts[0].text || "") : "";
+    call.system = call.body.systemInstruction && call.body.systemInstruction.parts && call.body.systemInstruction.parts[0] ? call.body.systemInstruction.parts[0].text : "";
+    calls.push(call);
+    var r = responder(call, calls.length - 1);
+    if (r && typeof r.then === "function") return r;
+    if (r && r.status !== undefined) {
+      return Promise.resolve({ ok: r.status >= 200 && r.status < 300, status: r.status, text: function () { return Promise.resolve(r.text || ""); } });
+    }
+    return Promise.resolve({ ok: true, status: 200, text: function () { return Promise.resolve(gemBody(r)); } });
+  };
+  return calls;
+}
+
+test("dialogue data: 3 branching scenario packs are well-formed (tone branching at every turn)", function () {
+  var vm = require("vm");
+  var ctx = { window: {}, console: console };
+  ctx.window = ctx;
+  vm.runInNewContext(fs.readFileSync(path.join(ROOT, "data/dialogue.js"), "utf8"), ctx, { filename: "dialogue.js" });
+  var scns = ctx.DIALOGUE_SCENARIOS;
+  assert.ok(Array.isArray(scns) && scns.length === 3, "3 scenarios");
+  var ids = {}, toneSet = ["casual", "native", "formal"];
+  scns.forEach(function (sc) {
+    assert.ok(sc.id && !ids[sc.id], "unique scenario id " + sc.id); ids[sc.id] = 1;
+    assert.ok(sc.title && sc.desc && sc.partner && sc.partnerShort && sc.emoji, sc.id + " meta");
+    assert.ok(sc.opening && sc.opening.en && sc.opening.ko, sc.id + " opening");
+    assert.ok(Array.isArray(sc.turns) && sc.turns.length >= 4, sc.id + " >= 4 turns: " + (sc.turns && sc.turns.length));
+    assert.ok(Array.isArray(sc.replies) && sc.replies.length === sc.turns.length, sc.id + " replies per turn");
+    sc.turns.forEach(function (t, i) {
+      assert.strictEqual(t.options.length, 3, sc.id + " turn " + (i + 1) + " has 3 options");
+      var tones = t.options.map(function (o) { return o.tone; }).sort().join(",");
+      assert.strictEqual(tones, "casual,formal,native", sc.id + " turn " + (i + 1) + " has one option per tone");
+      t.options.forEach(function (o) {
+        ["en", "ko", "tip"].forEach(function (k) {
+          assert.ok(o[k] && String(o[k]).trim().length > 3, sc.id + " t" + (i + 1) + " " + o.tone + " " + k);
+        });
+      });
+      var r = sc.replies[i];
+      assert.ok(r, sc.id + " replies[" + i + "]");
+      toneSet.forEach(function (tn) { assert.ok(r[tn] && r[tn].en && r[tn].ko, sc.id + " replies[" + i + "]." + tn); });
+      assert.ok(r.casual.en !== r.native.en && r.native.en !== r.formal.en && r.casual.en !== r.formal.en, sc.id + " turn " + (i + 1) + " branches into 3 distinct replies");
+    });
+  });
+  var titles = scns.map(function (s) { return s.title; }).join("|");
+  assert.ok(/부동산/.test(titles) && /골프/.test(titles) && /여행/.test(titles), titles);
+});
+
+test("dialogue module: JSON parsing, AI reply normalization and error guards", function () {
+  var vm = require("vm");
+  var ctx = { window: {}, console: console, setTimeout: setTimeout, clearTimeout: clearTimeout };
+  ctx.window = ctx;
+  vm.runInNewContext(fs.readFileSync(path.join(ROOT, "data/dialogue.js"), "utf8"), ctx, { filename: "dialogue.js" });
+  vm.runInNewContext(fs.readFileSync(path.join(ROOT, "js/dialogue.js"), "utf8"), ctx, { filename: "dialogue.js" });
+  var D = ctx.Dialogue;
+  var fenced = D._normalize('```json\n{"partner":{"en":"Hi","ko":"안녕"},"options":[{"tone":"formal","en":"F","ko":"에프","tip":"팁"},{"en":"C","ko":"씨","tip":"팁"},{"tone":"native","en":"N","ko":"엔","tip":"팁"}],"correction":null}\n```');
+  assert.strictEqual(fenced.options.map(function (o) { return o.tone; }).join(","), "casual,native,formal");
+  assert.strictEqual(fenced.options[0].en, "C", "missing tone filled in order");
+  assert.strictEqual(fenced.correction, null);
+  assert.ok(fenced.options.every(function (o) { return /^ai-/.test(o.id); }), "ai option ids");
+  var r = D._normalize('{"partner":{"en":"Hello there","ko":"안녕하세요"},"options":[{"tone":"formal","en":"Formal one"},{"tone":"casual","en":"Casual one"},{"tone":"native","en":"Native one"}],"correction":{"rewrite":"Better line","note":"설명"}}');
+  assert.strictEqual(r.correction.rewrite, "Better line");
+  assert.strictEqual(r.correction.note, "설명");
+  assert.throws(function () { D._normalize("not json at all"); }, /해석/);
+  assert.throws(function () { D._normalize('{"partner":{"en":""},"options":[]}'); }, /상대 대사/);
+  assert.throws(function () { D._normalize('{"partner":{"en":"Hi"},"options":[{"tone":"casual","en":"Only one"}]}'); }, /선택지 3개/);
+  assert.throws(function () { D._normalize([]); }, /형식/);
+  assert.strictEqual(D._parse('{"a":1,}').a, 1, "trailing comma tolerated");
+});
+
+test("dialogue: nav, home entry and index.html wiring", function () {
+  var html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+  assert.ok(/<a href="#\/dialogue" data-nav="dialogue">대화 연습<\/a>/.test(html), "nav link in index.html");
+  var dataIdx = html.indexOf('<script src="data/dialogue.js"></script>');
+  var jsIdx = html.indexOf('<script src="js/dialogue.js"></script>');
+  var appIdx = html.indexOf('<script src="js/app.js"></script>');
+  assert.ok(dataIdx > 0 && jsIdx > dataIdx && appIdx > jsIdx, "dialogue scripts loaded before app.js");
+  var ctx = loadApp();
+  var d = ctx.document;
+  assert.ok(d.querySelector('nav a[data-nav="dialogue"][href="#/dialogue"]'), "nav element");
+  go(ctx, "#/");
+  assert.ok(d.querySelector('#app a[href="#/dialogue"]'), "home entry link");
+  go(ctx, "#/dialogue");
+  assert.strictEqual(d.title, "대화 연습 · 영어 공부방");
+  assert.ok(d.querySelector('nav a[data-nav="dialogue"]').classList.contains("active"));
+  ctx.dom.window.close();
+});
+
+test("dialogue offline: no-key hub, tone branching, 4 turns to end, save, Korean toggle, restart", function () {
+  var ctx = loadApp();
+  var d = ctx.document, w = ctx.window;
+  go(ctx, "#/dialogue");
+  var bar = d.querySelector(".dlg-ai-bar").textContent;
+  assert.ok(/미연결 · 기본 분기 모드/.test(bar), bar);
+  assert.ok(/AI 설정/.test(bar));
+  assert.strictEqual(d.querySelectorAll("[data-dlg-scenario]").length, 3);
+  var golf = w.DIALOGUE_SCENARIOS.filter(function (s) { return s.title === "골프 라운딩"; })[0];
+  d.querySelector('[data-dlg-scenario="' + golf.id + '"]').click();
+  return tick(30).then(function () {
+    assert.ok(/^#\/dialogue\/s_/.test(w.location.hash), w.location.hash);
+    var text = d.getElementById("app").textContent;
+    assert.ok(text.indexOf(golf.opening.en) !== -1, "opening shown");
+    assert.strictEqual(d.querySelectorAll("[data-dlg-option]").length, 3);
+    var labels = Array.prototype.map.call(d.querySelectorAll(".dlg-opt .dlg-tone"), function (e) { return e.textContent; }).join(",");
+    assert.strictEqual(labels, "캐주얼,원어민,포멀");
+    assert.ok(d.querySelector(".dlg-opt-tip"), "expression tip shown");
+    /* 🔊 on an option speaks it without choosing it */
+    var optSpeak = d.querySelector(".dlg-opt .speak-btn");
+    optSpeak.click();
+    assert.ok(ctx.spoken.some(function (u) { return u.text === golf.turns[0].options[0].en; }), "option speak button speaks the option text");
+    assert.strictEqual(d.querySelectorAll(".dlg-msg").length, 1, "speak button did not pick the option");
+    /* pick native on turn 1 → native branch reply appears, other branches do not */
+    d.querySelector('[data-dlg-option="1"]').click();
+    text = d.getElementById("app").textContent;
+    assert.ok(text.indexOf(golf.replies[0].native.en) !== -1, "partner reply acknowledges native choice");
+    assert.ok(text.indexOf(golf.replies[0].casual.en) === -1, "casual branch not shown");
+    assert.ok(text.indexOf(golf.replies[0].formal.en) === -1, "formal branch not shown");
+    /* save an expression to the review list */
+    var saveBtn = d.querySelector(".dlg-opt [data-dlg-save]");
+    saveBtn.click();
+    var st = JSON.parse(w.localStorage.getItem("english_study_dialogue_v1"));
+    assert.strictEqual(st.saved.length, 1);
+    assert.strictEqual(st.saved[0].en, golf.turns[1].options[0].en);
+    /* Korean translation toggle */
+    assert.ok(d.querySelectorAll(".dlg-ko").length > 0);
+    d.querySelector("[data-dlg-toggle-ko]").click();
+    assert.strictEqual(d.querySelectorAll(".dlg-ko").length, 0);
+    assert.strictEqual(d.querySelectorAll(".dlg-opt-ko").length, 0);
+    assert.ok(/한글 해석 보기/.test(d.querySelector("[data-dlg-toggle-ko]").textContent));
+    d.querySelector("[data-dlg-toggle-ko]").click();
+    assert.ok(d.querySelectorAll(".dlg-ko").length > 0);
+    /* restart resets to opening, then casual pick takes the casual branch */
+    d.querySelector("[data-dlg-restart]").click();
+    assert.strictEqual(d.querySelectorAll(".dlg-msg").length, 1);
+    d.querySelector('[data-dlg-option="0"]').click();
+    assert.ok(d.getElementById("app").textContent.indexOf(golf.replies[0].casual.en) !== -1, "casual branch differs from native branch");
+    /* finish the remaining 3 turns on native */
+    for (var i = 0; i < 3; i++) d.querySelector('[data-dlg-option="1"]').click();
+    assert.ok(d.querySelector(".dlg-end"), "end card after 4 turns");
+    assert.ok(d.querySelector("[data-dlg-continue]"), "AI continue button on end card");
+    var st2 = JSON.parse(w.localStorage.getItem("english_study_dialogue_v1"));
+    var sess = st2.sessions[w.location.hash.split("/")[2]];
+    assert.strictEqual(sess.ended, true);
+    assert.strictEqual(sess.messages.filter(function (m) { return m.role === "user"; }).length, 4);
+    assert.strictEqual(sess.messages.filter(function (m) { return m.role === "partner"; }).length, 5);
+    assert.strictEqual(sess.messages[sess.messages.length - 1].en, golf.replies[3].native.en, "last partner line is the native closing reply");
+    assert.strictEqual(w.localStorage.getItem("englishStudy.progress.v1"), null, "existing progress key untouched");
+    ctx.dom.window.close();
+  });
+});
+
+test("dialogue AI: key stored only in localStorage; choice → Gemini → reply + fresh options; free text correction", function () {
+  var ctx = loadApp();
+  var d = ctx.document, w = ctx.window;
+  var calls = mockGemini(ctx, function (call, i) {
+    if (i === 2) return gemReply("Nice try — here is a cleaner version.", { correction: { rewrite: "I'm going to the beach tomorrow.", note: "be 동사 뒤에는 going을 써요." } });
+    return gemReply("AI reply number " + (i + 1) + " — reacting to your line.");
+  });
+  go(ctx, "#/dialogue");
+  var golf = w.DIALOGUE_SCENARIOS.filter(function (s) { return s.title === "골프 라운딩"; })[0];
+  d.querySelector("[data-dlg-ai-toggle]").click();
+  var keyInput = d.getElementById("dlgKey");
+  assert.strictEqual(keyInput.getAttribute("type"), "password");
+  keyInput.value = "AIzaTEST-KEY-123";
+  keyInput.dispatchEvent(new w.Event("input", { bubbles: true }));
+  assert.strictEqual(w.localStorage.getItem("english_study_gemini_key_v1"), "AIzaTEST-KEY-123", "key in localStorage only");
+  assert.ok(d.querySelector('a[href="https://aistudio.google.com/apikey"]'), "AI Studio link");
+  var modelSel = d.getElementById("dlgModel");
+  assert.strictEqual(modelSel.value, "gemini-2.5-flash");
+  assert.ok(/gemini-2\.0-flash/.test(modelSel.textContent), "fallback model option");
+  d.querySelector("[data-dlg-scenario='" + golf.id + "']").click();
+  return tick(30).then(function () {
+    assert.ok(/^#\/dialogue\/s_/.test(w.location.hash));
+    assert.ok(/Gemini 연결됨 · 무한 대화/.test(d.querySelector(".dlg-ai-bar").textContent), "connected status");
+    d.querySelector('[data-dlg-option="0"]').click();
+    assert.ok(d.querySelector(".dlg-typing"), "typing indicator while waiting");
+    return tick(5);
+  }).then(function () { return w.Dialogue._lastPromise(); }).then(function () { return tick(5); }).then(function () {
+    assert.strictEqual(calls.length, 1);
+    var c = calls[0];
+    assert.ok(c.url.indexOf("gemini-2.5-flash:generateContent") !== -1, c.url);
+    assert.strictEqual(c.headers["x-goog-api-key"], "AIzaTEST-KEY-123");
+    assert.strictEqual(c.body.generationConfig.responseMimeType, "application/json");
+    assert.strictEqual(c.body.generationConfig.thinkingConfig.thinkingBudget, 0);
+    assert.ok(c.prompt.indexOf(golf.turns[0].options[0].en) !== -1, "prompt carries the chosen line");
+    assert.ok(c.prompt.indexOf("ACTION: choose") !== -1);
+    assert.ok(c.prompt.indexOf("casual") !== -1);
+    assert.ok(c.prompt.indexOf(golf.opening.en) !== -1, "prompt carries the opening line");
+    assert.ok(c.system.indexOf('"options"') !== -1 && c.system.indexOf("JSON") !== -1, "system prompt asks for JSON");
+    assert.ok(d.getElementById("app").textContent.indexOf("AI reply number 1") !== -1, "AI partner reply rendered");
+    assert.strictEqual(d.querySelectorAll("[data-dlg-option]").length, 3);
+    assert.ok(d.getElementById("app").textContent.indexOf("AI casual option") !== -1, "fresh AI options rendered");
+    assert.ok(!d.querySelector(".dlg-typing"), "typing indicator cleared");
+    /* switch model → request goes to the selected model without 2.5 thinkingConfig */
+    var sel = d.getElementById("dlgModel");
+    sel.value = "gemini-2.0-flash";
+    sel.dispatchEvent(new w.Event("change", { bubbles: true }));
+    assert.strictEqual(d.getElementById("dlgModel").value, "gemini-2.0-flash");
+    d.querySelector('[data-dlg-option="1"]').click();
+    return tick(5);
+  }).then(function () { return w.Dialogue._lastPromise(); }).then(function () { return tick(5); }).then(function () {
+    assert.strictEqual(calls.length, 2);
+    assert.ok(calls[1].url.indexOf("gemini-2.0-flash:generateContent") !== -1, calls[1].url);
+    assert.ok(!calls[1].body.generationConfig.thinkingConfig, "no thinkingConfig for 2.0-flash");
+    assert.ok(calls[1].prompt.indexOf(golf.turns[0].options[0].en) !== -1, "history includes first learner line");
+    assert.ok(calls[1].prompt.indexOf("AI reply number 1") !== -1, "history includes previous partner line");
+    assert.ok(calls[1].prompt.indexOf("AI native option") !== -1, "history includes second chosen line");
+    assert.ok(d.getElementById("app").textContent.indexOf("AI reply number 2") !== -1);
+    var free = d.getElementById("dlgFree");
+    free.value = "I am go to beach tomorrow";
+    free.dispatchEvent(new w.Event("input", { bubbles: true }));
+    d.querySelector("[data-dlg-send]").click();
+    assert.ok(d.querySelector(".dlg-typing"), "typing indicator for free text");
+    return tick(5);
+  }).then(function () { return w.Dialogue._lastPromise(); }).then(function () { return tick(5); }).then(function () {
+    assert.strictEqual(calls.length, 3);
+    assert.ok(calls[2].prompt.indexOf("ACTION: say") !== -1);
+    assert.ok(calls[2].prompt.indexOf("I am go to beach tomorrow") !== -1);
+    var fix = d.querySelector(".dlg-fix");
+    assert.ok(fix, "correction box shown");
+    assert.ok(fix.textContent.indexOf("I'm going to the beach tomorrow.") !== -1, fix.textContent);
+    assert.ok(fix.textContent.indexOf("be 동사") !== -1);
+    assert.ok(d.getElementById("app").textContent.indexOf("Nice try — here is a cleaner version.") !== -1, "partner reacts to the typed line");
+    assert.strictEqual(w.localStorage.getItem("englishStudy.progress.v1"), null, "existing progress key untouched");
+    /* delete the key → status returns to offline mode */
+    d.querySelector("[data-dlg-key-clear]").click();
+    assert.strictEqual(w.localStorage.getItem("english_study_gemini_key_v1"), null);
+    assert.ok(/미연결 · 기본 분기 모드/.test(d.querySelector(".dlg-ai-bar").textContent));
+    ctx.dom.window.close();
+  });
+});
+
+test("dialogue AI: 429 / bad JSON / network / invalid key errors keep history and retry works", function () {
+  var ctx = loadApp({ ls: { english_study_gemini_key_v1: "AIzaFAKEKEY" } });
+  var d = ctx.document, w = ctx.window;
+  var mode = "429";
+  var calls = mockGemini(ctx, function () {
+    if (mode === "429") return { status: 429, text: JSON.stringify({ error: { message: "Resource has been exhausted (quota)." } }) };
+    if (mode === "badjson") return { status: 200, text: JSON.stringify({ candidates: [{ content: { parts: [{ text: "this is not json {{{" }] } }] }) };
+    if (mode === "network") return Promise.reject(new Error("offline"));
+    if (mode === "badkey") return { status: 400, text: JSON.stringify({ error: { message: "API key not valid. Please pass a valid API key." } }) };
+    return gemReply("Recovered reply — good to go.");
+  });
+  go(ctx, "#/dialogue");
+  var re = w.DIALOGUE_SCENARIOS[0];
+  d.querySelector("[data-dlg-scenario='" + re.id + "']").click();
+  return tick(30).then(function () {
+    d.querySelector('[data-dlg-option="0"]').click();
+    return tick(5);
+  }).then(function () { return w.Dialogue._lastPromise(); }).then(function () { return tick(5); }).then(function () {
+    var err = d.querySelector(".dlg-error");
+    assert.ok(err && /무료 사용 한도/.test(err.textContent), err && err.textContent);
+    assert.ok(d.getElementById("app").textContent.indexOf(re.turns[0].options[0].en) !== -1, "user line kept after error");
+    assert.ok(!d.querySelector("[data-dlg-option]"), "no options while waiting to retry");
+    assert.ok(d.querySelector("[data-dlg-retry]"), "retry button");
+    mode = "badjson";
+    d.querySelector("[data-dlg-retry]").click();
+    return tick(5);
+  }).then(function () { return w.Dialogue._lastPromise(); }).then(function () { return tick(5); }).then(function () {
+    assert.ok(/해석하지 못했어요/.test(d.querySelector(".dlg-error").textContent));
+    mode = "network";
+    d.querySelector("[data-dlg-retry]").click();
+    return tick(5);
+  }).then(function () { return w.Dialogue._lastPromise(); }).then(function () { return tick(5); }).then(function () {
+    assert.ok(/네트워크 오류/.test(d.querySelector(".dlg-error").textContent));
+    mode = "badkey";
+    d.querySelector("[data-dlg-retry]").click();
+    return tick(5);
+  }).then(function () { return w.Dialogue._lastPromise(); }).then(function () { return tick(5); }).then(function () {
+    assert.ok(/API 키가 올바르지 않아요/.test(d.querySelector(".dlg-error").textContent));
+    mode = "ok";
+    d.querySelector("[data-dlg-retry]").click();
+    return tick(5);
+  }).then(function () { return w.Dialogue._lastPromise(); }).then(function () { return tick(5); }).then(function () {
+    assert.ok(!d.querySelector(".dlg-error"), "error card gone after retry");
+    assert.ok(d.getElementById("app").textContent.indexOf("Recovered reply") !== -1);
+    assert.strictEqual(d.querySelectorAll("[data-dlg-option]").length, 3);
+    assert.ok(d.getElementById("app").textContent.indexOf(re.turns[0].options[0].en) !== -1, "earlier history retained");
+    assert.strictEqual(calls.length, 5);
+    ctx.dom.window.close();
+  });
+});
+
+test("dialogue without key: free text / custom topics / AI-continue ask for the key and never call fetch", function () {
+  var ctx = loadApp();
+  var d = ctx.document, w = ctx.window;
+  var calls = mockGemini(ctx, function () { return gemReply("should not be called"); });
+  go(ctx, "#/dialogue");
+  var topic = d.getElementById("dlgTopic");
+  topic.value = "미국 친구와 주말 브런치 약속";
+  topic.dispatchEvent(new w.Event("input", { bubbles: true }));
+  d.querySelector("[data-dlg-start-topic]").click();
+  assert.ok(d.querySelector(".dlg-notice"), "notice shown for no-key topic start");
+  assert.ok(d.getElementById("dlgKey"), "AI settings auto-opened");
+  assert.strictEqual(calls.length, 0);
+  var re = w.DIALOGUE_SCENARIOS[0];
+  d.querySelector("[data-dlg-scenario='" + re.id + "']").click();
+  return tick(30).then(function () {
+    var free = d.getElementById("dlgFree");
+    free.value = "Hello there";
+    free.dispatchEvent(new w.Event("input", { bubbles: true }));
+    free.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }));
+    var err = d.querySelector(".dlg-error");
+    assert.ok(err && /Gemini 키/.test(err.textContent), err && err.textContent);
+    assert.strictEqual(calls.length, 0);
+    assert.ok(d.querySelector("[data-dlg-ai-open]"), "open AI settings button");
+    assert.strictEqual(d.querySelectorAll(".dlg-msg").length, 1, "typed line not appended without a key");
+    for (var i = 0; i < 4; i++) d.querySelector('[data-dlg-option="0"]').click();
+    assert.ok(d.querySelector(".dlg-end"), "offline branch still finishes");
+    d.querySelector("[data-dlg-continue]").click();
+    err = d.querySelector(".dlg-error");
+    assert.ok(err && /Gemini 키/.test(err.textContent), "AI-continue without key asks for key");
+    assert.strictEqual(calls.length, 0);
+    ctx.dom.window.close();
+  });
+});
+
+test("dialogue AI: free topic, today's article and chunk starters send the topic to Gemini", function () {
+  var ctx = loadApp({ ls: { english_study_gemini_key_v1: "AIzaKEY" } });
+  var d = ctx.document, w = ctx.window;
+  var calls = mockGemini(ctx, function (call, i) { return gemReply("Starter reply " + (i + 1)); });
+  go(ctx, "#/dialogue");
+  var topic = d.getElementById("dlgTopic");
+  topic.value = "미국 친구와 주말 브런치 약속";
+  topic.dispatchEvent(new w.Event("input", { bubbles: true }));
+  d.querySelector("[data-dlg-start-topic]").click();
+  return tick(30).then(function () {
+    assert.ok(/^#\/dialogue\/s_/.test(w.location.hash));
+    return w.Dialogue._lastPromise();
+  }).then(function () { return tick(5); }).then(function () {
+    assert.strictEqual(calls.length, 1);
+    assert.ok(calls[0].prompt.indexOf("미국 친구와 주말 브런치 약속") !== -1);
+    assert.ok(calls[0].prompt.indexOf("ACTION: start") !== -1);
+    assert.ok(d.getElementById("app").textContent.indexOf("Starter reply 1") !== -1);
+    assert.ok(/Emily \(colleague\)/.test(d.getElementById("app").textContent), "partner name from AI");
+    var st = JSON.parse(w.localStorage.getItem("english_study_dialogue_v1"));
+    var s = st.sessions[w.location.hash.split("/")[2]];
+    assert.strictEqual(s.kind, "custom");
+    assert.strictEqual(s.title, "미국 친구와 주말 브런치 약속");
+    go(ctx, "#/dialogue");
+    d.querySelector('[data-dlg-starter="article"]').click();
+    return tick(30);
+  }).then(function () { return w.Dialogue._lastPromise(); }).then(function () { return tick(5); }).then(function () {
+    var latestArt = w.ARTICLES.slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; })[0];
+    assert.strictEqual(calls.length, 2);
+    assert.ok(calls[1].prompt.indexOf(latestArt.title) !== -1, "prompt carries today's article title");
+    assert.ok(calls[1].prompt.indexOf("ACTION: start") !== -1);
+    go(ctx, "#/dialogue");
+    d.querySelector('[data-dlg-starter="chunks"]').click();
+    return tick(30);
+  }).then(function () { return w.Dialogue._lastPromise(); }).then(function () { return tick(5); }).then(function () {
+    assert.strictEqual(calls.length, 3);
+    assert.ok(calls[2].prompt.indexOf("표현 덩어리") !== -1);
+    var phrases = [];
+    w.CHUNKS.forEach(function (t) { (t.items || []).forEach(function (it) { if (it.chunk) phrases.push(it.chunk); }); });
+    assert.ok(phrases.some(function (p) { return calls[2].prompt.indexOf(p) !== -1; }), "prompt includes real chunk phrase(s)");
+    ctx.dom.window.close();
+  });
+});
+
+test("dialogue: finished offline branch can continue with AI using the same history", function () {
+  var ctx = loadApp();
+  var d = ctx.document, w = ctx.window;
+  var calls = mockGemini(ctx, function () { return gemReply("Continuing with AI — tell me about tomorrow!"); });
+  go(ctx, "#/dialogue");
+  var tr = w.DIALOGUE_SCENARIOS.filter(function (s) { return s.title === "여행 & 바"; })[0];
+  d.querySelector("[data-dlg-scenario='" + tr.id + "']").click();
+  return tick(30).then(function () {
+    for (var i = 0; i < 4; i++) d.querySelector('[data-dlg-option="1"]').click();
+    assert.ok(d.querySelector(".dlg-end"));
+    d.querySelector("[data-dlg-ai-toggle]").click();
+    var k = d.getElementById("dlgKey");
+    k.value = "AIzaKEY";
+    k.dispatchEvent(new w.Event("input", { bubbles: true }));
+    d.querySelector("[data-dlg-continue]").click();
+    assert.ok(d.querySelector(".dlg-typing"), "typing indicator while AI continues");
+    return tick(5);
+  }).then(function () { return w.Dialogue._lastPromise(); }).then(function () { return tick(5); }).then(function () {
+    assert.strictEqual(calls.length, 1);
+    assert.ok(calls[0].prompt.indexOf("ACTION: continue") !== -1);
+    assert.ok(calls[0].prompt.indexOf(tr.opening.en) !== -1, "offline opening included in AI history");
+    assert.ok(calls[0].prompt.indexOf(tr.turns[3].options[1].en) !== -1, "offline last chosen line included");
+    assert.ok(calls[0].prompt.indexOf(tr.replies[0].native.en) !== -1, "offline branch reply included");
+    assert.ok(d.getElementById("app").textContent.indexOf("Continuing with AI") !== -1);
+    assert.strictEqual(d.querySelectorAll("[data-dlg-option]").length, 3);
+    assert.ok(!d.querySelector(".dlg-end"), "end card gone after AI continues");
+    ctx.dom.window.close();
+  });
+});
+
+test("dialogue: session list, persistence across reload, and delete", function () {
+  var ctx = loadApp();
+  var d = ctx.document, w = ctx.window;
+  go(ctx, "#/dialogue");
+  var re = w.DIALOGUE_SCENARIOS[0];
+  d.querySelector("[data-dlg-scenario='" + re.id + "']").click();
+  return tick(30).then(function () {
+    var sid = w.location.hash.split("/")[2];
+    d.querySelector('[data-dlg-option="2"]').click();
+    assert.ok(d.getElementById("app").textContent.indexOf(re.replies[0].formal.en) !== -1, "formal branch reply");
+    d.querySelector(".dlg-opt [data-dlg-save]").click();
+    var raw = w.localStorage.getItem("english_study_dialogue_v1");
+    assert.strictEqual(w.localStorage.getItem("english_study_gemini_key_v1"), null, "no key stored when not entered");
+    ctx.dom.window.close();
+    var ctx2 = loadApp({ ls: { english_study_dialogue_v1: raw } });
+    var d2 = ctx2.document, w2 = ctx2.window;
+    go(ctx2, "#/dialogue/" + sid);
+    assert.ok(d2.getElementById("app").textContent.indexOf(re.replies[0].formal.en) !== -1, "messages persisted");
+    assert.ok(d2.getElementById("app").textContent.indexOf(re.opening.en) !== -1, "opening persisted");
+    go(ctx2, "#/dialogue");
+    assert.strictEqual(d2.querySelectorAll(".dlg-sess-item").length, 1);
+    assert.ok(d2.querySelector('.dlg-scn a[href="#/dialogue/' + sid + '"]'), "이어하기 link on scenario card");
+    assert.strictEqual(d2.querySelectorAll(".dlg-saved").length, 1, "saved expression persisted on hub");
+    assert.ok(d2.querySelector(".dlg-saved .dlg-saved-en").textContent.indexOf(re.turns[1].options[0].en) !== -1);
+    d2.querySelector('[data-dlg-del="' + sid + '"]').click();
+    assert.strictEqual(d2.querySelectorAll(".dlg-sess-item").length, 0, "session deleted");
+    assert.strictEqual(JSON.parse(w2.localStorage.getItem("english_study_dialogue_v1")).sessions[sid], undefined);
+    assert.strictEqual(d2.querySelectorAll(".dlg-saved").length, 1, "saved expressions are kept after deleting a session");
+    ctx2.dom.window.close();
+  });
+});
+
+test("dialogue AI: 연결 테스트 button pings Gemini and reports success/failure", function () {
+  var ctx = loadApp();
+  var d = ctx.document, w = ctx.window;
+  var calls = mockGemini(ctx, function (call, i) {
+    if (i === 1) return { status: 400, text: JSON.stringify({ error: { message: "API key not valid. Please pass a valid API key." } }) };
+    return { ok: true, status: 200, text: JSON.stringify({ candidates: [{ content: { parts: [{ text: '{"ok":true}' }] } }] }) };
+  });
+  go(ctx, "#/dialogue");
+  d.querySelector("[data-dlg-ai-toggle]").click();
+  var k = d.getElementById("dlgKey");
+  k.value = "AIzaPINGKEY";
+  k.dispatchEvent(new w.Event("input", { bubbles: true }));
+  d.querySelector("[data-dlg-test]").click();
+  return tick(5).then(function () { return w.Dialogue._lastPromise(); }).then(function () { return tick(5); }).then(function () {
+    assert.strictEqual(calls.length, 1);
+    assert.ok(calls[0].url.indexOf("gemini-2.5-flash:generateContent") !== -1, calls[0].url);
+    var res = d.querySelector(".dlg-test");
+    assert.ok(res && res.classList.contains("ok") && /연결 성공/.test(res.textContent), res && res.textContent);
+    assert.ok(/Gemini 연결됨 · 무한 대화/.test(d.querySelector(".dlg-ai-bar").textContent));
+    var k2 = d.getElementById("dlgKey");
+    k2.value = "AIzaBADKEY";
+    k2.dispatchEvent(new w.Event("input", { bubbles: true }));
+    d.querySelector("[data-dlg-test]").click();
+    return tick(5);
+  }).then(function () { return w.Dialogue._lastPromise(); }).then(function () { return tick(5); }).then(function () {
+    assert.strictEqual(calls.length, 2);
+    var res2 = d.querySelector(".dlg-test");
+    assert.ok(res2 && res2.classList.contains("no") && /API 키가 올바르지 않아요/.test(res2.textContent), res2 && res2.textContent);
+    d.querySelector("[data-dlg-key-clear]").click();
+    d.querySelector("[data-dlg-test]").click();
+    var res3 = d.querySelector(".dlg-test");
+    assert.ok(/먼저 Gemini API 키를 입력/.test(res3.textContent), res3.textContent);
+    assert.strictEqual(calls.length, 2);
+    ctx.dom.window.close();
+  });
+});
+
+test("dialogue files: no hardcoded API keys or personal data", function () {
+  ["data/dialogue.js", "js/dialogue.js"].forEach(function (rel) {
+    var src = fs.readFileSync(path.join(ROOT, rel), "utf8");
+    assert.ok(!/AIza[0-9A-Za-z_\-]{20,}/.test(src), rel + " has no hardcoded API key");
+    assert.ok(!/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/.test(src), rel + " has no email address");
+    assert.ok(!/01[0-9][-\s]?\d{3,4}[-\s]?\d{4}/.test(src), rel + " has no phone number");
+  });
+});
+
+Promise.all(pending).then(function () {
+  if (failed) {
+    console.error("\n" + failed + " failed, " + passed + " passed");
+    process.exitCode = 1;
+  } else {
+    console.log("\n" + passed + " passed");
+    process.exitCode = 0;
+  }
+});
