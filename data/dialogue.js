@@ -15,6 +15,7 @@ window.DIALOGUE_SCENARIOS = [
   {
     id: "realestate",
     emoji: "🏢",
+    image: "assets/scenes/realestate.jpg",
     title: "부동산 미팅",
     tag: "실무 · 딜 협상",
     desc: "해외 파트너와 cap rate·리파이낸싱·클로징 일정을 주고받아요.",
@@ -176,6 +177,7 @@ window.DIALOGUE_SCENARIOS = [
   {
     id: "golf",
     emoji: "⛳",
+    image: "assets/scenes/golf.jpg",
     title: "골프 라운딩",
     tag: "취미 · 스몰토크",
     desc: "티박스 스몰톡, 클럽 선택, 퍼트 아쉬움, 라운딩 뒤 한잔까지!",
@@ -337,6 +339,7 @@ window.DIALOGUE_SCENARIOS = [
   {
     id: "travel",
     emoji: "🍷",
+    image: "assets/scenes/travel.jpg",
     title: "여행 & 바",
     tag: "호텔 · 와인",
     desc: "호텔 체크인 업그레이드부터 바에서 와인 고르고 수다 떨기까지!",
@@ -498,6 +501,7 @@ window.DIALOGUE_SCENARIOS = [
   {
     id: "date",
     emoji: "💕",
+    image: "assets/scenes/date.jpg",
     title: "데이트 · 연인 일상",
     tag: "연애 · 일상",
     desc: "금요일 저녁 약속부터 디저트 산책, 장난스러운 티키타카, 집 앞 배웅 인사까지 — 연인과의 자연스러운 일상 대화.",

@@ -1007,6 +1007,77 @@ test("dialogue AI: 연결 테스트 button pings Gemini and reports success/fail
   });
 });
 
+test("dialogue scenes: every scenario ships a lightweight illustration on disk, on its hub card and in the chat header banner", function () {
+  var vm = require("vm");
+  var dataCtx = { window: {}, console: console };
+  dataCtx.window = dataCtx;
+  vm.runInNewContext(fs.readFileSync(path.join(ROOT, "data/dialogue.js"), "utf8"), dataCtx, { filename: "dialogue.js" });
+  var scns = dataCtx.DIALOGUE_SCENARIOS;
+  assert.strictEqual(scns.length, 4, "4 scenarios");
+  scns.forEach(function (sc) {
+    assert.ok(typeof sc.image === "string" && /^assets\/scenes\/[a-z0-9_-]+\.jpg$/.test(sc.image), sc.id + " image path: " + sc.image);
+    assert.ok(sc.image.indexOf(sc.id) !== -1, sc.id + " image matches its scenario id: " + sc.image);
+    var file = path.join(ROOT, sc.image);
+    assert.ok(fs.existsSync(file), sc.id + " illustration exists on disk: " + sc.image);
+    var buf = fs.readFileSync(file);
+    assert.ok(buf[0] === 0xFF && buf[1] === 0xD8 && buf[2] === 0xFF, sc.id + " illustration is a JPEG");
+    assert.ok(buf.length > 20 * 1024 && buf.length < 200 * 1024, sc.id + " illustration stays lightweight (20-200KB): " + buf.length);
+  });
+  var css = fs.readFileSync(path.join(ROOT, "css/style.css"), "utf8");
+  assert.ok(/\.dlg-scn-thumb\{[^}]*aspect-ratio:16\/9/.test(css), "hub card image is a 16:9 banner");
+  assert.ok(/\.dlg-scn-thumb img\{[^}]*object-fit:cover/.test(css), "hub card image covers its frame");
+  assert.ok(/\.dlg-banner\{[^}]*min-height:130px/.test(css), "chat header banner is a compact strip");
+  assert.ok(/\.dlg-banner-img\{[^}]*object-fit:cover/.test(css), "chat banner image covers its frame");
+
+  var ctx = loadApp();
+  var d = ctx.document, w = ctx.window;
+  go(ctx, "#/dialogue");
+  assert.strictEqual(d.querySelectorAll(".dlg-scn-card").length, 4, "four hub scenario cards");
+  scns.forEach(function (sc) {
+    var card = d.querySelector('.dlg-scn-card[data-dlg-scn="' + sc.id + '"]');
+    assert.ok(card, "hub card for " + sc.id);
+    var img = card.querySelector(".dlg-scn-thumb img");
+    assert.ok(img, "hub card illustration for " + sc.id);
+    assert.strictEqual(img.getAttribute("src"), sc.image, "hub card img src for " + sc.id);
+    assert.ok(/상황 일러스트$/.test(img.getAttribute("alt") || ""), "hub card img alt for " + sc.id);
+    assert.strictEqual(img.getAttribute("width"), "960", "hub card img width hint");
+    assert.strictEqual(img.getAttribute("height"), "540", "hub card img height hint");
+    assert.ok(card.querySelector(".dlg-scn-thumb .dlg-scn-emoji"), sc.id + " emoji badge over the banner");
+    assert.ok(card.querySelector(".dlg-scn-thumb .dlg-scn-tag"), sc.id + " tag pill over the banner");
+    assert.ok(card.querySelector(".dlg-scn-body .t"), sc.id + " title in card body");
+  });
+  /* the image itself is clickable (inside the card) and starts that scenario */
+  d.querySelector('.dlg-scn-card[data-dlg-scn="golf"] .dlg-scn-thumb img').click();
+  return tick(30).then(function () {
+    assert.ok(/^#\/dialogue\/s_/.test(w.location.hash), w.location.hash);
+    var banner = d.querySelector(".dlg-banner[data-dlg-banner]");
+    assert.ok(banner, "chat header banner rendered for the scenario room");
+    var bimg = banner.querySelector("img.dlg-banner-img");
+    assert.ok(bimg && bimg.getAttribute("src") === "assets/scenes/golf.jpg", "chat banner shows the golf illustration");
+    assert.ok(banner.querySelector(".dlg-banner-shade"), "banner gradient overlay");
+    assert.ok(banner.querySelector(".dlg-title").textContent.indexOf("골프 라운딩") !== -1, "scenario title sits on the banner");
+    assert.ok(banner.textContent.indexOf("상대: Chris") !== -1, banner.textContent);
+    assert.ok(d.querySelector(".dlg-head-banner .dlg-head-actions [data-dlg-toggle-ko]"), "header actions stay below the banner");
+    assert.ok(d.querySelector(".dlg-head-banner [data-dlg-del]"), "delete action stays below the banner");
+    assert.ok(!d.querySelector(".dlg-head .dlg-title"), "plain header title is replaced by the banner");
+    assert.strictEqual(d.querySelectorAll("[data-dlg-option]").length, 3, "reply options still shown under the banner");
+    assert.ok(d.getElementById("app").textContent.indexOf(w.DIALOGUE_SCENARIOS[1].opening.en) !== -1, "opening line still shown");
+    /* a custom (free-topic) room keeps the plain header and has no banner */
+    var raw = w.localStorage.getItem("english_study_dialogue_v1");
+    var st = JSON.parse(raw);
+    var sid = w.location.hash.split("/")[2];
+    st.sessions[sid].scenarioId = null;
+    st.sessions[sid].kind = "custom";
+    ctx.dom.window.close();
+    var ctx2 = loadApp({ ls: { english_study_dialogue_v1: JSON.stringify(st) } });
+    go(ctx2, "#/dialogue/" + sid);
+    assert.ok(!ctx2.document.querySelector(".dlg-banner"), "custom room has no scene banner");
+    assert.ok(ctx2.document.querySelector(".dlg-head .dlg-title"), "custom room keeps the plain header title");
+    assert.ok(ctx2.document.querySelector(".dlg-head-actions [data-dlg-toggle-ko]"), "custom room keeps header actions");
+    ctx2.dom.window.close();
+  });
+});
+
 test("dialogue files: no hardcoded API keys or personal data", function () {
   ["data/dialogue.js", "js/dialogue.js"].forEach(function (rel) {
     var src = fs.readFileSync(path.join(ROOT, rel), "utf8");

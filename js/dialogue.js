@@ -764,15 +764,24 @@
     if (!list.length) h += '<div class="card muted">시나리오 데이터를 불러오지 못했어요.</div>';
     list.forEach(function (sc) {
       var last = latestSessionFor(sc.id);
-      h += '<div class="unit-card dlg-scn" data-dlg-scn="' + esc(sc.id) + '">' +
-        '<div class="row" style="justify-content:space-between;align-items:flex-start;gap:6px"><span class="dlg-scn-emoji">' + esc(sc.emoji || "💬") + '</span><span class="pill accent">' + esc(sc.tag || "") + '</span></div>' +
-        '<div class="t" style="margin-top:8px">' + esc(sc.title) + '</div>' +
+      var hasPic = !!sc.image;
+      h += '<div class="unit-card dlg-scn dlg-scn-card" data-dlg-scn="' + esc(sc.id) + '">';
+      if (hasPic) {
+        h += '<div class="dlg-scn-thumb">' +
+          '<img src="' + esc(sc.image) + '" alt="' + esc(sc.title) + ' 상황 일러스트" loading="lazy" decoding="async" width="960" height="540">' +
+          '<span class="dlg-scn-emoji" aria-hidden="true">' + esc(sc.emoji || "💬") + '</span>' +
+          '<span class="pill accent dlg-scn-tag">' + esc(sc.tag || "") + '</span>' +
+        '</div>';
+      }
+      h += '<div class="dlg-scn-body">';
+      if (!hasPic) h += '<div class="row" style="justify-content:space-between;align-items:flex-start;gap:6px"><span class="dlg-scn-emoji">' + esc(sc.emoji || "💬") + '</span><span class="pill accent">' + esc(sc.tag || "") + '</span></div>';
+      h += '<div class="t"' + (hasPic ? '' : ' style="margin-top:8px"') + '>' + esc(sc.title) + '</div>' +
         '<div class="s">' + esc(sc.desc) + '</div>' +
         '<div class="small muted">상대: ' + esc(sc.partner) + ' · ' + (sc.turns ? sc.turns.length : 4) + '턴</div>' +
         '<div class="row" style="margin-top:12px">' +
           '<button type="button" class="btn primary sm" data-dlg-scenario="' + esc(sc.id) + '">새로 시작</button>' +
           (last ? '<a class="btn sm" href="#/dialogue/' + esc(last.id) + '">이어하기 (' + (last.ended ? "완료" : Math.min(sc.turns ? sc.turns.length : 4, last.turn + 1) + "턴째") + ')</a>' : "") +
-        '</div></div>';
+        '</div></div></div>';
     });
     h += '</div><div class="small muted" style="margin-top:8px">상대의 첫마디가 나오면, 매 턴 3가지 톤 중 하나를 골라 답합니다. 고른 말에 맞춰 상대의 대사가 달라져요.</div></div>';
 
@@ -885,16 +894,30 @@
 
   function viewChat(sess) {
     var scn = sess.scenarioId ? scenarioById(sess.scenarioId) : null;
-    var h = '<div class="dlg-page dlg-chat-page">';
-    h += '<div class="breadcrumb"><a href="#/dialogue">대화 연습</a> › ' + esc(sess.title) + '</div>';
-    h += '<div class="dlg-head"><div><h1 class="dlg-title">' + esc(sess.title) + '</h1><div class="small muted">상대: ' + esc(sess.partnerName) + ' · ' +
-      (sess.kind === "custom" ? "자유 주제" : "시나리오 분기") + ' · ' + (sess.aiUsed ? "Gemini 무한 대화" : (hasKey() ? "Gemini 연결됨" : "기본 분기 모드")) + ' · ' + turnCount(sess) + '턴</div></div>' +
-      '<div class="row dlg-head-actions">' +
+    var headMeta = '상대: ' + esc(sess.partnerName) + ' · ' +
+      (sess.kind === "custom" ? "자유 주제" : "시나리오 분기") + ' · ' + (sess.aiUsed ? "Gemini 무한 대화" : (hasKey() ? "Gemini 연결됨" : "기본 분기 모드")) + ' · ' + turnCount(sess) + '턴';
+    var headActions = '<div class="row dlg-head-actions">' +
         '<button type="button" class="btn sm" data-dlg-toggle-ko aria-pressed="' + (S.showKo ? "true" : "false") + '">' + (S.showKo ? "한글 해석 숨기기" : "한글 해석 보기") + '</button>' +
         '<button type="button" class="btn sm" data-dlg-restart>대화 초기화</button>' +
         '<button type="button" class="btn sm danger" data-dlg-del="' + esc(sess.id) + '">대화 삭제</button>' +
         '<a class="btn sm" href="#/dialogue">대화방 목록</a>' +
-      '</div></div>';
+      '</div>';
+    var h = '<div class="dlg-page dlg-chat-page">';
+    h += '<div class="breadcrumb"><a href="#/dialogue">대화 연습</a> › ' + esc(sess.title) + '</div>';
+    if (scn && scn.image) {
+      /* 상황 일러스트 배너: 대화방 상단에 상황을 한눈에 보여 주고, 제목·상대를 그 위에 얹는다 */
+      h += '<div class="dlg-banner" data-dlg-banner>' +
+        '<img class="dlg-banner-img" src="' + esc(scn.image) + '" alt="' + esc(sess.title) + ' 상황 일러스트" width="960" height="540" decoding="async">' +
+        '<div class="dlg-banner-shade" aria-hidden="true"></div>' +
+        '<div class="dlg-banner-text">' +
+          '<div class="dlg-banner-title"><span class="dlg-banner-emoji" aria-hidden="true">' + esc(scn.emoji || "💬") + '</span><h1 class="dlg-title">' + esc(sess.title) + '</h1></div>' +
+          '<div class="dlg-banner-sub">' + (scn.tag ? esc(scn.tag) + ' · ' : '') + headMeta + '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="dlg-head dlg-head-banner">' + headActions + '</div>';
+    } else {
+      h += '<div class="dlg-head"><div><h1 class="dlg-title">' + esc(sess.title) + '</h1><div class="small muted">' + headMeta + '</div></div>' + headActions + '</div>';
+    }
     h += aiSettingsHtml();
     h += '<div class="dlg-chat">';
     h += '<div class="dlg-meta small muted">' + (scn ? (esc(scn.emoji || "") + " " + esc(scn.desc || "")) : esc(sess.topic || sess.desc || "")) + '</div>';

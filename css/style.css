@@ -340,6 +340,23 @@ a.chunk-hit:hover{background:#dbe7fe}
 .dlg-scn:hover{border-color:#c7d7fb}
 .dlg-scn-emoji{font-size:26px;line-height:1}
 .dlg-scn .s{margin-bottom:8px;flex:1}
+/* scene illustrations: hub card banner + chat room header strip */
+.dlg-scn-card{padding:0;overflow:hidden}
+.dlg-scn-thumb{position:relative;aspect-ratio:16/9;overflow:hidden;background:#e9edf2;border-bottom:1px solid var(--border)}
+.dlg-scn-thumb img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.dlg-scn-card:hover .dlg-scn-thumb img{transform:scale(1.03)}
+.dlg-scn-thumb .dlg-scn-emoji{position:absolute;top:10px;left:10px;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;font-size:21px;border-radius:11px;background:rgba(255,255,255,.9);box-shadow:0 2px 8px rgba(16,24,40,.18)}
+.dlg-scn-thumb .pill.dlg-scn-tag{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.92);box-shadow:0 2px 8px rgba(16,24,40,.16)}
+.dlg-scn-body{display:flex;flex-direction:column;flex:1;padding:16px 18px 18px}
+.dlg-banner{position:relative;display:flex;align-items:flex-end;min-height:130px;border-radius:16px;overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow);background:#1f2937}
+.dlg-banner-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.dlg-banner-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(13,20,33,.84) 0%,rgba(13,20,33,.34) 46%,rgba(13,20,33,.02) 78%),linear-gradient(to right,rgba(13,20,33,.5) 0%,rgba(13,20,33,0) 62%)}
+.dlg-banner-text{position:relative;z-index:1;width:100%;padding:14px 18px 13px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.dlg-banner-title{display:flex;align-items:center;gap:8px}
+.dlg-banner-title .dlg-title{color:#fff;margin:0;font-size:22px;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+.dlg-banner-emoji{font-size:24px;line-height:1;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.dlg-banner-sub{margin-top:2px;font-size:13px;line-height:1.45;color:rgba(255,255,255,.92)}
+.dlg-head-banner{justify-content:flex-end;margin-top:-4px}
 .dlg-chip{cursor:pointer;font-family:var(--font)}
 .dlg-chip:hover{border-color:#c7d7fb;color:var(--accent)}
 .dlg-topic-row .dlg-input{flex:1 1 240px}
@@ -408,4 +425,9 @@ a.chunk-hit:hover{background:#dbe7fe}
   .dlg-head-actions .btn{padding:5px 9px;font-size:13px}
   .dlg-title{font-size:20px}
   .dlg-ai{padding:10px 12px}
+  .dlg-scn-body{padding:14px 16px 16px}
+  .dlg-banner{min-height:104px;border-radius:14px}
+  .dlg-banner-text{padding:10px 12px 9px}
+  .dlg-banner-title .dlg-title{font-size:18px}
+  .dlg-banner-sub{font-size:12px}
 }
