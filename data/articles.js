@@ -4,6 +4,254 @@
  */
 window.ARTICLES = [
   {
+    "id": "d20261228",
+    "date": "2026-12-28",
+    "dateLabel": "2026년 12월 28일 (월)",
+    "title": "[2027 경제전망] ① 한국 경제 3.4∼4.0% 성장…AI·금리가 변수",
+    "outlet": "연합뉴스 (Yonhap News)",
+    "url": "https://supple.kr/news/cmy4xat4lxd7cz2y9i8orljf7",
+    "published": "2026년 12월 27일 06:20 (KST, 연합뉴스 송고 기준 · 서플 전재본)",
+    "field": "경제 · 거시경제/성장률 전망 · 금리",
+    "basis": "이번 실행에서도 네이버 ‘많이 본 뉴스’ 언론사별 랭킹 페이지는 권한 응답 시간 초과로 열리지 않았고, 네이트 랭킹 페이지는 robots.txt로 자동 접근이 막혀 언론사별 상위 5위 순위는 직접 확인하지 못했습니다(12/28 07시 KST경). 대신 WebSearch(extended)와 보도 범위로 판단했습니다. 연합뉴스의 신년 기획 ‘[2027 경제전망]’ 시리즈(주요 경제연구원장 6명 설문)는 12월 27일 네이트 뉴스·공감신문·광주데일리뉴스·서플 등에 폭넓게 전재됐고, ‘내년 취업자 최대 18만명 증가…정부 전망 밑돌아’ 등 후속 보도도 이어졌습니다. 데일리25의 주간 결산(12/21~27)도 ‘2027 경제정책방향’과 민간 전망의 격차를 주간 1순위 이슈로 꼽았습니다. 미국 쪽에서도 연말 ‘2027년 AI 대형주 전망’(WSJ), 미국 국가부채 41조 달러 근접 등 내년 경제 전망 기사가 경제면에서 많이 다뤄졌으나, 한국 성장률 기사 자체가 미국 톱뉴스에 오른 것은 확인되지 않았습니다. 최근 7일 안에 다룬 이슈(외국인 매도·SK하이닉스 펀드·미중 휴전·엔비디아 강등·AI칩 수출통제·회사채/CP 금리·한은 이전)와 겹치지 않습니다. 네이버 원문 링크는 찾지 못해 연합뉴스 기사 전재본 링크를 실었습니다. 정확한 클릭 수는 공개되지 않아 랭킹·보도 범위로 대신 판단했습니다.",
+    "summary": "연합뉴스가 주요 경제연구원장 6명을 설문한 결과, 내년(2027년) 한국 경제성장률 전망은 3.4~4.0%, 평균 3.7%로 정부 전망(3.9%)을 밑돌았습니다. AI 투자와 반도체 수출이 성장을 이끌겠지만 AI·메모리 가격 조정, 중동 긴장과 고유가, 금리 부담에 따른 내수 회복 지연이 하방 위험으로 꼽혔습니다. 한은 기준금리(현 3.25%)는 3.5~4.0%까지 오를 것으로 봤고, 취업자 증가는 15만~18만 명으로 정부 전망(22만 명)보다 적을 것으로 내다봤습니다.",
+    "titleCard": {
+      "no": 1,
+      "ko": "[2027 경제전망] ① 한국 경제 3.4∼4.0% 성장…AI·금리가 변수",
+      "ultra": "2027 Outlook: Korea to Grow 3.4–4.0%; AI, Rates Key Variables",
+      "biz": "Korea's economy is projected to grow 3.4–4.0% in 2027, with AI investment and interest rates emerging as the key swing factors.",
+      "note": "‘변수’는 variable도 되지만 비즈니스 문맥에서는 swing factor / key variable / wild card가 ‘결과를 좌우할 요인’이라는 뉘앙스를 잘 살립니다. 범위 수치는 en dash(3.4–4.0%)로 쓰고, ‘~% 성장’은 grow X% 또는 growth of X%로 옮깁니다. 헤드라인에서는 be동사와 관사를 빼고 to부정사(to Grow)로 미래를 나타냅니다."
+    },
+    "cards": [
+      {
+        "no": 2,
+        "ko": "주요 경제연구원장 6명은 내년 한국 경제가 3.4~4.0%, 평균 3.7% 성장할 것으로 내다봤다.",
+        "ultra": "Six think-tank heads: 3.7% growth next year.",
+        "biz": "The heads of six major economic research institutes forecast that Korea's economy will grow 3.4–4.0% next year, averaging 3.7%.",
+        "note": "‘내다보다’는 forecast / project / expect가 기본이며, 수치 전망에는 forecast가 가장 무난합니다. ‘평균 ~%’는 averaging ~% 분사구로 붙이면 한 문장에 범위와 평균을 함께 담을 수 있습니다. ‘경제연구원장’은 heads of economic research institutes 또는 think-tank chiefs로 옮깁니다.",
+        "alts": [
+          "with a consensus estimate of 3.7%",
+          "think-tank chiefs project growth of 3.4–4.0%",
+          "the average forecast stands at 3.7%"
+        ]
+      },
+      {
+        "no": 3,
+        "ko": "이는 정부가 제시한 내년 성장률 전망치 3.9%를 밑도는 수준이다.",
+        "ultra": "Below the government's 3.9% forecast.",
+        "biz": "That is below the government's official growth forecast of 3.9% for next year.",
+        "note": "‘~를 밑돌다’는 fall short of / come in below / be below로 옮깁니다. ‘정부가 제시한 전망치’는 the government's official forecast로 간결하게 정리하면 투자 문서 톤에 맞습니다. 반대로 ‘웃돌다’는 exceed / top입니다.",
+        "alts": [
+          "falls short of the government's 3.9% projection",
+          "trails the official estimate",
+          "more conservative than the government's outlook"
+        ]
+      },
+      {
+        "no": 4,
+        "ko": "연구원장들은 AI 투자 확대와 반도체 수출 호조를 성장의 상방 요인으로 꼽았다.",
+        "ultra": "Upside: AI investment, chip exports.",
+        "biz": "The institute heads cited expanding AI investment and robust semiconductor exports as the main upside drivers of growth.",
+        "note": "‘상방 요인’은 upside factor / upside driver, ‘하방 요인’은 downside risk가 전망 보고서의 표준 표현입니다. ‘~를 …로 꼽다’는 cite A as B / point to A as B 구문이 자연스럽습니다. ‘호조’는 robust / strong / buoyant로 옮깁니다.",
+        "alts": [
+          "pointed to AI capex and strong chip exports",
+          "upside risks include",
+          "buoyant semiconductor shipments"
+        ]
+      },
+      {
+        "no": 5,
+        "ko": "반면 AI·메모리 가격 조정, 중동 긴장과 고유가, 금리 부담에 따른 내수 회복 지연은 하방 위험으로 지목됐다.",
+        "ultra": "Downside: chip correction, oil, rates.",
+        "biz": "On the downside, they flagged a possible correction in AI and memory prices, Middle East tensions and high oil prices, and a delayed recovery in domestic demand due to the burden of higher interest rates.",
+        "note": "‘반면’은 On the downside / By contrast로 시작하면 상·하방 요인이 대비됩니다. ‘지목되다’는 수동태보다 they flagged / identified처럼 능동태로 바꾸는 것이 영어답습니다. ‘금리 부담’은 the burden of higher rates / elevated borrowing costs로 풀어 줍니다.",
+        "alts": [
+          "downside risks include",
+          "a pullback in memory chip prices",
+          "elevated borrowing costs weighing on consumption"
+        ]
+      },
+      {
+        "no": 6,
+        "ko": "6명 모두 내년 반도체 경기가 좋을 것으로 봤지만, 3명은 2028년 이후 조정이나 불확실성 가능성을 언급했다.",
+        "ultra": "Chips strong in 2027; 2028 less certain.",
+        "biz": "All six expect the chip cycle to remain strong in 2027, though three warned of a possible adjustment or heightened uncertainty from 2028 onward.",
+        "note": "‘반도체 경기’는 the chip cycle / semiconductor upcycle로 옮깁니다. ‘~이후’는 from 2028 onward / beyond 2028이 자연스럽습니다. though로 이어 ‘낙관 속 경고’라는 대비를 한 문장에 담았습니다.",
+        "alts": [
+          "the semiconductor upcycle is expected to last through 2027",
+          "beyond 2028",
+          "a potential cyclical downturn"
+        ]
+      },
+      {
+        "no": 7,
+        "ko": "정철 한국경제연구원장은 반도체 호황에 따른 높은 성장률이 곧바로 잠재성장률 상승을 의미하는 것은 아니라고 말했다.",
+        "ultra": "Chip boom ≠ higher potential growth.",
+        "biz": "Chung Chul, president of the Korea Economic Research Institute, noted that strong headline growth driven by the chip boom does not necessarily translate into higher potential growth.",
+        "note": "‘곧바로 ~을 의미하는 것은 아니다’는 does not necessarily translate into / does not automatically mean이 정확합니다. ‘잠재성장률’은 potential growth (rate)가 표준 용어입니다. 부분 부정(not necessarily)으로 단정을 피하는 화법을 살렸습니다.",
+        "alts": [
+          "does not automatically lift potential growth",
+          "a cyclical boom rather than a structural improvement",
+          "the economy's underlying growth capacity"
+        ]
+      },
+      {
+        "no": 8,
+        "ko": "현재 연 3.25%인 한국은행 기준금리는 내년에 3.5~4.0%까지 오를 것으로 전망됐다.",
+        "ultra": "BOK rate seen rising to 3.5–4.0%.",
+        "biz": "The Bank of Korea's base rate, currently at 3.25%, is expected to rise to 3.5–4.0% next year.",
+        "note": "‘기준금리’는 base rate / policy rate, ‘~로 전망되다’는 is expected to / is seen ~ing가 시장 기사 관례입니다. 헤드라인식으로는 seen rising처럼 축약합니다. 인상 폭을 말할 때는 25–75 basis points처럼 bp를 쓸 수 있습니다.",
+        "alts": [
+          "the policy rate is projected to climb to",
+          "further rate hikes of 25–75 bp",
+          "monetary tightening is likely to continue"
+        ]
+      },
+      {
+        "no": 9,
+        "ko": "취업자 수는 15만~18만 명 늘어 올해보다 증가 폭이 커지겠지만, 청년 고용 회복은 더딜 것으로 예상됐다.",
+        "ultra": "Jobs +150K–180K; youth hiring lags.",
+        "biz": "Employment is forecast to increase by 150,000–180,000, a larger gain than this year, although the recovery in youth employment is expected to remain sluggish.",
+        "note": "‘취업자 수 증가’는 employment gains / job growth, ‘증가 폭이 커지다’는 a larger gain than ~으로 동격 처리하면 간결합니다. ‘더디다’는 sluggish / slow / lag가 경제 기사에서 자주 쓰입니다.",
+        "alts": [
+          "job growth of 150,000 to 180,000",
+          "youth hiring is likely to lag",
+          "an uneven labor market recovery"
+        ]
+      }
+    ],
+    "translation": [
+      "※ 저작권 보호를 위해 원문 전체를 옮기지 않고, 기사 핵심을 비즈니스 영어로 압축 정리한 요약 번역입니다. 원문은 아래 ‘원문 기사’ 링크에서 확인하세요.",
+      "Korea's economy is expected to grow 3.4–4.0% in 2027, averaging 3.7%, according to a Yonhap News survey of the heads of six major economic research institutes. The consensus falls below the government's official forecast of 3.9%.",
+      "The respondents were the heads of the Korea Center for International Finance (KCIF), the Korea Institute for International Economic Policy (KIEP), the Korea Institute for Industrial Economics and Trade (KIET), LG Economic Research Institute, the Korea Economic Research Institute (KERI), and the Korea Institute of Public Finance (KIPF). Forecasts ranged from 3.4% (KCIF, the lowest) to 4.0% (KIPF, the highest), with KERI and KIEP at 3.9%, KIET at 3.5%, and LG at 3.6%.",
+      "Expanding AI investment and robust chip exports were cited as the main upside drivers, along with easing geopolitical tensions and household purchasing power. Downside risks include a correction in AI and memory prices, Middle East tensions and high oil prices, a delayed domestic demand recovery due to the burden of higher interest rates, and trade conflicts.",
+      "All six expect the semiconductor cycle to stay strong in 2027, but three warned of a possible adjustment or greater uncertainty from 2028. KERI President Chung Chul cautioned that high growth driven by the chip boom does not necessarily mean higher potential growth, while KIET President Kwon Nam-hoon said uncertainty beyond 2028 is substantial.",
+      "On monetary policy, the Bank of Korea's base rate—currently 3.25%—is expected to rise to 3.5–4.0%, while the U.S. policy rate, now 4.00–4.25%, is projected to reach 4.50–4.75%. Consumer price inflation is forecast at 2.4–2.5%, with core inflation slightly higher at 2.5–2.6%.",
+      "Employment is expected to increase by about 150,000–180,000 in 2027, a larger gain than this year but below the government's projection of 220,000, and the recovery in youth employment is likely to remain slow."
+    ],
+    "expressions": [
+      [
+        "1",
+        "경제성장률 전망",
+        "growth forecast / growth outlook",
+        "The IMF raised its growth forecast for emerging Asia to 4.8%."
+      ],
+      [
+        "2",
+        "~를 밑돌다",
+        "fall short of / come in below",
+        "Quarterly revenue fell short of analysts' expectations by 3%."
+      ],
+      [
+        "3",
+        "~를 웃돌다",
+        "exceed / come in above",
+        "Operating profit came in above consensus for the third straight quarter."
+      ],
+      [
+        "4",
+        "변수",
+        "swing factor / key variable",
+        "Exchange rates remain a key swing factor for exporters' margins."
+      ],
+      [
+        "5",
+        "상방 요인",
+        "upside factor / upside driver",
+        "Stronger-than-expected demand from data centers is the main upside driver."
+      ],
+      [
+        "6",
+        "하방 위험",
+        "downside risk",
+        "Rising oil prices pose a downside risk to our earnings guidance."
+      ],
+      [
+        "7",
+        "~를 …로 꼽다",
+        "cite (something) as / point to (something) as",
+        "Management cited higher input costs as the main reason for the margin decline."
+      ],
+      [
+        "8",
+        "반도체 호황",
+        "chip boom / semiconductor upcycle",
+        "The chip boom has lifted Korea's exports to a record high."
+      ],
+      [
+        "9",
+        "가격 조정",
+        "price correction",
+        "Investors are bracing for a price correction in the memory market."
+      ],
+      [
+        "10",
+        "내수 회복 지연",
+        "delayed recovery in domestic demand",
+        "A delayed recovery in domestic demand weighed on retail sales."
+      ],
+      [
+        "11",
+        "금리 부담",
+        "burden of higher interest rates / elevated borrowing costs",
+        "Elevated borrowing costs have slowed corporate capital expenditure."
+      ],
+      [
+        "12",
+        "잠재성장률",
+        "potential growth rate",
+        "Structural reforms are needed to raise the country's potential growth rate."
+      ],
+      [
+        "13",
+        "곧바로 ~을 의미하지는 않다",
+        "does not necessarily translate into / does not automatically mean",
+        "Higher revenue does not necessarily translate into higher profitability."
+      ],
+      [
+        "14",
+        "기준금리",
+        "base rate / policy rate",
+        "The central bank kept its base rate unchanged at 3.25%."
+      ],
+      [
+        "15",
+        "~로 전망되다",
+        "be expected to / be projected to",
+        "Capital spending is projected to rise 12% next year."
+      ],
+      [
+        "16",
+        "근원물가",
+        "core inflation / core CPI",
+        "Core inflation remained sticky at 2.6% despite lower energy prices."
+      ],
+      [
+        "17",
+        "취업자 수 증가",
+        "employment gains / job growth",
+        "Job growth slowed to 120,000 in November."
+      ],
+      [
+        "18",
+        "청년 고용",
+        "youth employment",
+        "Youth employment remains weak despite a tight overall labor market."
+      ],
+      [
+        "19",
+        "지정학적 긴장 완화",
+        "easing geopolitical tensions",
+        "Easing geopolitical tensions supported a rally in risk assets."
+      ],
+      [
+        "20",
+        "불확실성이 크다",
+        "uncertainty is substantial / face considerable uncertainty",
+        "The outlook for 2028 faces considerable uncertainty amid shifting trade policy."
+      ]
+    ]
+  },
+  {
     "id": "d20261227",
     "date": "2026-12-27",
     "dateLabel": "2026년 12월 27일 (일)",
