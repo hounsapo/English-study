@@ -491,7 +491,7 @@ a.chunk-hit:hover{background:#dbe7fe}
 .dlg-hist-toggle:hover{background:#fff}
 .dlg-hist-count{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#dbe9e1;color:#2f5c4d;font-size:11px;font-weight:700}
 .dlg-hist-caret{font-size:11px;color:#78857f}
-.dlg-history{display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:16px;background:rgba(255,255,255,.55);border:1px solid rgba(30,50,48,.07);max-height:320px;overflow-y:auto}
+.dlg-history{display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:16px;background:rgba(255,255,255,.55);border:1px solid rgba(30,50,48,.07);max-height:none;overflow:visible}
 .dlg-history[hidden]{display:none}
 .dlg-mini{align-self:flex-start;max-width:92%}
 .dlg-mini.dlg-user{align-self:flex-end}
