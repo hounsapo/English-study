@@ -1,15 +1,19 @@
-/* 대화 연습 · 분기형 역할극 + Gemini 무한 대화 (#/dialogue, #/dialogue/<sessionId>)
+/* 대화 연습 · 분기형 역할극 + 말다리 서버 무한 대화 (#/dialogue, #/dialogue/<sessionId>)
  *
- * 1) 기본 분기 모드 (키 없이 바로 동작)
- *    data/dialogue.js 의 시나리오 4개 · 턴마다 캐주얼/원어민/포멀 3갈래 선택지.
- *    고른 선택지의 톤·내용에 맞춰 상대의 다음 대사가 달라집니다(replies[turn][tone]).
- * 2) Gemini 무한 대화 (사용자가 이 브라우저에 넣은 자기 키로만 동작)
+ * 1) 기본 연결 모드 — 말다리 서버 자동 연결 (추천 · API 키 입력 불필요)
+ *    https://maldari.onrender.com/api/english-chat (POST, 허용 출처 https://hounsapo.github.io)
+ *    · 서버가 Groq 무료 체인 → Gemini 무료 → Gemini 유료 순으로 답해 1~2초 안에 상대 대사 + 새 선택지 3개를 돌려줍니다.
+ *    · 대화 시작 시 GET /api/english-chat/health 로 Render 콜드 스타트를 미리 깨워 둡니다(4분에 한 번).
+ *    · 타임아웃 25초, 네트워크/타임아웃/5xx 실패는 1회 자동 재시도. 서버에 닿지 않으면 시나리오는 기본 분기 대화로 이어 갑니다.
+ * 2) 고급 옵션 — 내 Gemini 키로 직접 연결 (⚙️ AI 설정에서 선택)
  *    · 키는 localStorage(english_study_gemini_key_v1)에만 저장 — 저장소/GitHub에는 절대 올리지 않습니다.
  *    · 선택지를 고를 때마다 최근 대화 기록과 함께 Gemini(generateContent, responseMimeType: application/json)에
  *      보내 상대의 다음 대사와 새 선택지 3개를 받아 대화가 끝없이 이어집니다.
  *    · 내 말로 답하기: 교정(rewrite + 한국어 설명) + 상대 반응 + 새 선택지 3개.
  *    · 자유 주제 시작 / 오늘 기사 주제 / 표현 덩어리로 대화 시작.
- * 3) 대화·복습장은 english_study_dialogue_v1 에 따로 저장합니다(기존 학습 진도 키는 건드리지 않음).
+ * 3) 기본 분기 모드(data/dialogue.js 의 시나리오 4개 · 톤 3갈래)는 AI 연결이 없을 때(고급 Gemini 모드 + 키 없음)나
+ *    말다리 서버에 닿지 않을 때의 안전망으로 남아 있습니다.
+ * 4) 대화·복습장은 english_study_dialogue_v1 에 따로 저장합니다(기존 학습 진도 키는 건드리지 않음).
  *
  * app.js 가 Dialogue.init({ getMem, rerender }) 로 진도 저장소와 다시 그리기 함수를 넘겨 줍니다.
  */
@@ -28,8 +32,15 @@
   var TONE_LABEL = { casual: "캐주얼", native: "원어민", formal: "포멀", free: "내 말" };
   var API_BASE = "https://generativelanguage.googleapis.com/v1beta/models/";
   var MODELS_URL = "https://generativelanguage.googleapis.com/v1beta/models";
+  /* 말다리 서버(영어 대화 전용 경량 엔드포인트) — 기본 연결 방식. 키 입력 불필요 */
+  var SERVER_BASE = "https://maldari.onrender.com";
+  var SERVER_CHAT_URL = SERVER_BASE + "/api/english-chat";
+  var SERVER_HEALTH_URL = SERVER_BASE + "/api/english-chat/health";
+  var SERVER_TIMEOUT_MS = 25000; /* Render 무료 플랜 슬립 깨우기 대비. 실패하면 1회 자동 재시도 */
+  var SERVER_WARM_EVERY_MS = 4 * 60 * 1000; /* 예열 요청은 4분에 한 번만 */
+  var SERVER_MAX_TOKENS = 2048;
   var HISTORY_LIMIT = 16;
-  var TIMEOUT_MS = 45000;
+  var TIMEOUT_MS = 45000; /* 내 Gemini 키 직접 연결(고급) 타임아웃 */
   var FREE_EXAMPLES = [
     "미국 친구와 주말 브런치 약속",
     "투자 미팅에서 일정 조율",
@@ -85,7 +96,7 @@
     t.textContent = msg; t.classList.add("show");
     root.clearTimeout(t._h); t._h = root.setTimeout(function () { t.classList.remove("show"); }, 1800);
   }
-  function makeErr(message) { var e = new Error(message); e.userMessage = message; return e; }
+  function makeErr(message, network) { var e = new Error(message); e.userMessage = message; if (network) e.network = true; return e; }
   function errMessage(e, fallback) { return (e && e.userMessage) ? e.userMessage : fallback; }
   function refresh() { if (B && B.rerender) B.rerender(); }
   function go(hash) {
@@ -114,7 +125,7 @@
   }
 
   /* ---------- store ---------- */
-  function defaultStore() { return { v: 1, activeId: null, showKo: true, model: DEFAULT_MODEL, sessions: {}, order: [], saved: [] }; }
+  function defaultStore() { return { v: 1, activeId: null, showKo: true, mode: "server", model: DEFAULT_MODEL, sessions: {}, order: [], saved: [] }; }
   function loadStore() {
     var d = defaultStore();
     try {
@@ -124,6 +135,9 @@
       if (!p || typeof p !== "object") return d;
       d.activeId = typeof p.activeId === "string" ? p.activeId : null;
       d.showKo = p.showKo !== false;
+      /* 연결 방식: 기본은 말다리 서버(키 불필요). 예전에 Gemini 키를 저장해 둔 브라우저도 기본은 서버 모드로 시작하고,
+       * 고급 설정에서 '내 Gemini 키'를 골랐을 때만 직접 호출합니다. */
+      d.mode = p.mode === "gemini" ? "gemini" : "server";
       d.model = (typeof p.model === "string" && /^[A-Za-z0-9._-]+$/.test(p.model) && LEGACY_MODELS.indexOf(p.model) === -1) ? p.model : DEFAULT_MODEL;
       d.sessions = p.sessions && typeof p.sessions === "object" ? p.sessions : {};
       Object.keys(d.sessions).forEach(function (id) {
@@ -156,6 +170,17 @@
     return v;
   }
   function hasKey() { return !!getKey(); }
+
+  /* ---------- 연결 방식: 말다리 서버(기본) / 내 Gemini 키 직접 연결(고급) ---------- */
+  function mode() { return S.mode === "gemini" ? "gemini" : "server"; }
+  /* 브라우저에 fetch 가 있을 때만 서버 모드로 AI 호출 가능(jsdom 등 네트워크 없는 환경은 기본 분기 대화로) */
+  function serverUsable() { return mode() === "server" && typeof root.fetch === "function"; }
+  function aiReady() { return serverUsable() || (mode() === "gemini" && hasKey()); }
+  function statusInfo() {
+    if (mode() === "server") return { on: true, text: "🔗 말다리 서버 연결됨 · 무한 대화" };
+    if (hasKey()) return { on: true, text: "🔑 Gemini 연결됨 · 무한 대화" };
+    return { on: false, text: "미연결 · 기본 분기 모드" };
+  }
 
   /* ---------- scenarios ---------- */
   function scenarios() { return root.DIALOGUE_SCENARIOS || []; }
@@ -260,21 +285,24 @@
     return "Gemini 요청에 실패했어요 (HTTP " + status + "). 잠시 후 다시 시도해 주세요.";
   }
 
-  /* Gemini 공통 fetch — 45초 타임아웃과 네트워크 오류 문구를 한 곳에서 처리 */
-  function fetchWithTimeout(url, opts) {
+  /* 공통 fetch — 타임아웃(기본 45초)과 네트워크 오류 문구를 한 곳에서 처리.
+   * 네트워크 실패·타임아웃은 err.network=true 로 표시해 말다리 서버 경로가 자동 재시도·오프라인 분기 폴백을 결정할 수 있게 한다. */
+  function fetchWithTimeout(url, opts, timeoutMs) {
     var f = root.fetch;
-    if (typeof f !== "function") return Promise.reject(makeErr("이 브라우저에서는 네트워크 요청을 지원하지 않아요."));
+    if (typeof f !== "function") return Promise.reject(makeErr("이 브라우저에서는 네트워크 요청을 지원하지 않아요.", true));
+    var limit = timeoutMs || TIMEOUT_MS;
+    var secText = Math.round(limit / 1000) + "초";
     var ctrl = null, timer = null;
     try { if (typeof root.AbortController === "function") ctrl = new root.AbortController(); } catch (e) {}
     if (ctrl) opts.signal = ctrl.signal;
     var req;
     try { req = Promise.resolve(f(url, opts)); }
-    catch (e) { return Promise.reject(makeErr("네트워크 오류예요. 인터넷 연결을 확인하고 다시 시도해 주세요.")); }
+    catch (e) { return Promise.reject(makeErr("네트워크 오류예요. 인터넷 연결을 확인하고 다시 시도해 주세요.", true)); }
     var timeout = new Promise(function (_, reject) {
       timer = root.setTimeout(function () {
         try { if (ctrl) ctrl.abort(); } catch (e) {}
-        reject(makeErr("응답이 너무 오래 걸려요(45초). 잠시 후 다시 시도해 주세요."));
-      }, TIMEOUT_MS);
+        reject(makeErr("응답이 너무 오래 걸려요(" + secText + "). 잠시 후 다시 시도해 주세요.", true));
+      }, limit);
     });
     return Promise.race([req, timeout]).then(function (res) {
       root.clearTimeout(timer);
@@ -282,8 +310,8 @@
     }, function (err) {
       root.clearTimeout(timer);
       if (err && err.userMessage) throw err;
-      if (err && String(err.name) === "AbortError") throw makeErr("응답이 너무 오래 걸려요(45초). 잠시 후 다시 시도해 주세요.");
-      throw makeErr("네트워크 오류예요. 인터넷 연결을 확인하고 다시 시도해 주세요.");
+      if (err && String(err.name) === "AbortError") throw makeErr("응답이 너무 오래 걸려요(" + secText + "). 잠시 후 다시 시도해 주세요.", true);
+      throw makeErr("네트워크 오류예요. 인터넷 연결을 확인하고 다시 시도해 주세요.", true);
     });
   }
   /* 실패 응답을 사용자 문구의 오류로 바꿔 덮는다. status 를 실어 두어 404(모델 없음)를 구분한다. */
@@ -524,6 +552,73 @@
     });
   }
 
+  /* ---------- 말다리 서버 (기본 연결 · 키 불필요) ---------- */
+  function serverErrorMessage(status, j) {
+    var msg = j && j.error ? String(j.error) : "";
+    if (status === 400) return msg || "요청 형식에 문제가 있어요. 다시 시도해 주세요.";
+    if (status === 403) return "이 사이트에서는 말다리 서버를 부를 수 없어요(허용되지 않은 출처).";
+    if (status === 413) return "대화 내용이 너무 길어요. 대화를 초기화하고 다시 시도해 주세요.";
+    if (status === 429) return "요청이 너무 많아요. 잠시(30초) 후에 다시 시도해 주세요.";
+    if (status === 502 || status === 503 || status === 504) return msg || "말다리 서버가 AI 답을 받지 못했어요. 잠시 후 다시 시도해 주세요.";
+    return "말다리 서버 요청에 실패했어요 (HTTP " + status + "). 잠시 후 다시 시도해 주세요.";
+  }
+  /* 한 번의 요청: POST https://maldari.onrender.com/api/english-chat { prompt, maxTokens } → { ok, reply|text } → 정규화 */
+  function serverRequest(userText) {
+    var opts = {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ prompt: userText, maxTokens: SERVER_MAX_TOKENS })
+    };
+    return fetchWithTimeout(SERVER_CHAT_URL, opts, SERVER_TIMEOUT_MS).then(function (res) {
+      if (!res) throw makeErr("말다리 서버 응답이 비어 있어요. 다시 시도해 주세요.", true);
+      var status = res.status || 0;
+      var readText = (typeof res.text === "function") ? Promise.resolve(res.text()).catch(function () { return ""; }) : Promise.resolve("");
+      return readText.then(function (txt) {
+        var j = null;
+        try { j = JSON.parse(txt || "{}"); } catch (e) {}
+        if (res.ok && j && j.ok !== false) {
+          return normalizeReply(j.reply != null ? j.reply : j.text);
+        }
+        var err = makeErr(serverErrorMessage(status, j));
+        err.status = status;
+        /* 5xx 는 서버 콜드 스타트·일시 오류일 수 있어 1회 재시도 대상 (400/403/413/429 는 재시도하지 않음) */
+        if (status >= 500 || status === 0) err.retryable = true;
+        throw err;
+      });
+    });
+  }
+  /* 실패(네트워크·타임아웃·5xx·형식 깨짐)면 400ms 뒤 1회 자동 재시도 — Render 슬립을 깨는 중 첫 요청이 끊겨도 이어짐 */
+  function callServer(userText) {
+    return serverRequest(userText).catch(function (err) {
+      if (!err || !(err.network || err.retryable || !err.status)) throw err;
+      return new Promise(function (resolve) { root.setTimeout(resolve, 400); }).then(function () { return serverRequest(userText); });
+    });
+  }
+  var lastWarmAt = 0;
+  /* Render 무료 플랜 슬립 깨우기 — 대화 화면을 열 때 가벼운 health 요청을 백그라운드로 한 번(4분에 한 번) */
+  function warmServer() {
+    if (!serverUsable()) return;
+    var now = Date.now();
+    if (now - lastWarmAt < SERVER_WARM_EVERY_MS) return;
+    lastWarmAt = now;
+    try {
+      var p = root.fetch(SERVER_HEALTH_URL, { method: "GET" });
+      if (p && typeof p.then === "function") p.then(function (r) { try { if (r && r.body && r.body.cancel) r.body.cancel(); } catch (e) {} }, function () {});
+    } catch (e) {}
+  }
+  /* 연결 테스트(서버 모드): GET /api/english-chat/health */
+  function pingServer() {
+    return fetchWithTimeout(SERVER_HEALTH_URL, { method: "GET" }, SERVER_TIMEOUT_MS).then(function (res) {
+      if (!res || !res.ok) throw makeErr("말다리 서버가 응답하지 않아요 (HTTP " + ((res && res.status) || 0) + "). 잠시 후 다시 시도해 주세요.");
+      var readText = (typeof res.text === "function") ? Promise.resolve(res.text()).catch(function () { return "{}"; }) : Promise.resolve("{}");
+      return readText.then(function (txt) {
+        var j = null; try { j = JSON.parse(txt || "{}"); } catch (e) {}
+        if (!j || j.ok !== true) throw makeErr("말다리 서버 응답이 올바르지 않아요. 잠시 후 다시 시도해 주세요.");
+        return j;
+      });
+    });
+  }
+
   /* ---------- prompt building ---------- */
   function lastUserMessage(sess) {
     for (var i = sess.messages.length - 1; i >= 0; i--) if (sess.messages[i].role === "user") return sess.messages[i];
@@ -591,34 +686,68 @@
     sess.aiUsed = true;
     sess.ended = false;
   }
+  /* 말다리 서버에 닿지 않을 때(오프라인) 시나리오의 기본 분기 대사로 이어 감 — 이미 넣은 내 대사 뒤에 상대 대사를 붙인다 */
+  function applyOfflineBranch(sess) {
+    if (!sess || sess.kind !== "scenario") return false;
+    var scn = sess.scenarioId ? scenarioById(sess.scenarioId) : null;
+    if (!scn || !scn.replies || sess.turn >= scn.turns.length) return false;
+    var lu = lastUserMessage(sess);
+    if (!lu || !lu.tone || lu.tone === "free") return false;
+    var reply = scn.replies[sess.turn] && scn.replies[sess.turn][lu.tone];
+    if (!reply || !reply.en) return false;
+    sess.messages.push({ role: "partner", en: reply.en, ko: reply.ko || "" });
+    sess.turn += 1;
+    if (sess.turn < scn.turns.length) sess.options = optionsFor(scn, sess.turn);
+    else { sess.options = []; sess.ended = true; }
+    return true;
+  }
   function requestAI(sess, action) {
-    var key = getKey();
-    if (!key) {
+    var useGemini = mode() === "gemini";
+    if (useGemini && !hasKey()) {
       ui.busy = false;
-      sess.error = { message: "Gemini 키가 없어요. ⚙️ AI 설정에서 키를 연결하면 계속할 수 있어요.", needsKey: true };
+      sess.error = { message: "Gemini 키가 없어요. ⚙️ AI 설정에서 키를 넣거나 연결 방식을 '말다리 서버'로 바꾸면 계속할 수 있어요.", needsKey: true };
       saveStore();
       return Promise.resolve();
     }
     ui.busy = true; sess.error = null; sess.switchedFrom = null; saveStore();
-    var p = callGemini(key, S.model, buildPrompt(sess, action))
-      .then(function (reply) {
+    var prompt = buildPrompt(sess, action);
+    var job;
+    if (useGemini) {
+      job = callGemini(getKey(), S.model, prompt).then(function (reply) {
         applyReply(sess, reply, action);
         sess.error = null;
         sess.lastAction = null;
+        sess.offlineFallback = false;
         if (lastSwitch) {
           sess.switchedFrom = { from: lastSwitch.from, to: lastSwitch.to, reason: lastSwitch.reason };
           toast("응답이 불안정해 " + lastSwitch.to + "(으)로 자동 전환했어요");
         }
-      })
-      .catch(function (err) {
-        sess.error = { message: errMessage(err, "요청을 처리하지 못했어요. 다시 시도해 주세요.") };
-      })
-      .then(function () {
-        ui.busy = false;
-        sess.updatedAt = nowIso();
-        saveStore();
-        afterAsync(sess);
       });
+    } else {
+      job = callServer(prompt).then(function (reply) {
+        applyReply(sess, reply, action);
+        sess.error = null;
+        sess.lastAction = null;
+        sess.offlineFallback = false;
+      }).catch(function (err) {
+        /* 서버에 아예 닿지 않았고 시나리오 선택지 턴이면 기본 분기 대사로 이어 간다(오프라인 안전망) */
+        if (err && err.network && action === "choose" && applyOfflineBranch(sess)) {
+          sess.offlineFallback = true;
+          sess.error = null;
+          sess.lastAction = null;
+          return;
+        }
+        throw err;
+      });
+    }
+    var p = job.catch(function (err) {
+      sess.error = { message: errMessage(err, "요청을 처리하지 못했어요. 다시 시도해 주세요.") };
+    }).then(function () {
+      ui.busy = false;
+      sess.updatedAt = nowIso();
+      saveStore();
+      afterAsync(sess);
+    });
     lastPromise = p;
     return p;
   }
@@ -632,18 +761,19 @@
     var opt = (sess.options || [])[idx];
     if (!opt) return;
     var scn = sess.scenarioId ? scenarioById(sess.scenarioId) : null;
-    var offlineOk = !hasKey() && !sess.aiUsed && sess.kind === "scenario" && scn && sess.turn < scn.turns.length && scn.replies[sess.turn] && scn.replies[sess.turn][opt.tone];
-    if (!hasKey() && !offlineOk) {
-      sess.error = { message: "이 대화는 AI로 이어지도록 만들어진 대화예요. ⚙️ AI 설정에서 Gemini 키를 연결하면 계속할 수 있어요.", needsKey: true };
+    var ready = aiReady();
+    var offlineOk = !ready && sess.kind === "scenario" && scn && sess.turn < scn.turns.length && scn.replies[sess.turn] && scn.replies[sess.turn][opt.tone];
+    if (!ready && !offlineOk) {
+      sess.error = { message: "이 대화는 AI로 이어지도록 만들어진 대화예요. ⚙️ AI 설정에서 연결 방식을 '말다리 서버'로 바꾸거나 Gemini 키를 넣으면 계속할 수 있어요.", needsKey: true };
       saveStore(); refresh();
       return;
     }
     sess.error = null;
+    sess.offlineFallback = false;
     sess.messages.push({ role: "user", tone: opt.tone, en: opt.en, ko: opt.ko || "", tip: opt.tip || "", optionId: opt.id || null });
     sess.options = [];
     sess.updatedAt = nowIso();
-    if (hasKey()) {
-      sess.aiUsed = true;
+    if (ready) {
       sess.lastAction = "choose";
       ui.busy = true;
       saveStore(); refresh(); scrollBottom();
@@ -669,8 +799,8 @@
     if (ui.busy) { toast("응답을 기다리는 중이에요…"); return; }
     var text = String(textArg != null ? textArg : (ui.freeDraft[sess.id] || "")).trim();
     if (!text) { toast("답할 내용을 입력해 주세요."); return; }
-    if (!hasKey()) {
-      sess.error = { message: "내 말로 답하기는 Gemini 키를 연결하면 쓸 수 있어요. ⚙️ AI 설정에서 키를 붙여 넣어 주세요.", needsKey: true };
+    if (!aiReady()) {
+      sess.error = { message: "내 말로 답하기는 ⚙️ AI 설정에서 연결 방식 '말다리 서버'를 쓰거나 Gemini 키를 넣으면 바로 쓸 수 있어요.", needsKey: true };
       saveStore(); refresh();
       return;
     }
@@ -679,6 +809,7 @@
     sess.options = [];
     sess.ended = false;
     sess.aiUsed = true;
+    sess.offlineFallback = false;
     sess.error = null;
     sess.lastAction = "say";
     sess.updatedAt = nowIso();
@@ -692,14 +823,15 @@
     var sess = curSession();
     if (!sess) return;
     if (ui.busy) { toast("응답을 기다리는 중이에요…"); return; }
-    if (!hasKey()) {
-      sess.error = { message: "AI로 이어서 계속하려면 Gemini 키가 필요해요. ⚙️ AI 설정에서 키를 연결해 주세요(무료).", needsKey: true };
+    if (!aiReady()) {
+      sess.error = { message: "AI로 이어서 계속하려면 ⚙️ AI 설정에서 연결 방식 '말다리 서버'를 쓰거나 Gemini 키를 넣어 주세요.", needsKey: true };
       saveStore(); refresh();
       return;
     }
     sess.error = null;
     sess.ended = false;
     sess.aiUsed = true;
+    sess.offlineFallback = false;
     sess.lastAction = "continue";
     sess.updatedAt = nowIso();
     ui.busy = true;
@@ -725,10 +857,10 @@
   function startTopic(rawTopic) {
     var topic = String(rawTopic == null ? ui.topicDraft : rawTopic).trim();
     if (!topic) { toast("주제를 입력하거나 예시를 눌러 보세요."); return; }
-    if (!hasKey()) {
+    if (!aiReady()) {
       ui.aiOpen = true;
-      ui.notice = "자유 주제 대화는 ⚙️ AI 설정에서 Gemini 키를 연결하면 시작할 수 있어요. 위의 4개 시나리오는 키 없이도 바로 대화할 수 있어요.";
-      refresh(); revealAiPanel(); toast("Gemini 키를 먼저 연결해 주세요");
+      ui.notice = "자유 주제 대화는 ⚙️ AI 설정에서 연결 방식을 '말다리 서버'(추천 · 키 불필요)로 쓰거나 Gemini 키를 넣으면 시작할 수 있어요. 위의 4개 시나리오는 기본 분기 대화로도 바로 할 수 있어요.";
+      refresh(); revealAiPanel(); toast("AI 연결을 켜 주세요");
       return;
     }
     ui.notice = null;
@@ -791,10 +923,10 @@
   function startFromStarter(kind) {
     var st = starterTopic(kind);
     if (!st) { toast("시작할 자료(기사·표현 덩어리)가 없어요."); return; }
-    if (!hasKey()) {
+    if (!aiReady()) {
       ui.aiOpen = true;
-      ui.notice = "기사·표현 덩어리 주제 대화는 ⚙️ AI 설정에서 Gemini 키를 연결하면 시작할 수 있어요.";
-      refresh(); revealAiPanel(); toast("Gemini 키를 먼저 연결해 주세요");
+      ui.notice = "기사·표현 덩어리 주제 대화는 ⚙️ AI 설정에서 연결 방식을 '말다리 서버'(추천 · 키 불필요)로 쓰거나 Gemini 키를 넣으면 시작할 수 있어요.";
+      refresh(); revealAiPanel(); toast("AI 연결을 켜 주세요");
       return;
     }
     ui.notice = null;
@@ -806,7 +938,7 @@
 
   function resetSession(sess) {
     sess.messages = []; sess.options = []; sess.turn = 0; sess.ended = false; sess.aiUsed = false;
-    sess.error = null; sess.lastAction = null; ui.freeDraft[sess.id] = "";
+    sess.error = null; sess.lastAction = null; sess.offlineFallback = false; ui.freeDraft[sess.id] = "";
   }
   function handleRestart() {
     var sess = curSession();
@@ -824,12 +956,12 @@
       saveStore(); refresh(); scrollBottom();
       return;
     }
-    if (hasKey()) {
+    if (aiReady()) {
       sess.lastAction = "start";
       saveStore(); refresh();
       requestAI(sess, "start");
     } else {
-      sess.error = { message: "이 대화를 다시 시작하려면 Gemini 키가 필요해요. ⚙️ AI 설정에서 키를 연결해 주세요.", needsKey: true };
+      sess.error = { message: "이 대화를 다시 시작하려면 ⚙️ AI 설정에서 AI 연결을 켜 주세요(기본: 말다리 서버 · 키 불필요).", needsKey: true };
       saveStore(); refresh();
     }
   }
@@ -848,7 +980,21 @@
 
   function runTest() {
     if (ui.testing) return;
-    /* 입력칸에 아직 저장되지 않은 새 키가 있으면 먼저 저장한다. 입력칸이 비어 있으면 저장된 키(getKey)로 테스트. */
+    /* 서버 모드(기본): 말다리 서버 health 로 연결 확인 — 키가 필요 없으니 키 입력칸은 보지 않는다 */
+    if (mode() === "server") {
+      ui.testing = true; ui.testResult = null; refresh();
+      lastPromise = pingServer().then(function (j) {
+        ui.testing = false;
+        var prov = (j && Object.prototype.toString.call(j.providers) === "[object Array]") ? j.providers : [];
+        var via = prov.indexOf("groq") !== -1 ? "Groq 우선 · Gemini 자동 전환" : (prov.length ? prov.join(" · ") : "AI 키 미설정");
+        ui.testResult = { ok: true, message: "연결 성공! 말다리 서버로 대화할 수 있어요 (" + via + ")." };
+      }).catch(function (err) {
+        ui.testing = false;
+        ui.testResult = { ok: false, message: errMessage(err, "말다리 서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.") };
+      }).then(function () { refresh(); });
+      return;
+    }
+    /* 고급(내 Gemini 키 직접 연결): 입력칸에 아직 저장되지 않은 새 키가 있으면 먼저 저장한다. 입력칸이 비어 있으면 저장된 키(getKey)로 테스트. */
     var input = root.document ? root.document.getElementById("dlgKey") : null;
     var typed = input ? cleanKey(input.value) : "";
     if (typed && typed !== getKey()) { setKey(typed); ui.testResult = null; syncAiPanelDom(); }
@@ -868,7 +1014,7 @@
     }).then(function () { refresh(); });
   }
 
-  /* AI 설정 패널의 키 상태(배지·placeholder·테스트 결과 배너·테스트 버튼)만 제자리에서 맞춘다.
+  /* AI 설정 패널의 상태(배지·placeholder·테스트 결과 배너·테스트 버튼)만 제자리에서 맞춘다.
    * 입력 중에는 전체 재렌더(refresh)를 하지 않아야 포커스와 커서를 잃지 않고,
    * 모바일에서 연결 테스트 버튼을 눌렀을 때 blur(change) 재렌더가 클릭을 삼키지 않는다. */
   function syncAiPanelDom() {
@@ -876,15 +1022,15 @@
     if (!d) return;
     var card = d.querySelector(".dlg-ai");
     if (!card) return;
-    var keyOn = hasKey();
-    if (card.classList) card.classList.toggle("connected", keyOn);
+    var st = statusInfo();
+    if (card.classList) card.classList.toggle("connected", st.on);
     var pill = card.querySelector(".dlg-ai-bar .pill");
     if (pill) {
-      if (pill.classList) pill.classList.toggle("green", keyOn);
-      pill.textContent = keyOn ? "🔗 Gemini 연결됨 · 무한 대화" : "미연결 · 기본 분기 모드";
+      if (pill.classList) pill.classList.toggle("green", st.on);
+      pill.textContent = st.text;
     }
     var input = d.getElementById("dlgKey");
-    if (input) input.setAttribute("placeholder", keyOn ? "•••• 저장된 키 사용 중 · 바꾸려면 새 키 입력" : "Gemini API 키 붙여넣기 (AIza…)");
+    if (input) { var keyOn = hasKey(); input.setAttribute("placeholder", keyOn ? "•••• 저장된 키 사용 중 · 바꾸려면 새 키 입력" : "Gemini API 키 붙여넣기 (AIza…)"); }
     var res = card.querySelector(".dlg-test");
     if (res && !ui.testResult && res.parentNode) res.parentNode.removeChild(res);
     var testBtn = card.querySelector("[data-dlg-test]");
@@ -903,25 +1049,35 @@
   }
   function aiSettingsHtml() {
     var open = ui.aiOpen;
+    var st = statusInfo();
+    var m = mode();
     var keyOn = hasKey();
-    var h = '<div class="card dlg-ai' + (keyOn ? " connected" : "") + '">';
+    var h = '<div class="card dlg-ai' + (st.on ? " connected" : "") + '">';
     h += '<button type="button" class="dlg-ai-bar" data-dlg-ai-toggle aria-expanded="' + (open ? "true" : "false") + '">' +
       '<span class="dlg-ai-title">⚙️ AI 설정</span>' +
-      '<span class="pill ' + (keyOn ? "green" : "") + '">' + (keyOn ? "🔗 Gemini 연결됨 · 무한 대화" : "미연결 · 기본 분기 모드") + '</span>' +
+      '<span class="pill ' + (st.on ? "green" : "") + '">' + st.text + '</span>' +
       '<span class="dlg-ai-caret">' + (open ? "접기 ▲" : "열기 ▼") + '</span></button>';
     if (open) {
+      var testBanner = ui.testResult ? '<div class="dlg-test ' + (ui.testResult.ok ? "ok" : "no") + '">' + (ui.testResult.ok ? "✅ " : "⚠️ ") + esc(ui.testResult.message) + '</div>' : "";
       h += '<div class="dlg-ai-body">' +
-        '<p class="small muted" style="margin:0 0 10px">키를 연결하면 <b>선택할 때마다 AI가 실제로 반응</b>하고 대화가 끝없이 이어져요. <b>내 말로 답하기·자유 주제 시작</b>도 열립니다. 키가 없어도 아래 4개 시나리오는 기본 분기 모드로 바로 동작해요.</p>' +
+        '<p class="small muted" style="margin:0 0 10px"><b>말다리 서버</b>로 연결하면 키 입력 없이 <b>선택할 때마다 AI가 실제로 반응</b>하고 대화가 끝없이 이어져요. <b>내 말로 답하기·자유 주제 시작</b>도 바로 됩니다.</p>' +
         '<div class="row dlg-key-row">' +
-          '<input id="dlgKey" class="dlg-input" type="password" autocomplete="off" spellcheck="false" placeholder="' + (keyOn ? "•••• 저장된 키 사용 중 · 바꾸려면 새 키 입력" : "Gemini API 키 붙여넣기 (AIza…)") + '" aria-label="Gemini API 키">' +
-          '<select id="dlgModel" aria-label="Gemini 모델">' + modelOptions().map(function (m) { return '<option value="' + esc(m) + '"' + (S.model === m ? " selected" : "") + '>' + esc(m + modelLabel(m)) + '</option>'; }).join("") + '</select>' +
+          '<select id="dlgMode" aria-label="연결 방식">' +
+            '<option value="server"' + (m === "server" ? " selected" : "") + '>🔗 말다리 서버 (추천 · 키 불필요)</option>' +
+            '<option value="gemini"' + (m === "gemini" ? " selected" : "") + '>🔑 내 Gemini 키로 직접 연결 (고급)</option>' +
+          '</select>' +
           '<button type="button" class="btn" data-dlg-test' + (ui.testing ? " disabled" : "") + '>' + (ui.testing ? "확인 중…" : "연결 테스트") + '</button>' +
+        '</div>';
+      if (m === "gemini") {
+        h += '<div class="row dlg-key-row">' +
+          '<input id="dlgKey" class="dlg-input" type="password" autocomplete="off" spellcheck="false" placeholder="' + (keyOn ? "•••• 저장된 키 사용 중 · 바꾸려면 새 키 입력" : "Gemini API 키 붙여넣기 (AIza…)") + '" aria-label="Gemini API 키">' +
+          '<select id="dlgModel" aria-label="Gemini 모델">' + modelOptions().map(function (mo) { return '<option value="' + esc(mo) + '"' + (S.model === mo ? " selected" : "") + '>' + esc(mo + modelLabel(mo)) + '</option>'; }).join("") + '</select>' +
           '<button type="button" class="btn danger" data-dlg-key-clear>키 삭제</button>' +
         '</div>' +
         '<div class="row dlg-key-links"><a class="small" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">🔑 무료 Gemini API 키 발급 (Google AI Studio) ↗</a></div>' +
-        (ui.testResult ? '<div class="dlg-test ' + (ui.testResult.ok ? "ok" : "no") + '">' + (ui.testResult.ok ? "✅ " : "⚠️ ") + esc(ui.testResult.message) + '</div>' : "") +
-        '<div class="small muted dlg-privacy">🔒 키는 이 브라우저에만 저장되며 GitHub에는 올라가지 않아요. 학습 진도와도 따로 보관돼요.</div>' +
-      '</div>';
+        '<div class="small muted dlg-privacy">🔒 키는 이 브라우저에만 저장되며 GitHub에는 올라가지 않아요. 학습 진도와도 따로 보관돼요.</div>';
+      }
+      h += testBanner + '</div>';
     }
     h += '</div>';
     return h;
@@ -952,7 +1108,7 @@
     h += '<section class="hero" style="margin-top:14px"><h1>💬 대화 연습</h1><p class="lead" style="margin:0">상황을 고르고 <b>캐주얼 · 원어민 · 포멀</b> 톤 중 하나를 골라 말해 보세요. 상대는 <b>방금 고른 말과 톤</b>에 맞춰 반응하고 대화가 계속 이어져요. 마음에 드는 표현은 📌로 저장해 복습장에 모아 둘 수 있어요.</p></section>';
     if (ui.notice) h += '<div class="tip dlg-notice"><b>안내</b>' + esc(ui.notice) + '</div>';
 
-    h += '<div class="section"><div class="section-title">🎬 시나리오로 바로 시작 <span class="pill">키 없이 바로 · 분기형 4턴</span></div><div class="grid dlg-scn-grid">';
+    h += '<div class="section"><div class="section-title">🎬 시나리오로 바로 시작 <span class="pill">' + (aiReady() ? "AI 무한 대화 · 키 불필요" : "키 없이 바로 · 분기형 4턴") + '</span></div><div class="grid dlg-scn-grid">';
     var list = scenarios();
     if (!list.length) h += '<div class="card muted">시나리오 데이터를 불러오지 못했어요.</div>';
     list.forEach(function (sc) {
@@ -978,11 +1134,11 @@
     });
     h += '</div><div class="small muted" style="margin-top:8px">상대의 첫마디가 나오면, 매 턴 3가지 톤 중 하나를 골라 답합니다. 고른 말에 맞춰 상대의 대사가 달라져요.</div></div>';
 
-    h += '<div class="section"><div class="section-title">✨ 자유 주제로 새 대화 <span class="pill accent">Gemini 연결 필요</span></div><div class="card dlg-topic-card">' +
+    h += '<div class="section"><div class="section-title">✨ 자유 주제로 새 대화 <span class="pill accent">' + (aiReady() ? "말다리 서버 · 키 불필요" : "AI 연결 필요") + '</span></div><div class="card dlg-topic-card">' +
       '<div class="row dlg-topic-row"><input id="dlgTopic" class="dlg-input" type="text" autocomplete="off" placeholder="예: 미국 친구와 주말 브런치 약속 · 투자 미팅에서 일정 조율" value="' + esc(ui.topicDraft) + '" aria-label="새 대화 주제"><button type="button" class="btn primary" data-dlg-start-topic>대화 시작</button></div>' +
       '<div class="chips" style="margin-top:10px">' + FREE_EXAMPLES.map(function (x) { return '<button type="button" class="chip dlg-chip" data-dlg-example="' + esc(x) + '">' + esc(x) + '</button>'; }).join("") + '</div>' +
       '<div class="row" style="margin-top:12px"><button type="button" class="btn" data-dlg-starter="article">📰 오늘 기사 주제로 대화하기</button><button type="button" class="btn" data-dlg-starter="chunks">🧩 표현 덩어리로 대화하기</button></div>' +
-      '<div class="small muted" style="margin-top:8px">' + (hasKey() ? "AI가 새 상황의 상대역을 정하고 첫마디와 선택지 3개를 만들어요." : "⚙️ AI 설정에서 Gemini 키를 연결하면 쓸 수 있어요(위 ⚙️ AI 설정 열기).") + '</div>' +
+      '<div class="small muted" style="margin-top:8px">' + (aiReady() ? "AI가 새 상황의 상대역을 정하고 첫마디와 선택지 3개를 만들어요." : "⚙️ AI 설정에서 연결 방식 '말다리 서버'(추천 · 키 불필요)를 켜면 쓸 수 있어요.") + '</div>' +
     '</div></div>';
 
     var sessList = sortedSessions();
@@ -1067,7 +1223,8 @@
   }
   function errorHtml(sess) {
     var e = sess.error || { message: "" };
-    var h = '<div class="card dlg-error"><b>⚠️ ' + (e.needsKey ? "Gemini 키가 필요해요" : "응답을 받지 못했어요") + '</b>' +
+    var title = e.needsKey ? (mode() === "gemini" ? "Gemini 키가 필요해요" : "AI 연결이 필요해요") : "응답을 받지 못했어요";
+    var h = '<div class="card dlg-error"><b>⚠️ ' + title + '</b>' +
       '<div class="dlg-error-msg">' + esc(e.message) + '</div><div class="row" style="margin-top:10px">';
     if (e.needsKey) {
       h += '<button type="button" class="btn primary sm" data-dlg-ai-open>⚙️ AI 설정 열기</button>';
@@ -1080,7 +1237,7 @@
   }
   function endCardHtml(sess, scn) {
     return '<div class="card dlg-end"><h2>🎉 이 시나리오의 ' + (scn && scn.turns ? scn.turns.length : 4) + '턴을 마쳤어요</h2>' +
-      '<p class="muted" style="margin-top:0">' + (hasKey() ? "이 대화를 그대로 이어서 AI와 끝없이 계속할 수 있어요." : "⚙️ AI 설정에서 Gemini 키를 연결하면 이 대화를 그대로 이어서 계속할 수 있어요(무료).") + '</p>' +
+      '<p class="muted" style="margin-top:0">' + (aiReady() ? "이 대화를 그대로 이어서 AI와 끝없이 계속할 수 있어요." : "⚙️ AI 설정에서 연결 방식 '말다리 서버'(추천 · 키 불필요)를 켜면 이 대화를 그대로 이어서 계속할 수 있어요.") + '</p>' +
       '<div class="row">' +
         '<button type="button" class="btn primary" data-dlg-continue>✨ 이 대화 AI로 이어서 계속</button>' +
         (scn ? '<button type="button" class="btn" data-dlg-restart>🔁 처음부터 다시</button>' : '') +
@@ -1090,8 +1247,9 @@
 
   function viewChat(sess) {
     var scn = sess.scenarioId ? scenarioById(sess.scenarioId) : null;
+    var engine = sess.aiUsed ? (mode() === "gemini" ? "Gemini 무한 대화" : "말다리 서버 AI 대화") : (aiReady() ? (mode() === "gemini" ? "Gemini 연결됨" : "말다리 서버 연결됨") : "기본 분기 모드");
     var headMeta = '상대: ' + esc(sess.partnerName) + ' · ' +
-      (sess.kind === "custom" ? "자유 주제" : "시나리오 분기") + ' · ' + (sess.aiUsed ? "Gemini 무한 대화" : (hasKey() ? "Gemini 연결됨" : "기본 분기 모드")) + ' · ' + turnCount(sess) + '턴';
+      (sess.kind === "custom" ? "자유 주제" : "시나리오 대화") + ' · ' + engine + ' · ' + turnCount(sess) + '턴';
     var headActions = '<div class="row dlg-head-actions">' +
         '<button type="button" class="btn sm" data-dlg-toggle-ko aria-pressed="' + (S.showKo ? "true" : "false") + '">' + (S.showKo ? "한글 해석 숨기기" : "한글 해석 보기") + '</button>' +
         '<button type="button" class="btn sm" data-dlg-restart>대화 초기화</button>' +
@@ -1121,6 +1279,9 @@
     if (sess.switchedFrom && sess.switchedFrom.from && sess.switchedFrom.to) {
       h += '<div class="tip dlg-switch" data-dlg-switch><b>🔄 모델 자동 전환</b> ' + esc(switchReasonText(sess.switchedFrom.reason)) + ' ' + esc(sess.switchedFrom.from) + ' → ' + esc(sess.switchedFrom.to) + '(으)로 답했어요. 다음 턴부터 이 모델로 바로 연결해요.</div>';
     }
+    if (sess.offlineFallback) {
+      h += '<div class="tip dlg-offline" data-dlg-offline>🔌 말다리 서버에 닿지 않아 잠시 <b>기본 분기 대화</b>로 이어 갔어요. 다음 선택지를 고르면 다시 AI로 이어집니다.</div>';
+    }
     if (ui.busy) h += '<div class="dlg-msg dlg-partner dlg-typing"><div class="dlg-who">' + esc(sess.partnerName) + '</div><div class="dlg-bubble"><span class="dlg-dots">●●●</span> 답하는 중…</div></div>';
     if (sess.error) h += errorHtml(sess);
     if (!ui.busy && sess.ended && !sess.error) h += endCardHtml(sess, scn);
@@ -1144,6 +1305,8 @@
 
   /* ---------- view entry ---------- */
   function view(parts) {
+    /* 화면을 열 때 말다리 서버(Render) 슬립을 미리 깨워 둔다 — 4분에 한 번만 */
+    warmServer();
     if (parts && parts[1]) {
       var sess = S.sessions[parts[1]];
       if (!sess) {
@@ -1236,6 +1399,15 @@
   function onChange(e) {
     var t = e.target;
     if (!t) return false;
+    if (t.id === "dlgMode") {
+      var pickedMode = String(t.value || "server") === "gemini" ? "gemini" : "server";
+      S.mode = pickedMode;
+      ui.testResult = null; /* 연결 방식을 바꾸면 지난 연결 테스트 결과는 더 이상 유효하지 않다 */
+      saveStore();
+      toast(pickedMode === "server" ? "연결 방식: 말다리 서버 (키 불필요)" : "연결 방식: 내 Gemini 키 직접 연결");
+      refresh();
+      return true;
+    }
     if (t.id === "dlgModel") {
       var picked = String(t.value || "");
       S.model = modelOptions().indexOf(picked) >= 0 ? picked : DEFAULT_MODEL;
@@ -1284,7 +1456,7 @@
     onChange: onChange,
     onKey: onKey,
     leave: leave,
-    _state: function () { return { ui: ui, store: S, curId: curId, hasKey: hasKey, getKey: getKey }; },
+    _state: function () { return { ui: ui, store: S, curId: curId, hasKey: hasKey, getKey: getKey, mode: mode }; },
     _lastPromise: function () { return lastPromise || Promise.resolve(); },
     _normalize: normalizeReply,
     _parse: parseJsonLoose,

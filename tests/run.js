@@ -494,6 +494,10 @@ function gemBody(reply) {
 function mockGemini(ctx, responder) {
   var calls = [];
   ctx.window.fetch = function (url, opts) {
+    if (String(url).indexOf("/api/english-chat/health") !== -1) {
+      /* 말다리 서버 예열(GET health) — Gemini 직접 연결 테스트에서는 횟수에 넣지 않는다 */
+      return Promise.resolve({ ok: true, status: 200, text: function () { return Promise.resolve('{"ok":true}'); } });
+    }
     var call = { url: url, opts: opts || {}, headers: (opts && opts.headers) || {}, body: {}, prompt: "", system: "" };
     try { call.body = JSON.parse(opts.body); } catch (e) {}
     var parts = call.body.contents && call.body.contents[0] && call.body.contents[0].parts;
@@ -508,6 +512,38 @@ function mockGemini(ctx, responder) {
     return Promise.resolve({ ok: true, status: 200, text: function () { return Promise.resolve(gemBody(r)); } });
   };
   return calls;
+}
+
+/* 말다리 서버(/api/english-chat) 목 — 기본 연결 모드(키 불필요) 테스트용.
+ * health(GET 예열) 요청은 health 카운터로 따로 세고, POST 요청만 calls 에 남긴다. */
+function mockMaldari(ctx, responder) {
+  var calls = [];
+  var st = { health: 0 };
+  ctx.window.fetch = function (url, opts) {
+    url = String(url);
+    opts = opts || {};
+    if (url.indexOf("/api/english-chat/health") !== -1) {
+      st.health += 1;
+      return Promise.resolve({ ok: true, status: 200, text: function () { return Promise.resolve(JSON.stringify({ ok: true, endpoint: "english-chat", providers: ["groq", "gemini"] })); } });
+    }
+    var call = { url: url, opts: opts, headers: opts.headers || {}, body: {}, prompt: "" };
+    try { call.body = JSON.parse(opts.body); } catch (e) {}
+    call.prompt = String(call.body.prompt || "");
+    calls.push(call);
+    var r = responder ? responder(call, calls.length - 1) : { reply: gemReply("Maldari server reply") };
+    if (r && typeof r.then === "function") return r;
+    if (r && r.status !== undefined) {
+      var jerr = { ok: false, error: r.error || "서버 오류", code: r.code };
+      return Promise.resolve({ ok: r.status >= 200 && r.status < 300, status: r.status, text: function () { return Promise.resolve(JSON.stringify(jerr)); } });
+    }
+    if (r && r.network) return Promise.reject(new Error("network down"));
+    var reply = r && r.reply ? r.reply : r;
+    return Promise.resolve({
+      ok: true, status: 200,
+      text: function () { return Promise.resolve(JSON.stringify({ ok: true, reply: reply, text: JSON.stringify(reply), provider: "groq", model: "qwen/qwen3.8-27b", ms: 120 })); }
+    });
+  };
+  return { calls: calls, st: st };
 }
 
 test("dialogue data: 4 branching scenario packs are well-formed (tone branching at every turn)", function () {
@@ -588,7 +624,7 @@ test("dialogue offline: no-key hub, tone branching, 4 turns to end, save, Korean
   var d = ctx.document, w = ctx.window;
   go(ctx, "#/dialogue");
   var bar = d.querySelector(".dlg-ai-bar").textContent;
-  assert.ok(/미연결 · 기본 분기 모드/.test(bar), bar);
+  assert.ok(/🔗 말다리 서버 연결됨 · 무한 대화/.test(bar), bar);
   assert.ok(/AI 설정/.test(bar));
   assert.strictEqual(d.querySelectorAll("[data-dlg-scenario]").length, 4);
   var golf = w.DIALOGUE_SCENARIOS.filter(function (s) { return s.title === "골프 라운딩"; })[0];
@@ -656,7 +692,17 @@ test("dialogue AI: key stored only in localStorage; choice → Gemini → reply 
   go(ctx, "#/dialogue");
   var golf = w.DIALOGUE_SCENARIOS.filter(function (s) { return s.title === "골프 라운딩"; })[0];
   d.querySelector("[data-dlg-ai-toggle]").click();
+  /* 기본은 말다리 서버 모드 — 키 입력칸이 없고, 고급(내 Gemini 키)을 고르면 나타난다 */
+  var modeSel = d.getElementById("dlgMode");
+  assert.ok(modeSel, "connection mode selector in AI settings");
+  assert.strictEqual(modeSel.value, "server", "default connection mode is the maldari server (key not needed)");
+  assert.strictEqual(d.getElementById("dlgKey"), null, "no Gemini key field in server mode");
+  modeSel.value = "gemini";
+  modeSel.dispatchEvent(new w.Event("change", { bubbles: true }));
+  assert.strictEqual(w.Dialogue._state().store.mode, "gemini", "mode switch saved");
+  assert.ok(d.querySelector(".dlg-ai-body"), "AI settings panel stays open after switching mode");
   var keyInput = d.getElementById("dlgKey");
+  assert.ok(keyInput, "Gemini key field appears in the advanced mode");
   assert.strictEqual(keyInput.getAttribute("type"), "password");
   keyInput.value = "AIzaTEST-KEY-123";
   keyInput.dispatchEvent(new w.Event("input", { bubbles: true }));
@@ -730,7 +776,7 @@ test("dialogue AI: key stored only in localStorage; choice → Gemini → reply 
 });
 
 test("dialogue AI: 429 / bad JSON / network / invalid key errors keep history and retry works", function () {
-  var ctx = loadApp({ ls: { english_study_gemini_key_v1: "AIzaFAKEKEY" } });
+  var ctx = loadApp({ ls: { english_study_gemini_key_v1: "AIzaFAKEKEY", english_study_dialogue_v1: JSON.stringify({ v: 1, mode: "gemini" }) } });
   var d = ctx.document, w = ctx.window;
   var mode = "429";
   var calls = mockGemini(ctx, function () {
@@ -781,8 +827,8 @@ test("dialogue AI: 429 / bad JSON / network / invalid key errors keep history an
   });
 });
 
-test("dialogue without key: free text / custom topics / AI-continue ask for the key and never call fetch", function () {
-  var ctx = loadApp();
+test("dialogue without key (advanced Gemini mode): free text / custom topics / AI-continue ask for the key and never call fetch", function () {
+  var ctx = loadApp({ ls: { english_study_dialogue_v1: JSON.stringify({ v: 1, mode: "gemini" }) } });
   var d = ctx.document, w = ctx.window;
   var calls = mockGemini(ctx, function () { return gemReply("should not be called"); });
   go(ctx, "#/dialogue");
@@ -816,7 +862,7 @@ test("dialogue without key: free text / custom topics / AI-continue ask for the 
 });
 
 test("dialogue AI: free topic, today's article and chunk starters send the topic to Gemini", function () {
-  var ctx = loadApp({ ls: { english_study_gemini_key_v1: "AIzaKEY" } });
+  var ctx = loadApp({ ls: { english_study_gemini_key_v1: "AIzaKEY", english_study_dialogue_v1: JSON.stringify({ v: 1, mode: "gemini" }) } });
   var d = ctx.document, w = ctx.window;
   var calls = mockGemini(ctx, function (call, i) { return gemReply("Starter reply " + (i + 1)); });
   go(ctx, "#/dialogue");
@@ -859,7 +905,7 @@ test("dialogue AI: free topic, today's article and chunk starters send the topic
 });
 
 test("dialogue: finished offline branch can continue with AI using the same history", function () {
-  var ctx = loadApp();
+  var ctx = loadApp({ ls: { english_study_dialogue_v1: JSON.stringify({ v: 1, mode: "gemini" }) } });
   var d = ctx.document, w = ctx.window;
   var calls = mockGemini(ctx, function () { return gemReply("Continuing with AI — tell me about tomorrow!"); });
   go(ctx, "#/dialogue");
@@ -974,7 +1020,7 @@ test("dialogue: session list, persistence across reload, and delete", function (
 });
 
 test("dialogue AI: 연결 테스트 button pings Gemini and reports success/failure", function () {
-  var ctx = loadApp();
+  var ctx = loadApp({ ls: { english_study_dialogue_v1: JSON.stringify({ v: 1, mode: "gemini" }) } });
   var d = ctx.document, w = ctx.window;
   var calls = mockGemini(ctx, function (call, i) {
     if (i === 1) return { status: 400, text: JSON.stringify({ error: { message: "API key not valid. Please pass a valid API key." } }) };
@@ -1011,7 +1057,7 @@ test("dialogue AI: 연결 테스트 button pings Gemini and reports success/fail
 });
 
 test("dialogue AI settings regression: stale key error banner clears on key save; empty field tests with the stored key", function () {
-  var ctx = loadApp();
+  var ctx = loadApp({ ls: { english_study_dialogue_v1: JSON.stringify({ v: 1, mode: "gemini" }) } });
   var d = ctx.document, w = ctx.window;
   var calls = mockGemini(ctx, function () {
     return { ok: true, status: 200, text: JSON.stringify({ candidates: [{ content: { parts: [{ text: '{"ok":true}' }] } }] }) };
@@ -1075,7 +1121,7 @@ test("dialogue AI settings regression: stale key error banner clears on key save
 });
 
 test("dialogue AI settings: stored key with stray whitespace is cleaned on read; localStorage write failure keeps the key in memory", function () {
-  var ctx = loadApp({ ls: { english_study_gemini_key_v1: " AIzaPADDED-KEY \n" } });
+  var ctx = loadApp({ ls: { english_study_gemini_key_v1: " AIzaPADDED-KEY \n", english_study_dialogue_v1: JSON.stringify({ v: 1, mode: "gemini" }) } });
   var d = ctx.document, w = ctx.window;
   var calls = mockGemini(ctx, function () {
     return { ok: true, status: 200, text: JSON.stringify({ candidates: [{ content: { parts: [{ text: '{"ok":true}' }] } }] }) };
@@ -1090,7 +1136,7 @@ test("dialogue AI settings: stored key with stray whitespace is cleaned on read;
     assert.strictEqual(calls[0].headers["x-goog-api-key"], "AIzaPADDED-KEY");
     ctx.dom.window.close();
     /* localStorage 쓰기가 막힌 환경(프라이빗 모드·용량 초과)에서도 방금 넣은 키로 테스트가 된다 */
-    var ctx2 = loadApp();
+    var ctx2 = loadApp({ ls: { english_study_dialogue_v1: JSON.stringify({ v: 1, mode: "gemini" }) } });
     var d2 = ctx2.document, w2 = ctx2.window;
     var calls2 = mockGemini(ctx2, function () {
       return { ok: true, status: 200, text: JSON.stringify({ candidates: [{ content: { parts: [{ text: '{"ok":true}' }] } }] }) };
@@ -1146,7 +1192,7 @@ test("dialogue AI: retired model list — picker prefers the newest stable Flash
 });
 
 test("dialogue AI: model 404 → GET /v1beta/models with the key → auto-retry once with an available Flash model → saved for the next turn", function () {
-  var store = { v: 1, model: "gemini-3.1-flash", sessions: {}, order: [], saved: [] };
+  var store = { v: 1, mode: "gemini", model: "gemini-3.1-flash", sessions: {}, order: [], saved: [] };
   var ctx = loadApp({ ls: { english_study_gemini_key_v1: "AIzaDEADMODELKEY", english_study_dialogue_v1: JSON.stringify(store) } });
   var d = ctx.document, w = ctx.window;
   var listJson = JSON.stringify({ models: [
@@ -1201,7 +1247,7 @@ test("dialogue AI: model 404 → GET /v1beta/models with the key → auto-retry 
 });
 
 test("dialogue AI: 503 → instant fallback through the predefined order without a model list call → model saved and switch notice shown", function () {
-  var store = { v: 1, model: "gemini-3.8-flash", sessions: {}, order: [], saved: [] };
+  var store = { v: 1, mode: "gemini", model: "gemini-3.8-flash", sessions: {}, order: [], saved: [] };
   var ctx = loadApp({ ls: { english_study_gemini_key_v1: "AIza503KEY", english_study_dialogue_v1: JSON.stringify(store) } });
   var d = ctx.document, w = ctx.window;
   var overloaded = JSON.stringify({ error: { code: 503, status: "UNAVAILABLE", message: "The model is overloaded. Please try again later." } });
@@ -1242,7 +1288,7 @@ test("dialogue AI: 503 → instant fallback through the predefined order without
 });
 
 test("dialogue AI settings: 연결 테스트 → model 404 → lists models, switches, reports the actual model and keeps it in the dropdown", function () {
-  var store = { v: 1, model: "gemini-3.1-flash", sessions: {}, order: [], saved: [] };
+  var store = { v: 1, mode: "gemini", model: "gemini-3.1-flash", sessions: {}, order: [], saved: [] };
   var ctx = loadApp({ ls: { english_study_gemini_key_v1: "AIzaPING404", english_study_dialogue_v1: JSON.stringify(store) } });
   var d = ctx.document, w = ctx.window;
   var listJson = JSON.stringify({ models: [
@@ -1275,7 +1321,7 @@ test("dialogue AI settings: 연결 테스트 → model 404 → lists models, swi
 });
 
 test("dialogue AI: model 404 with no usable Flash model in the list surfaces a clear message and no retry loop", function () {
-  var store = { v: 1, model: "gemini-3.1-flash", sessions: {}, order: [], saved: [] };
+  var store = { v: 1, mode: "gemini", model: "gemini-3.1-flash", sessions: {}, order: [], saved: [] };
   var ctx = loadApp({ ls: { english_study_gemini_key_v1: "AIzaNOTHINGLEFT", english_study_dialogue_v1: JSON.stringify(store) } });
   var d = ctx.document, w = ctx.window;
   var calls = mockGemini(ctx, function (call) {
@@ -1295,7 +1341,7 @@ test("dialogue AI: model 404 with no usable Flash model in the list surfaces a c
 });
 
 test("dialogue AI settings: a browser that still has the retired gemini-2.5-flash saved starts on the current default model", function () {
-  var store = { v: 1, model: "gemini-2.5-flash", sessions: {}, order: [], saved: [] };
+  var store = { v: 1, mode: "gemini", model: "gemini-2.5-flash", sessions: {}, order: [], saved: [] };
   var ctx = loadApp({ ls: { english_study_dialogue_v1: JSON.stringify(store) } });
   var d = ctx.document, w = ctx.window;
   go(ctx, "#/dialogue");
@@ -1387,14 +1433,14 @@ test("dialogue AI settings: opening the panel scrolls it into view, needsKey err
   go(ctx, "#/dialogue");
   var toggle = d.querySelector("[data-dlg-ai-toggle]");
   toggle.click();
-  assert.ok(d.getElementById("dlgKey"), "AI settings panel opens on toggle");
+  assert.ok(d.querySelector(".dlg-ai-body") && d.getElementById("dlgMode"), "AI settings panel opens on toggle");
   return tick(15).then(function () {
     var last = scrolled[scrolled.length - 1];
     assert.ok(last && last.classList.contains("dlg-ai"), "panel scrolled into view on open");
     var before = scrolled.length;
     d.querySelector("[data-dlg-ai-toggle]").click();
     return tick(15).then(function () {
-      assert.ok(!d.getElementById("dlgKey"), "panel closes on second toggle");
+      assert.ok(!d.querySelector(".dlg-ai-body"), "panel closes on second toggle");
       assert.strictEqual(scrolled.length, before, "closing does not scroll");
       var re = w.DIALOGUE_SCENARIOS[0];
       d.querySelector("[data-dlg-scenario='" + re.id + "']").click();
@@ -1411,7 +1457,7 @@ test("dialogue AI settings: opening the panel scrolls it into view, needsKey err
       assert.strictEqual(err.querySelectorAll("[data-dlg-ai-toggle]").length, 0, "no duplicate AI settings button for needsKey");
       var count = scrolled.length;
       err.querySelector("[data-dlg-ai-open]").click();
-      assert.ok(d.getElementById("dlgKey"), "AI settings opens from the error card");
+      assert.ok(d.querySelector(".dlg-ai-body") && d.getElementById("dlgMode"), "AI settings opens from the error card");
       return tick(15).then(function () {
         var el = scrolled[scrolled.length - 1];
         assert.ok(scrolled.length > count && el && el.classList.contains("dlg-ai"), "error-card button scrolls panel into view");
@@ -1421,6 +1467,226 @@ test("dialogue AI settings: opening the panel scrolls it into view, needsKey err
   });
 });
 
+/* ---------------- 말다리 서버 기본 연결 (키 불필요) ---------------- */
+test("dialogue maldari server (default): no key needed; scenario pick → POST /api/english-chat → reply + 3 options and the conversation never ends", function () {
+  var ctx = loadApp();
+  var d = ctx.document, w = ctx.window;
+  var srv = mockMaldari(ctx, function (call, i) { return { reply: gemReply("Server AI reply number " + (i + 1) + ".") }; });
+  go(ctx, "#/dialogue");
+  assert.ok(/🔗 말다리 서버 연결됨 · 무한 대화/.test(d.querySelector(".dlg-ai-bar").textContent), "server connected badge");
+  assert.ok(srv.st.health >= 1, "warm-up health ping sent when the page opens");
+  assert.strictEqual(w.localStorage.getItem("english_study_gemini_key_v1"), null, "no key stored or needed");
+  var golf = w.DIALOGUE_SCENARIOS.filter(function (s) { return s.title === "골프 라운딩"; })[0];
+  d.querySelector("[data-dlg-scenario='" + golf.id + "']").click();
+  return tick(30).then(function () {
+    assert.ok(/^#\/dialogue\/s_/.test(w.location.hash), w.location.hash);
+    assert.strictEqual(srv.calls.length, 0, "opening a scenario does not call the server");
+    d.querySelector('[data-dlg-option="0"]').click();
+    assert.ok(d.querySelector(".dlg-typing"), "typing indicator while waiting");
+    return tick(5);
+  }).then(function () { return w.Dialogue._lastPromise(); }).then(function () { return tick(5); }).then(function () {
+    assert.strictEqual(srv.calls.length, 1);
+    var c = srv.calls[0];
+    assert.strictEqual(c.url, "https://maldari.onrender.com/api/english-chat");
+    assert.strictEqual(c.opts.method, "POST");
+    assert.strictEqual(c.headers["Content-Type"], "application/json");
+    assert.strictEqual(c.body.maxTokens, 2048);
+    assert.ok(c.prompt.indexOf(golf.turns[0].options[0].en) !== -1, "prompt carries the chosen line");
+    assert.ok(c.prompt.indexOf("ACTION: choose") !== -1);
+    assert.ok(c.prompt.indexOf(golf.opening.en) !== -1, "prompt carries the opening line");
+    assert.ok(d.getElementById("app").textContent.indexOf("Server AI reply number 1.") !== -1, "server reply rendered");
+    assert.strictEqual(d.querySelectorAll("[data-dlg-option]").length, 3, "fresh options from the server");
+    assert.ok(d.getElementById("app").textContent.indexOf("AI casual option") !== -1);
+    assert.ok(!d.querySelector(".dlg-typing"), "typing indicator cleared");
+    /* 4개 턴을 넘겨도 끝나지 않는 무한 대화 — 매 선택이 서버로 */
+    var chain = Promise.resolve();
+    for (var k = 0; k < 4; k++) {
+      chain = chain.then(function () { d.querySelector('[data-dlg-option="1"]').click(); return tick(5); })
+        .then(function () { return w.Dialogue._lastPromise(); }).then(function () { return tick(5); });
+    }
+    return chain;
+  }).then(function () {
+    assert.strictEqual(srv.calls.length, 5, "every pick goes to the server");
+    assert.ok(!d.querySelector(".dlg-end"), "no end card — infinite AI conversation");
+    assert.strictEqual(d.querySelectorAll("[data-dlg-option]").length, 3);
+    assert.ok(d.getElementById("app").textContent.indexOf("Server AI reply number 5.") !== -1);
+    var st = JSON.parse(w.localStorage.getItem("english_study_dialogue_v1"));
+    var sess = st.sessions[w.location.hash.split("/")[2]];
+    assert.strictEqual(sess.aiUsed, true);
+    assert.strictEqual(sess.ended, false);
+    assert.strictEqual(st.mode, "server", "server mode is the stored default");
+    ctx.dom.window.close();
+  });
+});
+
+test("dialogue maldari server: free text (내 말로 답하기) with correction and free-topic start work with no key", function () {
+  var ctx = loadApp();
+  var d = ctx.document, w = ctx.window;
+  var srv = mockMaldari(ctx, function (call, i) {
+    if (i === 1) return { reply: gemReply("Nice try — here is a cleaner version.", { correction: { rewrite: "I'm going to the beach tomorrow.", note: "be 동사 뒤에는 going을 써요." } }) };
+    return { reply: gemReply("Great topic — let's talk about brunch.") };
+  });
+  go(ctx, "#/dialogue");
+  var topic = d.getElementById("dlgTopic");
+  topic.value = "미국 친구와 주말 브런치 약속";
+  topic.dispatchEvent(new w.Event("input", { bubbles: true }));
+  d.querySelector("[data-dlg-start-topic]").click();
+  return tick(30).then(function () {
+    assert.ok(/^#\/dialogue\/s_/.test(w.location.hash), "custom session opened without a key");
+    return w.Dialogue._lastPromise();
+  }).then(function () { return tick(5); }).then(function () {
+    assert.strictEqual(srv.calls.length, 1);
+    assert.ok(srv.calls[0].prompt.indexOf("미국 친구와 주말 브런치 약속") !== -1);
+    assert.ok(srv.calls[0].prompt.indexOf("ACTION: start") !== -1);
+    assert.ok(d.getElementById("app").textContent.indexOf("Great topic") !== -1);
+    assert.ok(/Emily \(colleague\)/.test(d.getElementById("app").textContent), "partner name from the server reply");
+    var st = JSON.parse(w.localStorage.getItem("english_study_dialogue_v1"));
+    assert.strictEqual(st.sessions[w.location.hash.split("/")[2]].kind, "custom");
+    var free = d.getElementById("dlgFree");
+    free.value = "I am go to beach tomorrow";
+    free.dispatchEvent(new w.Event("input", { bubbles: true }));
+    d.querySelector("[data-dlg-send]").click();
+    return tick(5);
+  }).then(function () { return w.Dialogue._lastPromise(); }).then(function () { return tick(5); }).then(function () {
+    assert.strictEqual(srv.calls.length, 2);
+    assert.ok(srv.calls[1].prompt.indexOf("ACTION: say") !== -1);
+    assert.ok(srv.calls[1].prompt.indexOf("I am go to beach tomorrow") !== -1);
+    var fix = d.querySelector(".dlg-fix");
+    assert.ok(fix && fix.textContent.indexOf("I'm going to the beach tomorrow.") !== -1, fix && fix.textContent);
+    assert.ok(fix.textContent.indexOf("be 동사") !== -1);
+    assert.ok(d.getElementById("app").textContent.indexOf("Nice try") !== -1);
+    assert.strictEqual(d.querySelectorAll("[data-dlg-option]").length, 3);
+    ctx.dom.window.close();
+  });
+});
+
+test("dialogue maldari server: one automatic retry after a 502 hiccup; 429 is not retried and the retry button works", function () {
+  var ctx = loadApp();
+  var d = ctx.document, w = ctx.window;
+  var mode2 = "flaky";
+  var pickedEn = "";
+  var srv = mockMaldari(ctx, function (call, i) {
+    if (mode2 === "flaky" && i === 0) return { status: 502, error: "AI 응답을 받지 못했어요. 잠시 후 다시 시도해 주세요.", code: "upstream" };
+    if (mode2 === "limit") return { status: 429, error: "요청이 너무 많아요. 잠시 후 다시 시도해 주세요." };
+    return { reply: gemReply("Recovered from server hiccup.") };
+  });
+  go(ctx, "#/dialogue");
+  var golf = w.DIALOGUE_SCENARIOS.filter(function (s) { return s.title === "골프 라운딩"; })[0];
+  d.querySelector("[data-dlg-scenario='" + golf.id + "']").click();
+  return tick(30).then(function () {
+    d.querySelector('[data-dlg-option="0"]').click();
+    return tick(600); /* 재시도는 400ms 뒤 */
+  }).then(function () { return w.Dialogue._lastPromise(); }).then(function () { return tick(5); }).then(function () {
+    assert.strictEqual(srv.calls.length, 2, "502 → automatic retry once");
+    assert.ok(d.getElementById("app").textContent.indexOf("Recovered from server hiccup.") !== -1);
+    assert.ok(!d.querySelector(".dlg-error"));
+    mode2 = "limit";
+    pickedEn = d.querySelector('[data-dlg-option="1"] .dlg-opt-en').textContent;
+    d.querySelector('[data-dlg-option="1"]').click();
+    return tick(20);
+  }).then(function () { return w.Dialogue._lastPromise(); }).then(function () { return tick(500); }).then(function () {
+    assert.strictEqual(srv.calls.length, 3, "429 is not retried");
+    var err = d.querySelector(".dlg-error");
+    assert.ok(err && /요청이 너무 많아/.test(err.textContent), err && err.textContent);
+    assert.ok(pickedEn && d.getElementById("app").textContent.indexOf(pickedEn) !== -1, "user line kept after error");
+    assert.ok(d.querySelector("[data-dlg-retry]"), "retry button");
+    var st = JSON.parse(w.localStorage.getItem("english_study_dialogue_v1"));
+    assert.strictEqual(st.sessions[w.location.hash.split("/")[2]].lastAction, "choose", "lastAction kept for retry");
+    mode2 = "ok";
+    d.querySelector("[data-dlg-retry]").click();
+    return tick(5);
+  }).then(function () { return w.Dialogue._lastPromise(); }).then(function () { return tick(5); }).then(function () {
+    assert.ok(!d.querySelector(".dlg-error"));
+    assert.ok(d.getElementById("app").textContent.indexOf("Recovered from server hiccup.") !== -1);
+    assert.strictEqual(srv.calls.length, 4);
+    ctx.dom.window.close();
+  });
+});
+
+test("dialogue maldari server offline fallback: network failure on a scenario pick continues with the branching reply; next turn resumes AI", function () {
+  var ctx = loadApp();
+  var d = ctx.document, w = ctx.window;
+  var down = true;
+  var srv = mockMaldari(ctx, function () { return down ? { network: true } : { reply: gemReply("Back online — AI reply.") }; });
+  go(ctx, "#/dialogue");
+  var golf = w.DIALOGUE_SCENARIOS.filter(function (s) { return s.title === "골프 라운딩"; })[0];
+  d.querySelector("[data-dlg-scenario='" + golf.id + "']").click();
+  return tick(30).then(function () {
+    d.querySelector('[data-dlg-option="1"]').click();
+    return tick(10);
+  }).then(function () { return w.Dialogue._lastPromise(); }).then(function () { return tick(5); }).then(function () {
+    assert.strictEqual(srv.calls.length, 2, "one retry before giving up");
+    assert.ok(d.getElementById("app").textContent.indexOf(golf.replies[0].native.en) !== -1, "offline branch reply shown");
+    assert.ok(d.querySelector("[data-dlg-offline]"), "offline fallback notice");
+    assert.ok(!d.querySelector(".dlg-error"), "no error card when the offline branch took over");
+    var st = JSON.parse(w.localStorage.getItem("english_study_dialogue_v1"));
+    var sess = st.sessions[w.location.hash.split("/")[2]];
+    assert.strictEqual(sess.turn, 1);
+    assert.strictEqual(sess.ended, false);
+    assert.strictEqual(sess.offlineFallback, true);
+    assert.strictEqual(d.querySelectorAll("[data-dlg-option]").length, 3);
+    down = false;
+    d.querySelector('[data-dlg-option="0"]').click();
+    return tick(5);
+  }).then(function () { return w.Dialogue._lastPromise(); }).then(function () { return tick(5); }).then(function () {
+    assert.ok(d.getElementById("app").textContent.indexOf("Back online — AI reply.") !== -1, "AI resumes on the next pick");
+    assert.ok(!d.querySelector("[data-dlg-offline]"), "notice cleared after the AI reply");
+    assert.strictEqual(srv.calls.length, 3);
+    ctx.dom.window.close();
+  });
+});
+
+test("dialogue AI settings: server-mode connection test pings /api/english-chat/health and reports success; mode switch persists", function () {
+  var ctx = loadApp();
+  var d = ctx.document, w = ctx.window;
+  var srv = mockMaldari(ctx, function () { return { reply: gemReply("no chat call expected") }; });
+  go(ctx, "#/dialogue");
+  d.querySelector("[data-dlg-ai-toggle]").click();
+  d.querySelector("[data-dlg-test]").click();
+  return tick(5).then(function () { return w.Dialogue._lastPromise(); }).then(function () { return tick(5); }).then(function () {
+    assert.strictEqual(srv.calls.length, 0, "no chat call for the connection test");
+    var res = d.querySelector(".dlg-test");
+    assert.ok(res && res.classList.contains("ok") && /연결 성공! 말다리 서버/.test(res.textContent), res && res.textContent);
+    assert.ok(/Groq 우선/.test(res.textContent), res.textContent);
+    assert.ok(/🔗 말다리 서버 연결됨 · 무한 대화/.test(d.querySelector(".dlg-ai-bar").textContent));
+    var sel = d.getElementById("dlgMode");
+    sel.value = "gemini";
+    sel.dispatchEvent(new w.Event("change", { bubbles: true }));
+    assert.strictEqual(w.Dialogue._state().store.mode, "gemini");
+    assert.ok(d.getElementById("dlgKey"), "key field visible in the advanced Gemini mode");
+    assert.ok(/미연결 · 기본 분기 모드/.test(d.querySelector(".dlg-ai-bar").textContent), "no key → unconnected badge in Gemini mode");
+    var sel2 = d.getElementById("dlgMode");
+    sel2.value = "server";
+    sel2.dispatchEvent(new w.Event("change", { bubbles: true }));
+    assert.strictEqual(w.Dialogue._state().store.mode, "server");
+    assert.strictEqual(d.getElementById("dlgKey"), null, "key field hidden again in server mode");
+    assert.ok(/🔗 말다리 서버 연결됨 · 무한 대화/.test(d.querySelector(".dlg-ai-bar").textContent));
+    var saved = JSON.parse(w.localStorage.getItem("english_study_dialogue_v1"));
+    assert.strictEqual(saved.mode, "server");
+    ctx.dom.window.close();
+  });
+});
+
+test("dialogue: a browser that already has a Gemini key saved still defaults to the maldari server (no key needed)", function () {
+  var ctx = loadApp({ ls: { english_study_gemini_key_v1: "AIzaOLDKEY" } });
+  var d = ctx.document, w = ctx.window;
+  var srv = mockMaldari(ctx, function () { return { reply: gemReply("Server default reply.") }; });
+  go(ctx, "#/dialogue");
+  assert.strictEqual(w.Dialogue._state().store.mode, "server", "a legacy saved key alone does not force Gemini mode");
+  assert.ok(/🔗 말다리 서버 연결됨 · 무한 대화/.test(d.querySelector(".dlg-ai-bar").textContent));
+  var golf = w.DIALOGUE_SCENARIOS[0];
+  d.querySelector("[data-dlg-scenario='" + golf.id + "']").click();
+  return tick(30).then(function () { d.querySelector('[data-dlg-option="0"]').click(); return tick(5); })
+    .then(function () { return w.Dialogue._lastPromise(); }).then(function () { return tick(5); }).then(function () {
+      assert.strictEqual(srv.calls.length, 1, "request went to the maldari server, not Gemini");
+      assert.ok(srv.calls[0].url.indexOf("maldari.onrender.com/api/english-chat") !== -1);
+      assert.ok(d.getElementById("app").textContent.indexOf("Server default reply.") !== -1);
+      assert.strictEqual(w.localStorage.getItem("english_study_gemini_key_v1"), "AIzaOLDKEY", "saved key left untouched");
+      ctx.dom.window.close();
+    });
+});
+
+/* ---------------- misc ---------------- */
 test("dialogue files: no hardcoded API keys or personal data", function () {
   ["data/dialogue.js", "js/dialogue.js"].forEach(function (rel) {
     var src = fs.readFileSync(path.join(ROOT, rel), "utf8");
