@@ -732,6 +732,7 @@ test("dialogue AI: key stored only in localStorage; choice → Gemini → reply 
     assert.ok(c.prompt.indexOf("casual") !== -1);
     assert.ok(c.prompt.indexOf(golf.opening.en) !== -1, "prompt carries the opening line");
     assert.ok(c.system.indexOf('"options"') !== -1 && c.system.indexOf("JSON") !== -1, "system prompt asks for JSON");
+    assert.ok(/QUESTION RULE:[\s\S]*directly ANSWER that question/.test(c.system), "system prompt makes options answer the partner's question instead of bouncing it back");
     assert.ok(d.getElementById("app").textContent.indexOf("AI reply number 1") !== -1, "AI partner reply rendered");
     assert.strictEqual(d.querySelectorAll("[data-dlg-option]").length, 3);
     assert.ok(d.getElementById("app").textContent.indexOf("AI casual option") !== -1, "fresh AI options rendered");
@@ -1684,6 +1685,57 @@ test("dialogue: a browser that already has a Gemini key saved still defaults to 
       assert.strictEqual(w.localStorage.getItem("english_study_gemini_key_v1"), "AIzaOLDKEY", "saved key left untouched");
       ctx.dom.window.close();
     });
+});
+
+/* ---------------- 대화방 다크그린 카드 리디자인 ---------------- */
+test("dialogue redesign: dark-green hero card (뜻 보기 hidden by default), collapsed history, tip toggle, question-answering option rule", function () {
+  var ctx = loadApp();
+  var d = ctx.document, w = ctx.window;
+  go(ctx, "#/dialogue");
+  var golf = w.DIALOGUE_SCENARIOS.filter(function (s) { return s.title === "골프 라운딩"; })[0];
+  d.querySelector('[data-dlg-scenario="' + golf.id + '"]').click();
+  return tick(30).then(function () {
+    var hero = d.querySelector(".dlg-hero[data-dlg-hero]");
+    assert.ok(hero, "hero card for the partner's latest line");
+    assert.ok(d.querySelector(".dlg-chat-page"), "chat room uses the redesigned page");
+    assert.ok(hero.querySelector(".dlg-hero-who").textContent.indexOf("Chris (Playing Partner)") !== -1, "partner name with role on the card");
+    assert.strictEqual(hero.querySelector(".dlg-hero-scn").textContent, "골프 라운딩", "scenario name on the card");
+    assert.ok(hero.querySelector(".dlg-hero-quote").textContent.indexOf(golf.opening.en) !== -1, "opening line in the card");
+    var ko = hero.querySelector(".dlg-hero-ko");
+    assert.ok(ko && ko.hidden === true, "Korean meaning is hidden by default");
+    assert.strictEqual(hero.querySelector("[data-dlg-ko-toggle]").textContent, "뜻 보기");
+    assert.ok(hero.querySelector(".dlg-hero-btn[data-speak]"), "듣기 button speaks the line");
+    hero.querySelector("[data-dlg-ko-toggle]").click();
+    assert.strictEqual(d.querySelector(".dlg-hero-ko").hidden, false, "뜻 보기 reveals the Korean meaning");
+    assert.strictEqual(d.querySelector("[data-dlg-ko-toggle]").textContent, "뜻 숨기기");
+    assert.strictEqual(d.querySelectorAll(".dlg-msg").length, 1, "뜻 보기 did not pick an option");
+    /* 선택지 진행: 톤 배지 순서·카드 구조 */
+    var opts = d.querySelectorAll(".dlg-opt");
+    assert.strictEqual(opts.length, 3);
+    assert.ok(/말다리 선택지/.test(d.querySelector(".dlg-options-head").textContent), "options heading text");
+    assert.ok(opts[1].classList.contains("t-native"), "native option card carries its tone class");
+    var tip = d.querySelector(".dlg-opt-tip");
+    assert.ok(tip && tip.hidden === true, "tip starts collapsed so cards stay clean");
+    d.querySelector("[data-dlg-tip]").click();
+    assert.strictEqual(d.querySelector(".dlg-opt-tip").hidden, false, "💡 opens the tip");
+    assert.strictEqual(d.querySelectorAll(".dlg-msg").length, 1, "tip button did not pick an option");
+    /* 선택 → 히어로 카드가 새 상대 대사로 바뀌고, 이전 줄은 '지난 대화'로 접힘 */
+    d.querySelector('[data-dlg-option="0"]').click();
+    var toggle = d.querySelector("[data-dlg-hist-toggle]");
+    assert.ok(toggle && /지난 대화/.test(toggle.textContent), "history toggle appears after a turn");
+    var hist = d.querySelector("[data-dlg-history]");
+    assert.ok(hist && hist.hidden === true, "history collapsed by default");
+    assert.strictEqual(hist.querySelectorAll(".dlg-msg").length, 2, "opening + my line kept in history");
+    toggle.click();
+    assert.strictEqual(d.querySelector("[data-dlg-history]").hidden, false, "history expands on tap");
+    assert.ok(d.querySelector(".dlg-hero-quote").textContent.indexOf(golf.replies[0].casual.en) !== -1, "new partner reply lands in the hero card");
+    assert.strictEqual(d.querySelector(".dlg-hero-ko").hidden, true, "each new partner line starts with its meaning hidden");
+    /* 진행 중인 서버·Gemini 프롬프트에도 '질문엔 답하기' 규칙이 실린다 */
+    var sess = w.Dialogue._state().store.sessions[w.location.hash.split("/")[2]];
+    var prompt = w.Dialogue._buildPrompt(sess, "choose");
+    assert.ok(/OPTION RULE:[\s\S]*directly answering that question/.test(prompt), "prompt forbids bouncing the partner's question back");
+    ctx.dom.window.close();
+  });
 });
 
 /* ---------------- misc ---------------- */

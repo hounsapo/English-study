@@ -58,13 +58,14 @@
     "- formal = business-formal, full sentences, no slang.",
     "IMPORTANT: Your reply must directly acknowledge the specific content and tone of the learner's latest line. Never answer generically.",
     "Provide exactly 3 next-turn options written as what the LEARNER would say next (first person), one per tone: casual, native, formal. Each option must be a new line that advances the conversation; include en, ko (natural Korean translation) and tip (one short Korean sentence about a useful expression or nuance).",
+    "QUESTION RULE: If the partner's latest line asks the learner a question, all 3 options must directly ANSWER that question in the learner's own voice as statements or opinions (first person). Never bounce the partner's question back with another question (e.g. partner asks 'How are you seeing the cap rates evolving in the CBD versus the GBD?' → an option like 'So, are the cap rates staying low or starting to creep up?' is WRONG). After answering, at most one short follow-up question is allowed.",
     "When ACTION is say, also correct the learner's typed line: correction = { rewrite: a natural English version that keeps their meaning, note: short Korean explanation of what changed (or praise if already natural) }. Otherwise correction is null.",
     "Reply with ONLY valid JSON, no markdown, no extra text, in exactly this shape:",
     '{"partnerName":"Alex","partner":{"en":"...","ko":"..."},"options":[{"tone":"casual","en":"...","ko":"...","tip":"..."},{"tone":"native","en":"...","ko":"...","tip":"..."},{"tone":"formal","en":"...","ko":"...","tip":"..."}],"correction":null}'
   ].join("\n");
 
   var B = null; /* bridge from app.js: { getMem, rerender } */
-  var ui = { aiOpen: false, busy: false, testing: false, testResult: null, notice: null, topicDraft: "", freeDraft: {} };
+  var ui = { aiOpen: false, busy: false, testing: false, testResult: null, notice: null, topicDraft: "", freeDraft: {}, heroKo: {}, tipOpen: {}, histOpen: false };
   var curId = null;
   var renderedId = null;
   var lastPromise = null;
@@ -103,11 +104,12 @@
     if (root.location.hash === hash) refresh();
     else root.location.hash = hash;
   }
+  /* 새 상대 대사가 도착하면 그 대사 카드가 보이도록 스크롤한다(아래 선택지 카드까지 이어서 보이게). */
   function scrollBottom() {
     root.setTimeout(function () {
       try {
-        var el = document.getElementById("dlgEnd");
-        if (el && el.scrollIntoView) el.scrollIntoView({ block: "end" });
+        var el = document.querySelector(".dlg-chat [data-dlg-hero], .dlg-chat .dlg-typing, #dlgEnd");
+        if (el && el.scrollIntoView) el.scrollIntoView({ block: "start" });
       } catch (e) {}
     }, 0);
   }
@@ -634,6 +636,7 @@
     lines.push("SCENARIO TITLE: " + (sess.title || "Free conversation"));
     if (scn && scn.desc) lines.push("SITUATION: " + scn.desc);
     if (sess.topic) lines.push("TOPIC (from the learner): " + sess.topic);
+    lines.push("OPTION RULE: When the partner asks a question, the 3 options must be the LEARNER directly answering that question (statements/opinions in first person) — do not turn the partner's question into a question back. Answering first and then adding at most one short follow-up question is fine.");
     var role = (sess.partnerName && sess.partnerName !== "AI 파트너") ? sess.partnerName : (scn ? scn.partner : "an appropriate partner for the topic — make one up and set partnerName");
     lines.push("PARTNER ROLE: " + role);
     lines.push("");
@@ -772,6 +775,7 @@
     sess.offlineFallback = false;
     sess.messages.push({ role: "user", tone: opt.tone, en: opt.en, ko: opt.ko || "", tip: opt.tip || "", optionId: opt.id || null });
     sess.options = [];
+    ui.tipOpen = {};
     sess.updatedAt = nowIso();
     if (ready) {
       sess.lastAction = "choose";
@@ -939,6 +943,7 @@
   function resetSession(sess) {
     sess.messages = []; sess.options = []; sess.turn = 0; sess.ended = false; sess.aiUsed = false;
     sess.error = null; sess.lastAction = null; sess.offlineFallback = false; ui.freeDraft[sess.id] = "";
+    ui.heroKo = {}; ui.tipOpen = {}; ui.histOpen = false;
   }
   function handleRestart() {
     var sess = curSession();
@@ -1176,49 +1181,96 @@
       ' aria-pressed="' + (on ? "true" : "false") + '" title="' + (on ? "복습장에서 빼기" : "복습장에 저장") + '" aria-label="' + esc(label || "표현") + ' 복습장">' +
       '📌 ' + (on ? "저장됨" : "저장") + '</button>';
   }
-  function messageHtml(sess, m) {
+  /* 상대 이름 — 시나리오는 역할이 붙은 이름("Chris (Playing Partner)"), 자유 주제는 AI가 정한 이름 */
+  function partnerLabel(sess, scn) {
+    if (scn && scn.partner) return scn.partner;
+    return sess.partnerName || "AI 파트너";
+  }
+  /* 교정 배너 — 내 말로 답하기에 대한 피드백 */
+  function fixHtml(m) {
+    if (m.correction) {
+      return '<div class="dlg-fix"><div class="dlg-fix-head">✍️ 더 자연스럽게</div>' +
+        '<div class="dlg-fix-en">' + esc(m.correction.rewrite) + '<button type="button" class="speak-btn" data-speak="' + esc(m.correction.rewrite) + '" title="듣기" aria-label="교정 문장 듣기">🔊</button></div>' +
+        (m.correction.note ? '<div class="dlg-fix-note">' + esc(m.correction.note) + '</div>' : '') + '</div>';
+    }
+    return '<div class="dlg-fix ok"><b>👍 이미 자연스러워요!</b></div>';
+  }
+  /* 지난 대화(접힘) · 방금 고른 내 말 — 작은 말풍선 한 줄 */
+  function histMsgHtml(sess, m, skipFix) {
     if (m.role === "partner") {
       var msgSaveId = "msg:" + hashStr(m.en);
-      return '<div class="dlg-msg dlg-partner">' +
+      return '<div class="dlg-msg dlg-partner dlg-mini">' +
         '<div class="dlg-who">' + esc(sess.partnerName) + '</div>' +
         '<div class="dlg-bubble">' +
-          '<div class="dlg-en">' + esc(m.en) + '<button type="button" class="speak-btn" data-speak="' + esc(m.en) + '" title="듣기" aria-label="파트너 대사 듣기">🔊</button>' +
-          saveBtnHtml(msgSaveId, { tone: "", en: m.en, ko: m.ko || "", tip: "", source: sess.title }, "상대 대사") + '</div>' +
+          '<div class="dlg-en">' + esc(m.en) +
+            '<button type="button" class="speak-btn" data-speak="' + esc(m.en) + '" title="듣기" aria-label="파트너 대사 듣기">🔊</button>' +
+            saveBtnHtml(msgSaveId, { tone: "", en: m.en, ko: m.ko || "", tip: "", source: sess.title }, "상대 대사") +
+          '</div>' +
           (S.showKo && m.ko ? '<div class="dlg-ko">' + esc(m.ko) + '</div>' : '') +
         '</div></div>';
     }
     var label = TONE_LABEL[m.tone] || "내 말";
     var cls = TONES.indexOf(m.tone) >= 0 ? m.tone : "free";
     var optSaveId = m.optionId || ("opt:" + hashStr(m.en + "|" + m.tone));
-    var h = '<div class="dlg-msg dlg-user">' +
+    var h = '<div class="dlg-msg dlg-user dlg-mini">' +
       '<div class="dlg-who">나 · <span class="dlg-tone t-' + esc(cls) + '">' + esc(label) + '</span></div>' +
       '<div class="dlg-bubble">' +
-        '<div class="dlg-en">' + esc(m.en) + '<button type="button" class="speak-btn" data-speak="' + esc(m.en) + '" title="듣기" aria-label="내 대사 듣기">🔊</button>' +
-        (m.tone !== "free" ? saveBtnHtml(optSaveId, { tone: m.tone, en: m.en, ko: m.ko || "", tip: m.tip || "", source: sess.title }, "내 선택지") : "") + '</div>' +
+        '<div class="dlg-en">' + esc(m.en) +
+          '<button type="button" class="speak-btn" data-speak="' + esc(m.en) + '" title="듣기" aria-label="내 대사 듣기">🔊</button>' +
+          (m.tone !== "free" ? saveBtnHtml(optSaveId, { tone: m.tone, en: m.en, ko: m.ko || "", tip: m.tip || "", source: sess.title }, "내 선택지") : "") +
+        '</div>' +
         (S.showKo && m.ko ? '<div class="dlg-ko">' + esc(m.ko) + '</div>' : '') +
       '</div>';
-    if (m.evaluated) {
-      if (m.correction) {
-        h += '<div class="dlg-fix"><div class="dlg-fix-head">✍️ 더 자연스럽게</div>' +
-          '<div class="dlg-fix-en">' + esc(m.correction.rewrite) + '<button type="button" class="speak-btn" data-speak="' + esc(m.correction.rewrite) + '" title="듣기" aria-label="교정 문장 듣기">🔊</button></div>' +
-          (m.correction.note ? '<div class="dlg-fix-note">' + esc(m.correction.note) + '</div>' : '') + '</div>';
-      } else {
-        h += '<div class="dlg-fix ok"><b>👍 이미 자연스러워요!</b></div>';
-      }
-    }
+    if (m.evaluated && !skipFix) h += fixHtml(m);
     return h + '</div>';
+  }
+  /* 지금 상대의 대사 — 깊은 포레스트 그린 카드 (듣기 · 뜻 보기[기본 숨김] · 📌 저장) */
+  function heroHtml(sess, m, idx, scn) {
+    var key = String(idx);
+    var koOpen = !!ui.heroKo[key];
+    var koHtml = "";
+    if (m.ko && (S.showKo || koOpen)) koHtml = '<div class="dlg-ko dlg-hero-ko"' + (koOpen ? "" : " hidden") + '>' + esc(m.ko) + '</div>';
+    var saveId = "msg:" + hashStr(m.en);
+    return '<div class="dlg-msg dlg-partner dlg-hero" data-dlg-hero="' + idx + '">' +
+      '<div class="dlg-hero-top">' +
+        '<span class="dlg-hero-who"><span class="dlg-hero-dot" aria-hidden="true"></span>' + esc(partnerLabel(sess, scn)) + '</span>' +
+        '<span class="dlg-hero-scn">' + esc(sess.title || "") + '</span>' +
+      '</div>' +
+      '<div class="dlg-hero-quote">' + esc(m.en) + '</div>' +
+      koHtml +
+      '<div class="dlg-hero-actions">' +
+        '<button type="button" class="dlg-hero-btn" data-speak="' + esc(m.en) + '" aria-label="파트너 대사 듣기">듣기</button>' +
+        (m.ko ? '<button type="button" class="dlg-hero-btn' + (koOpen ? " on" : "") + '" data-dlg-ko-toggle="' + esc(key) + '" aria-expanded="' + (koOpen ? "true" : "false") + '">' + (koOpen ? "뜻 숨기기" : "뜻 보기") + '</button>' : "") +
+        saveBtnHtml(saveId, { tone: "", en: m.en, ko: m.ko || "", tip: "", source: sess.title }, "상대 대사") +
+      '</div>' +
+    '</div>';
+  }
+  function typingHtml(sess, scn) {
+    return '<div class="dlg-msg dlg-partner dlg-hero dlg-hero-typing dlg-typing">' +
+      '<div class="dlg-hero-top">' +
+        '<span class="dlg-hero-who"><span class="dlg-hero-dot" aria-hidden="true"></span>' + esc(partnerLabel(sess, scn)) + '</span>' +
+        '<span class="dlg-hero-scn">' + esc(sess.title || "") + '</span>' +
+      '</div>' +
+      '<div class="dlg-hero-typing-line"><span class="dlg-dots">●●●</span> 답하는 중…</div>' +
+    '</div>';
   }
   function optionHtml(o, i) {
     var tone = TONES.indexOf(o.tone) >= 0 ? o.tone : (TONES[i] || "casual");
     var id = o.id || ("opt:" + hashStr(o.en + "|" + tone));
+    var tipKey = "tip:" + id;
+    var tipOpen = !!ui.tipOpen[tipKey];
     return '<div class="dlg-opt t-' + tone + '" data-dlg-option="' + i + '" role="button" tabindex="0">' +
-      '<div class="dlg-opt-top"><span class="dlg-tone t-' + tone + '">' + esc(TONE_LABEL[tone]) + '</span>' +
-      '<span class="dlg-opt-en">' + esc(o.en) + '</span>' +
-      '<button type="button" class="speak-btn" data-speak="' + esc(o.en) + '" title="듣기" aria-label="선택지 듣기">🔊</button>' +
-      saveBtnHtml(id, { tone: tone, en: o.en, ko: o.ko || "", tip: o.tip || "", source: curSession() ? curSession().title : "" }, "선택지") +
+      '<div class="dlg-opt-top">' +
+        '<span class="dlg-tone t-' + tone + '">' + esc(TONE_LABEL[tone]) + '</span>' +
+        '<span class="dlg-opt-tools">' +
+          '<button type="button" class="speak-btn" data-speak="' + esc(o.en) + '" title="듣기" aria-label="선택지 듣기">🔊</button>' +
+          (o.tip ? '<button type="button" class="dlg-tip-btn' + (tipOpen ? " on" : "") + '" data-dlg-tip="' + esc(tipKey) + '" aria-expanded="' + (tipOpen ? "true" : "false") + '" title="표현 팁 보기" aria-label="표현 팁">💡</button>' : "") +
+          saveBtnHtml(id, { tone: tone, en: o.en, ko: o.ko || "", tip: o.tip || "", source: curSession() ? curSession().title : "" }, "선택지") +
+        '</span>' +
       '</div>' +
+      '<div class="dlg-opt-en">' + esc(o.en) + '</div>' +
       (S.showKo && o.ko ? '<div class="dlg-opt-ko">' + esc(o.ko) + '</div>' : '') +
-      (o.tip ? '<div class="dlg-opt-tip">💡 ' + esc(o.tip) + '</div>' : '') +
+      (o.tip ? '<div class="dlg-opt-tip"' + (tipOpen ? "" : " hidden") + '>💡 ' + esc(o.tip) + '</div>' : '') +
     '</div>';
   }
   function errorHtml(sess) {
@@ -1251,11 +1303,20 @@
     var headMeta = '상대: ' + esc(sess.partnerName) + ' · ' +
       (sess.kind === "custom" ? "자유 주제" : "시나리오 대화") + ' · ' + engine + ' · ' + turnCount(sess) + '턴';
     var headActions = '<div class="row dlg-head-actions">' +
-        '<button type="button" class="btn sm" data-dlg-toggle-ko aria-pressed="' + (S.showKo ? "true" : "false") + '">' + (S.showKo ? "한글 해석 숨기기" : "한글 해석 보기") + '</button>' +
-        '<button type="button" class="btn sm" data-dlg-restart>대화 초기화</button>' +
-        '<button type="button" class="btn sm danger" data-dlg-del="' + esc(sess.id) + '">대화 삭제</button>' +
-        '<a class="btn sm" href="#/dialogue">대화방 목록</a>' +
+        '<button type="button" class="btn sm dlg-mini-btn" data-dlg-toggle-ko aria-pressed="' + (S.showKo ? "true" : "false") + '">' + (S.showKo ? "한글 해석 숨기기" : "한글 해석 보기") + '</button>' +
+        '<button type="button" class="btn sm dlg-mini-btn" data-dlg-restart>대화 초기화</button>' +
+        '<button type="button" class="btn sm dlg-mini-btn danger" data-dlg-del="' + esc(sess.id) + '">대화 삭제</button>' +
+        '<a class="btn sm dlg-mini-btn" href="#/dialogue">대화방 목록</a>' +
       '</div>';
+
+    /* 마지막 상대 대사 = 다크그린 대사 카드, 그 앞 = '지난 대화'(접힘), 그 뒤 = 방금 고른 내 말 */
+    var msgs = sess.messages || [];
+    var heroIdx = -1, i;
+    for (i = msgs.length - 1; i >= 0; i--) if (msgs[i].role === "partner") { heroIdx = i; break; }
+    var oldMsgs = heroIdx > 0 ? msgs.slice(0, heroIdx) : [];
+    var afterMsgs = heroIdx >= 0 ? msgs.slice(heroIdx + 1) : msgs.slice();
+    var evalMsg = (heroIdx > 0 && msgs[heroIdx - 1].role === "user" && msgs[heroIdx - 1].evaluated) ? msgs[heroIdx - 1] : null;
+
     var h = '<div class="dlg-page dlg-chat-page">';
     h += '<div class="breadcrumb"><a href="#/dialogue">대화 연습</a> › ' + esc(sess.title) + '</div>';
     if (scn && scn.image) {
@@ -1272,24 +1333,37 @@
     } else {
       h += '<div class="dlg-head"><div><h1 class="dlg-title">' + esc(sess.title) + '</h1><div class="small muted">' + headMeta + '</div></div>' + headActions + '</div>';
     }
-    h += aiSettingsHtml();
     h += '<div class="dlg-chat">';
-    h += '<div class="dlg-meta small muted">' + (scn ? (esc(scn.emoji || "") + " " + esc(scn.desc || "")) : esc(sess.topic || sess.desc || "")) + '</div>';
-    (sess.messages || []).forEach(function (m) { h += messageHtml(sess, m); });
+    if (!(scn && scn.image)) {
+      var metaText = scn ? (esc(scn.emoji || "") + " " + esc(scn.desc || "")) : esc(sess.topic || sess.desc || "");
+      if (metaText) h += '<div class="dlg-meta small muted">' + metaText + '</div>';
+    }
+    if (oldMsgs.length) {
+      h += '<div class="dlg-hist-bar"><button type="button" class="dlg-hist-toggle" data-dlg-hist-toggle aria-expanded="' + (ui.histOpen ? "true" : "false") + '">' +
+        '<span class="dlg-hist-label">지난 대화</span><span class="dlg-hist-count">' + oldMsgs.length + '</span><span class="dlg-hist-caret">' + (ui.histOpen ? "접기 ▴" : "보기 ▾") + '</span></button></div>';
+      /* 접힘 상태에서도 이전 대사는 DOM에 남겨 둔다(기록 확인·검색). 화면에는 펼쳤을 때만 보인다. */
+      h += '<div class="dlg-history" data-dlg-history' + (ui.histOpen ? '' : ' hidden') + '>';
+      oldMsgs.forEach(function (m) { h += histMsgHtml(sess, m, m === evalMsg); });
+      h += '</div>';
+    }
+    if (heroIdx >= 0) h += heroHtml(sess, msgs[heroIdx], heroIdx, scn);
+    afterMsgs.forEach(function (m) { h += histMsgHtml(sess, m, false); });
+    if (evalMsg) h += '<div class="dlg-eval">' + fixHtml(evalMsg) + '</div>';
     if (sess.switchedFrom && sess.switchedFrom.from && sess.switchedFrom.to) {
       h += '<div class="tip dlg-switch" data-dlg-switch><b>🔄 모델 자동 전환</b> ' + esc(switchReasonText(sess.switchedFrom.reason)) + ' ' + esc(sess.switchedFrom.from) + ' → ' + esc(sess.switchedFrom.to) + '(으)로 답했어요. 다음 턴부터 이 모델로 바로 연결해요.</div>';
     }
     if (sess.offlineFallback) {
       h += '<div class="tip dlg-offline" data-dlg-offline>🔌 말다리 서버에 닿지 않아 잠시 <b>기본 분기 대화</b>로 이어 갔어요. 다음 선택지를 고르면 다시 AI로 이어집니다.</div>';
     }
-    if (ui.busy) h += '<div class="dlg-msg dlg-partner dlg-typing"><div class="dlg-who">' + esc(sess.partnerName) + '</div><div class="dlg-bubble"><span class="dlg-dots">●●●</span> 답하는 중…</div></div>';
+    if (ui.busy) h += typingHtml(sess, scn);
     if (sess.error) h += errorHtml(sess);
     if (!ui.busy && sess.ended && !sess.error) h += endCardHtml(sess, scn);
     h += '<div id="dlgEnd" aria-hidden="true"></div>';
     h += '</div>';
 
     if (!sess.ended && !ui.busy && sess.options && sess.options.length) {
-      h += '<div class="dlg-options" aria-label="다음 말 고르기"><div class="dlg-options-head"><b>다음 말 고르기</b><span class="small muted">톤을 고르면 ' + esc(sess.partnerName) + '가 그 말에 맞춰 답해요</span></div>';
+      h += '<div class="dlg-options" aria-label="다음 말 고르기"><div class="dlg-options-head">' +
+        '<span class="dlg-options-title">말다리 선택지</span><span class="dlg-options-sub">(원하는 뉘앙스를 골라 보세요)</span></div>';
       sess.options.forEach(function (o, i) { h += optionHtml(o, i); });
       h += '</div>';
     }
@@ -1299,6 +1373,7 @@
       '<button type="button" class="btn primary" data-dlg-send' + (ui.busy ? " disabled" : "") + '>보내기</button>' +
       '<a class="btn" href="#/dialogue">➕ 새 대화</a>' +
       '</div>';
+    h += aiSettingsHtml();
     h += '</div>';
     return h;
   }
@@ -1316,7 +1391,8 @@
       curId = sess.id;
       S.activeId = sess.id;
       var html = viewChat(sess);
-      if (renderedId !== sess.id) { renderedId = sess.id; scrollBottom(); }
+      /* 다른 대화방으로 들어오면 대사 카드의 '뜻 보기'·선택지 팁·지난 대화 펼침 상태를 초기화하고 화면 맨 위(배너·대사 카드)부터 보여 준다. */
+      if (renderedId !== sess.id) { renderedId = sess.id; ui.heroKo = {}; ui.tipOpen = {}; ui.histOpen = false; }
       return html;
     }
     curId = null;
@@ -1339,6 +1415,12 @@
       return true;
     }
     if (t.closest("[data-dlg-ai-open]")) { ui.aiOpen = true; refresh(); revealAiPanel(); return true; }
+    /* 대사 카드 '뜻 보기/뜻 숨기기' · 지난 대화 접기/보기 · 선택지 팁 — 모두 화면 안 토글이라 선택지 선택으로 새지 않게 먼저 처리한다 */
+    var koT = t.closest("[data-dlg-ko-toggle]");
+    if (koT) { var hk = koT.getAttribute("data-dlg-ko-toggle") || ""; ui.heroKo[hk] = !ui.heroKo[hk]; refresh(); return true; }
+    if (t.closest("[data-dlg-hist-toggle]")) { ui.histOpen = !ui.histOpen; refresh(); return true; }
+    var tipT = t.closest("[data-dlg-tip]");
+    if (tipT) { var tk = tipT.getAttribute("data-dlg-tip") || ""; ui.tipOpen[tk] = !ui.tipOpen[tk]; refresh(); return true; }
     var sv = t.closest("[data-dlg-save]");
     if (sv) { toggleSaveFromEl(sv); refresh(); return true; }
     var un = t.closest("[data-dlg-unsave]");
