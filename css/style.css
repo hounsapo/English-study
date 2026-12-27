@@ -569,3 +569,41 @@ a.chunk-hit:hover{background:#dbe7fe}
 .dlg-opt-en{word-break:normal;overflow-wrap:break-word}
 .dlg-hero-btn{touch-action:manipulation}
 .dlg-opt{touch-action:manipulation}
+
+/* ---------- 내 자료로 대화하기 (허브 카드) ---------- */
+.dlg-mat-card{padding:16px 18px 16px}
+.dlg-mat-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.dlg-mat-row .dlg-input{font-size:14px;padding:8px 11px}
+.dlg-mat-file{font:inherit;font-size:13px;max-width:100%;flex:1 1 220px;min-width:0;color:var(--text2)}
+.dlg-mat-file::file-selector-button{font:inherit;font-size:12.5px;font-weight:600;margin-right:8px;padding:6px 12px;border-radius:9px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer}
+.dlg-mat-hint{flex:0 0 auto}
+.dlg-mat-title{flex:1 1 200px}
+.dlg-mat-purpose{flex:0 0 auto}
+.dlg-mat-text{width:100%;display:block;font-size:14px;line-height:1.6;min-height:96px;resize:vertical;font-family:var(--font)}
+.dlg-mat-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;flex-wrap:wrap}
+.dlg-mat-count{flex:1 1 160px}
+.dlg-mat-status{margin-top:8px;border-radius:10px;padding:7px 11px;line-height:1.5}
+.dlg-mat-status.ok{background:var(--green-soft);color:var(--green)}
+.dlg-mat-status.no{background:var(--red-soft);color:var(--red)}
+
+/* 대화방: 세부 주제 배지 · 내 자료 배지 · 다른 주제 버튼 */
+.dlg-topic-pill{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;max-width:100%;padding:4px 12px;border-radius:999px;background:#fff;border:1px solid #dfe7e3;color:#3d4d48;font-size:13px;line-height:1.4;box-shadow:0 1px 2px rgba(20,40,30,.04)}
+.dlg-topic-pill .dlg-topic-ico{font-size:13px}
+.dlg-topic-pill .dlg-topic-k{color:#6c7a75;font-size:12px;font-weight:600}
+.dlg-topic-pill .dlg-topic-v{font-weight:700;color:#1e3230;overflow-wrap:anywhere}
+.dlg-chat-page .dlg-new-topic-btn{background:#1e3230;border-color:#1e3230;color:#f3f7f5}
+.dlg-chat-page .dlg-new-topic-btn:hover{background:#27423d;border-color:#27423d;color:#fff}
+.dlg-mat-badge{align-self:stretch;border-radius:16px;border:1px solid #cfe0d7;background:linear-gradient(160deg,#ffffff 0%,#f1f7f3 100%);padding:11px 13px;box-shadow:0 10px 22px -18px rgba(20,40,30,.35)}
+.dlg-mat-badge-top{display:flex;align-items:center;gap:10px}
+.dlg-mat-ico{font-size:22px;line-height:1;flex:0 0 auto}
+.dlg-mat-badge-main{flex:1;min-width:0}
+.dlg-mat-badge-title{font-weight:700;font-size:14.5px;color:#18272a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dlg-mat-read{flex:0 0 auto;font-size:11px;padding:2px 8px}
+.dlg-mat-more{margin-top:8px}
+.dlg-mat-more summary{cursor:pointer;font-size:12px;font-weight:600;color:#5c6c67}
+.dlg-mat-snippet{margin-top:6px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.75);border:1px solid #e2ebe6;font-size:12.5px;line-height:1.55;color:#4c5b56;white-space:pre-wrap;overflow-wrap:anywhere}
+@media (max-width:600px){
+  .dlg-mat-card{padding:13px 13px 13px}
+  .dlg-mat-purpose,.dlg-mat-title{flex:1 1 100%}
+  .dlg-mat-foot .btn{width:100%}
+}

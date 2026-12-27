@@ -683,7 +683,7 @@ test("dialogue offline: no-key hub, tone branching, 4 turns to end, save, Korean
 });
 
 test("dialogue AI: key stored only in localStorage; choice → Gemini → reply + fresh options; free text correction", function () {
-  var ctx = loadApp();
+  var ctx = loadApp({ ls: { english_study_dialogue_v1: JSON.stringify({ v: 1, topicRotation: { golf: { last: null, queue: ["classic"] } } }) } });
   var d = ctx.document, w = ctx.window;
   var calls = mockGemini(ctx, function (call, i) {
     if (i === 2) return gemReply("Nice try — here is a cleaner version.", { correction: { rewrite: "I'm going to the beach tomorrow.", note: "be 동사 뒤에는 going을 써요." } });
@@ -777,7 +777,7 @@ test("dialogue AI: key stored only in localStorage; choice → Gemini → reply 
 });
 
 test("dialogue AI: 429 / bad JSON / network / invalid key errors keep history and retry works", function () {
-  var ctx = loadApp({ ls: { english_study_gemini_key_v1: "AIzaFAKEKEY", english_study_dialogue_v1: JSON.stringify({ v: 1, mode: "gemini" }) } });
+  var ctx = loadApp({ ls: { english_study_gemini_key_v1: "AIzaFAKEKEY", english_study_dialogue_v1: JSON.stringify({ v: 1, mode: "gemini", topicRotation: { realestate: { last: null, queue: ["classic"] } } }) } });
   var d = ctx.document, w = ctx.window;
   var mode = "429";
   var calls = mockGemini(ctx, function () {
@@ -1470,7 +1470,7 @@ test("dialogue AI settings: opening the panel scrolls it into view, needsKey err
 
 /* ---------------- 말다리 서버 기본 연결 (키 불필요) ---------------- */
 test("dialogue maldari server (default): no key needed; scenario pick → POST /api/english-chat → reply + 3 options and the conversation never ends", function () {
-  var ctx = loadApp();
+  var ctx = loadApp({ ls: { english_study_dialogue_v1: JSON.stringify({ v: 1, topicRotation: { golf: { last: null, queue: ["classic"] } } }) } });
   var d = ctx.document, w = ctx.window;
   var srv = mockMaldari(ctx, function (call, i) { return { reply: gemReply("Server AI reply number " + (i + 1) + ".") }; });
   go(ctx, "#/dialogue");
@@ -1605,7 +1605,7 @@ test("dialogue maldari server: one automatic retry after a 502 hiccup; 429 is no
 });
 
 test("dialogue maldari server offline fallback: network failure on a scenario pick continues with the branching reply; next turn resumes AI", function () {
-  var ctx = loadApp();
+  var ctx = loadApp({ ls: { english_study_dialogue_v1: JSON.stringify({ v: 1, topicRotation: { golf: { last: null, queue: ["classic"] } } }) } });
   var d = ctx.document, w = ctx.window;
   var down = true;
   var srv = mockMaldari(ctx, function () { return down ? { network: true } : { reply: gemReply("Back online — AI reply.") }; });
@@ -1734,6 +1734,315 @@ test("dialogue redesign: dark-green hero card (뜻 숨기기 shown by default), 
     var sess = w.Dialogue._state().store.sessions[w.location.hash.split("/")[2]];
     var prompt = w.Dialogue._buildPrompt(sess, "choose");
     assert.ok(/OPTION RULE:[\s\S]*directly answering that question/.test(prompt), "prompt forbids bouncing the partner's question back");
+    ctx.dom.window.close();
+  });
+});
+
+/* ---------------- 시나리오 세부 주제 순환 · 내 자료 대화 ---------------- */
+test("dialogue sub-topics data: every scenario ships 7 distinct sub-topics (8 rotating angles incl. classic) with opening + 3 tone options", function () {
+  var vm = require("vm");
+  var ctx = { window: {}, console: console };
+  ctx.window = ctx;
+  vm.runInNewContext(fs.readFileSync(path.join(ROOT, "data/dialogue.js"), "utf8"), ctx, { filename: "dialogue.js" });
+  var scns = ctx.DIALOGUE_SCENARIOS;
+  scns.forEach(function (sc) {
+    assert.ok(sc.classicLabel && String(sc.classicLabel).trim().length > 1, sc.id + " classicLabel");
+    assert.ok(Array.isArray(sc.subTopics) && sc.subTopics.length >= 6, sc.id + " has 6+ sub-topics: " + (sc.subTopics && sc.subTopics.length));
+    var keys = { classic: 1 };
+    sc.subTopics.forEach(function (t) {
+      assert.ok(t.key && /^[a-z0-9_]+$/.test(t.key) && !keys[t.key], sc.id + " unique ascii key: " + t.key);
+      keys[t.key] = 1;
+      assert.ok(t.label && String(t.label).trim().length > 1, sc.id + " " + t.key + " label");
+      assert.ok(t.situation && String(t.situation).trim().length > 20, sc.id + " " + t.key + " situation");
+      assert.ok(t.opening && t.opening.en && t.opening.ko && t.opening.en.length > 20 && t.opening.ko.length > 10, sc.id + " " + t.key + " opening en/ko");
+      assert.ok(Array.isArray(t.options) && t.options.length === 3, sc.id + " " + t.key + " 3 options");
+      var tones = t.options.map(function (o) { return o.tone; }).sort().join(",");
+      assert.strictEqual(tones, "casual,formal,native", sc.id + " " + t.key + " one option per tone");
+      t.options.forEach(function (o) {
+        ["en", "ko", "tip"].forEach(function (k) { assert.ok(o[k] && String(o[k]).trim().length > 3, sc.id + " " + t.key + " " + o.tone + " " + k); });
+      });
+      var ens = t.options.map(function (o) { return o.en; });
+      assert.ok(new Set(ens).size === 3, sc.id + " " + t.key + " distinct options");
+      var openings = sc.subTopics.map(function (x) { return x.opening.en; });
+      assert.ok(openings.indexOf(t.opening.en) === openings.lastIndexOf(t.opening.en), sc.id + " opening lines are unique");
+    });
+  });
+});
+
+test("dialogue sub-topic rotation: each new start picks a fresh sub-topic (no immediate repeat) and covers all 8 before repeating", function () {
+  var ctx = loadApp();
+  var d = ctx.document, w = ctx.window;
+  mockMaldari(ctx, function () { return { reply: gemReply("ok") }; });
+  var golf = w.DIALOGUE_SCENARIOS.filter(function (s) { return s.id === "golf"; })[0];
+  var keys = ["classic"].concat(golf.subTopics.map(function (t) { return t.key; }));
+  assert.strictEqual(keys.length, 8);
+  var seen = [];
+  for (var i = 0; i < 8; i++) {
+    go(ctx, "#/dialogue");
+    d.querySelector('[data-dlg-scenario="golf"]').click();
+    var sid = w.location.hash.split("/")[2];
+    var sess = w.Dialogue._state().store.sessions[sid];
+    assert.ok(keys.indexOf(sess.topicKey) !== -1, "known topicKey: " + sess.topicKey);
+    if (seen.length) assert.notStrictEqual(sess.topicKey, seen[seen.length - 1], "no immediate repeat at start " + (i + 1));
+    assert.ok(seen.indexOf(sess.topicKey) === -1, "all 8 topics appear once before any repeat (start " + (i + 1) + " reused " + sess.topicKey + ")");
+    seen.push(sess.topicKey);
+    assert.ok(sess.topicLabel && sess.topicLabel.length > 1, "topicLabel stored");
+    var topic = w.Dialogue._topicList("golf").filter(function (t) { return t.key === sess.topicKey; })[0];
+    assert.strictEqual(sess.messages[0].en, topic.opening.en, "opening line belongs to the chosen sub-topic");
+    assert.strictEqual(sess.messages[0].ko, topic.opening.ko);
+    assert.strictEqual(sess.options.length, 3);
+    assert.strictEqual(sess.options[0].en, topic.options[0].en, "first-turn options belong to the chosen sub-topic");
+    if (sess.topicKey !== "classic") assert.ok(sess.options.every(function (o) { return o.id.indexOf("golf-" + sess.topicKey + "-t1-") === 0; }), "sub-topic option ids stay unique: " + sess.options[0].id);
+  }
+  /* 9th start differs from the 8th and the rotation state persisted */
+  go(ctx, "#/dialogue");
+  d.querySelector('[data-dlg-scenario="golf"]').click();
+  var sess9 = w.Dialogue._state().store.sessions[w.location.hash.split("/")[2]];
+  assert.notStrictEqual(sess9.topicKey, seen[7], "9th start does not repeat the 8th");
+  var saved = JSON.parse(w.localStorage.getItem("english_study_dialogue_v1"));
+  assert.strictEqual(saved.topicRotation.golf.last, sess9.topicKey, "rotation state persisted");
+  ctx.dom.window.close();
+});
+
+test("dialogue sub-topic: prompt carries the sub-topic; header shows the topic pill and 🔀 다른 주제로 시작 swaps in one tap", function () {
+  var seed = JSON.stringify({ v: 1, topicRotation: { golf: { last: null, queue: ["work_smalltalk", "hazard_rule"] } } });
+  var ctx = loadApp({ ls: { english_study_dialogue_v1: seed } });
+  var d = ctx.document, w = ctx.window;
+  var srv = mockMaldari(ctx, function () { return { reply: gemReply("Sub-topic reply.") }; });
+  go(ctx, "#/dialogue");
+  d.querySelector('[data-dlg-scenario="golf"]').click();
+  return tick(30).then(function () {
+    var sid = w.location.hash.split("/")[2];
+    var sess = w.Dialogue._state().store.sessions[sid];
+    assert.strictEqual(sess.topicKey, "work_smalltalk", "next queued sub-topic is picked");
+    var topic = w.Dialogue._topicList("golf").filter(function (t) { return t.key === "work_smalltalk"; })[0];
+    var pill = d.querySelector("[data-dlg-topic-pill]");
+    assert.ok(pill && pill.textContent.indexOf(topic.label) !== -1, pill && pill.textContent);
+    assert.ok(d.querySelector(".dlg-banner-sub").textContent.indexOf(topic.label) !== -1, "banner meta carries the topic label");
+    var nt = d.querySelector("[data-dlg-new-topic]");
+    assert.ok(nt && /다른 주제로 시작/.test(nt.textContent), "swap-topic button on the session header");
+    nt.click();
+    var sid2;
+    return tick(30).then(function () {
+      sid2 = w.location.hash.split("/")[2];
+      var sess2 = w.Dialogue._state().store.sessions[sid2];
+      assert.notStrictEqual(sid2, sid, "a new session opened");
+      assert.strictEqual(sess2.scenarioId, "golf");
+      assert.strictEqual(sess2.topicKey, "hazard_rule", "swap picks a different sub-topic");
+      assert.ok(d.querySelector("[data-dlg-topic-pill]").textContent.indexOf(sess2.topicLabel) !== -1);
+      assert.strictEqual(Object.keys(w.Dialogue._state().store.sessions).length, 2, "the previous session stays in the list");
+      d.querySelector('[data-dlg-option="0"]').click();
+      return tick(5);
+    }).then(function () { return w.Dialogue._lastPromise(); }).then(function () { return tick(5); }).then(function () {
+      assert.strictEqual(srv.calls.length, 1);
+      var p = srv.calls[0].prompt;
+      var t2 = w.Dialogue._topicList("golf").filter(function (t) { return t.key === "hazard_rule"; })[0];
+      assert.ok(p.indexOf("SUB-TOPIC: " + t2.label) !== -1, "prompt carries the sub-topic label");
+      assert.ok(p.indexOf(t2.situation) !== -1, "prompt carries the sub-topic situation");
+      assert.ok(p.indexOf("TOPIC FOCUS:") !== -1, "prompt keeps the model on the sub-topic");
+      assert.ok(p.indexOf(t2.opening.en) !== -1, "history includes the sub-topic opening line");
+      assert.ok(p.indexOf("OPTION RULE:") !== -1);
+      /* 대화 초기화는 같은 세부 주제를 처음부터 다시 */
+      d.querySelector("[data-dlg-restart]").click();
+      var cur = w.Dialogue._state().store.sessions[sid2];
+      assert.strictEqual(cur.topicKey, "hazard_rule", "restart keeps the same sub-topic");
+      assert.strictEqual(cur.messages.length, 1);
+      assert.strictEqual(cur.messages[0].en, t2.opening.en);
+      ctx.dom.window.close();
+    });
+  });
+});
+
+test("dialogue material: sanitize strips control chars, collapses blank runs and clips at 6,000 chars / 8,500 UTF-8 bytes", function () {
+  var vm = require("vm");
+  var ctx = { window: {}, console: console, setTimeout: setTimeout, clearTimeout: clearTimeout };
+  ctx.window = ctx;
+  vm.runInNewContext(fs.readFileSync(path.join(ROOT, "data/dialogue.js"), "utf8"), ctx, { filename: "data/dialogue.js" });
+  vm.runInNewContext(fs.readFileSync(path.join(ROOT, "js/dialogue.js"), "utf8"), ctx, { filename: "js/dialogue.js" });
+  var D = ctx.Dialogue;
+  var s = D._sanitizeMaterial("  Hello\u0000\u0007 world\r\n\r\n\r\n\r\nLine   two \t\t here  \n");
+  assert.strictEqual(s.text, "Hello world\n\nLine two here");
+  assert.strictEqual(s.truncated, false);
+  assert.strictEqual(D._utf8Bytes("가"), 3);
+  assert.strictEqual(D._utf8Bytes("a"), 1);
+  var longEn = D._sanitizeMaterial("word ".repeat(3000));
+  assert.ok(longEn.truncated && longEn.chars <= 6000 && longEn.bytes <= 8500, JSON.stringify({ c: longEn.chars, b: longEn.bytes }));
+  assert.ok(longEn.text.length <= 6000);
+  var manyKo = D._sanitizeMaterial("부동산금융 자료 ".repeat(1000));
+  assert.ok(manyKo.truncated && manyKo.bytes <= 8500 && manyKo.chars <= 6000, JSON.stringify({ c: manyKo.chars, b: manyKo.bytes }));
+  assert.ok(manyKo.chars < 3500, "Korean is clipped by bytes earlier than 6,000 chars: " + manyKo.chars);
+  var tiny = D._sanitizeMaterial("  \n\t ");
+  assert.strictEqual(tiny.text, "");
+  /* 서버 요청 본문 예산: 큰 한글 자료도 JSON 본문이 16KB 안에 머문다 */
+  var bodyStr = D._buildServerBody("x".repeat(1500), { material: manyKo.text, materialTitle: "심사 메모" });
+  assert.ok(D._utf8Bytes(bodyStr) <= 15600, "body bytes: " + D._utf8Bytes(bodyStr));
+  var parsed = JSON.parse(bodyStr);
+  assert.ok(parsed.material.length > 100 && parsed.material.length <= manyKo.text.length);
+  assert.ok(parsed.materialChars === undefined || typeof parsed.materialChars === "number");
+});
+
+test("dialogue material: pasted text + purpose → POST /api/english-chat carries material & materialTitle inside 16KB → badge shows what the AI is reading", function () {
+  var ctx = loadApp();
+  var d = ctx.document, w = ctx.window;
+  var srv = mockMaldari(ctx, function (call, i) { return { reply: gemReply("Great memo — I see NOI grew 4% in Q3. What drove the margin?" + i) }; });
+  go(ctx, "#/dialogue");
+  assert.ok(d.querySelector(".dlg-mat-card"), "material card on the hub");
+  assert.ok(d.querySelector('input#dlgMatFile[type="file"]'), "file input for txt/md/pdf");
+  assert.ok(d.querySelector("textarea#dlgMatText"), "paste textarea");
+  assert.strictEqual(d.querySelectorAll("#dlgMatPurpose option").length, 3, "purpose selector has 3 choices");
+  var memo = "Q3 Portfolio Memo\nNOI grew 4% year on year to KRW 12.4bn. Occupancy reached 96.8% in the CBD tower. Refinancing is due in March 2027.";
+  var ta = d.getElementById("dlgMatText");
+  ta.value = memo;
+  ta.dispatchEvent(new w.Event("input", { bubbles: true }));
+  assert.ok(/\d[\d,]*자/.test(d.getElementById("dlgMatCount").textContent), "live char count: " + d.getElementById("dlgMatCount").textContent);
+  var titleInput = d.getElementById("dlgMatTitle");
+  titleInput.value = "Q3 포트폴리오 메모";
+  titleInput.dispatchEvent(new w.Event("input", { bubbles: true }));
+  var pur = d.getElementById("dlgMatPurpose");
+  pur.value = "meeting";
+  pur.dispatchEvent(new w.Event("change", { bubbles: true }));
+  d.querySelector("[data-dlg-mat-start]").click();
+  assert.strictEqual(w.Dialogue._state().ui.busy, true, "busy while waiting for the server");
+  return tick(30).then(function () {
+    assert.ok(/^#\/dialogue\/s_/.test(w.location.hash), w.location.hash);
+    return w.Dialogue._lastPromise();
+  }).then(function () { return tick(5); }).then(function () {
+    assert.strictEqual(srv.calls.length, 1);
+    var body = srv.calls[0].body;
+    assert.strictEqual(body.material, memo, "material text sent as its own field");
+    assert.strictEqual(body.materialTitle, "Q3 포트폴리오 메모");
+    assert.strictEqual(body.maxTokens, 2048);
+    var p = srv.calls[0].prompt;
+    assert.ok(p.indexOf("MATERIAL TITLE: Q3 포트폴리오 메모") !== -1);
+    assert.ok(p.indexOf("CONVERSATION PURPOSE:") !== -1 && /business meeting \/ Q&A/.test(p), "purpose prompt");
+    assert.ok(p.indexOf("MATERIAL RULE:") !== -1, "grounding rule in the prompt");
+    assert.ok(p.indexOf("MATERIAL: the document text") !== -1, "server appends the material text");
+    assert.ok(p.indexOf("NOI grew 4%") === -1, "server mode does not duplicate the document inside prompt");
+    assert.ok(p.indexOf("ACTION: start") !== -1);
+    assert.ok(w.Dialogue._utf8Bytes(JSON.stringify(body)) <= 16384, "request body stays inside the 16KB limit");
+    var st = JSON.parse(w.localStorage.getItem("english_study_dialogue_v1"));
+    var sid = w.location.hash.split("/")[2];
+    var sess = st.sessions[sid];
+    assert.strictEqual(sess.kind, "material");
+    assert.strictEqual(sess.title, "Q3 포트폴리오 메모");
+    assert.strictEqual(sess.purpose, "meeting");
+    assert.strictEqual(sess.material.chars, memo.length);
+    assert.strictEqual(sess.material.text, memo);
+    var badge = d.querySelector("[data-dlg-mat-badge]");
+    assert.ok(badge && badge.textContent.indexOf("Q3 포트폴리오 메모") !== -1, badge && badge.textContent);
+    assert.ok(/자료 \d+자 사용/.test(badge.textContent), badge.textContent);
+    assert.ok(/미팅 · 질의응답/.test(badge.textContent), badge.textContent);
+    assert.ok(/AI가 읽음/.test(badge.textContent));
+    assert.ok(d.getElementById("app").textContent.indexOf("Great memo — I see NOI grew 4%") !== -1, "server reply rendered");
+    assert.strictEqual(d.querySelectorAll("[data-dlg-option]").length, 3);
+    d.querySelector('[data-dlg-option="0"]').click();
+    return tick(5);
+  }).then(function () { return w.Dialogue._lastPromise(); }).then(function () { return tick(5); }).then(function () {
+    assert.strictEqual(srv.calls.length, 2);
+    assert.strictEqual(srv.calls[1].body.material, memo, "material kept on follow-up turns");
+    assert.ok(/ACTION: choose/.test(srv.calls[1].prompt));
+    assert.ok(d.getElementById("app").textContent.indexOf("What drove the margin?1") !== -1);
+    ctx.dom.window.close();
+  });
+});
+
+test("dialogue material: .txt/.md upload fills the textarea + title; PDF text extraction via pdf.js; scanned PDF gives a clear message", function () {
+  var ctx = loadApp();
+  var d = ctx.document, w = ctx.window;
+  mockMaldari(ctx, function () { return { reply: gemReply("ok") }; });
+  go(ctx, "#/dialogue");
+  function fireFile(input, file) {
+    Object.defineProperty(input, "files", { value: [file], configurable: true });
+    input.dispatchEvent(new w.Event("change", { bubbles: true }));
+  }
+  var txt = new w.File(["Quarterly investor letter\nNOI up 4% on stronger rents."], "Q3_Investor_Letter.md", { type: "text/markdown" });
+  fireFile(d.getElementById("dlgMatFile"), txt);
+  return tick(40).then(function () {
+    assert.ok(d.getElementById("dlgMatText").value.indexOf("NOI up 4%") !== -1, "textarea filled from the file");
+    assert.strictEqual(d.getElementById("dlgMatTitle").value, "Q3 Investor Letter", "title from the filename");
+    assert.ok(/불러왔어요/.test(d.getElementById("dlgMatStatus").textContent), d.getElementById("dlgMatStatus").textContent);
+    /* PDF path: a tiny pdfjsLib stub stands in for the CDN build (lazy-loaded in the browser) */
+    w.pdfjsLib = {
+      GlobalWorkerOptions: {},
+      getDocument: function () {
+        return { promise: Promise.resolve({
+          numPages: 2,
+          getPage: function (n) { return Promise.resolve({ getTextContent: function () { return Promise.resolve({ items: [{ str: n === 1 ? "Memo: EXIT CAP 5.25%" : "DSCR stays above 1.30x." }] }); } }); }
+        }) };
+      }
+    };
+    var pdf = new w.File([new Uint8Array([37, 80, 68, 70])], "IM_Summary.pdf", { type: "application/pdf" });
+    fireFile(d.getElementById("dlgMatFile"), pdf);
+    return tick(40);
+  }).then(function () {
+    var ta = d.getElementById("dlgMatText");
+    assert.ok(ta.value.indexOf("EXIT CAP 5.25%") !== -1 && ta.value.indexOf("DSCR stays above 1.30x.") !== -1, "PDF text extracted: " + ta.value);
+    assert.strictEqual(d.getElementById("dlgMatTitle").value, "IM Summary", "auto title follows the new file");
+    /* scanned image PDF → no text layer: clear message, textarea untouched */
+    w.pdfjsLib = {
+      GlobalWorkerOptions: {},
+      getDocument: function () {
+        return { promise: Promise.resolve({
+          numPages: 1,
+          getPage: function () { return Promise.resolve({ getTextContent: function () { return Promise.resolve({ items: [] }); } }); }
+        }) };
+      }
+    };
+    var scan = new w.File([new Uint8Array([37, 80, 68, 70])], "scan.pdf", { type: "application/pdf" });
+    fireFile(d.getElementById("dlgMatFile"), scan);
+    return tick(40);
+  }).then(function () {
+    var st = d.getElementById("dlgMatStatus");
+    assert.ok(/스캔한 이미지 PDF|추출할 글자가 거의 없/.test(st.textContent), st.textContent);
+    assert.ok(d.getElementById("dlgMatText").value.indexOf("EXIT CAP 5.25%") !== -1, "previous text kept after a failed scan PDF");
+    ctx.dom.window.close();
+  });
+});
+
+test("dialogue material: a huge Korean paste is clipped by UTF-8 bytes (not just chars) so the 16KB request body limit holds", function () {
+  var ctx = loadApp();
+  var d = ctx.document, w = ctx.window;
+  var srv = mockMaldari(ctx, function () { return { reply: gemReply("Big memo reply.") }; });
+  go(ctx, "#/dialogue");
+  var big = "부동산금융 투자심사 메모 ".repeat(700);
+  var ta = d.getElementById("dlgMatText");
+  ta.value = big;
+  ta.dispatchEvent(new w.Event("input", { bubbles: true }));
+  assert.ok(/앞부분만/.test(d.getElementById("dlgMatCount").textContent), d.getElementById("dlgMatCount").textContent);
+  d.querySelector("[data-dlg-mat-start]").click();
+  return tick(30).then(function () { return w.Dialogue._lastPromise(); }).then(function () { return tick(10); }).then(function () {
+    assert.strictEqual(srv.calls.length, 1);
+    var body = srv.calls[0].body;
+    assert.ok(body.material.length > 500 && body.material.length < big.length, "material clipped: " + body.material.length);
+    assert.ok(w.Dialogue._utf8Bytes(body.material) <= 8500, "material bytes " + w.Dialogue._utf8Bytes(body.material));
+    var raw = JSON.stringify(body);
+    assert.ok(w.Dialogue._utf8Bytes(raw) <= 16384, "full JSON body " + w.Dialogue._utf8Bytes(raw) + " bytes");
+    assert.ok(d.getElementById("app").textContent.indexOf("Big memo reply.") !== -1);
+    assert.ok(/앞부분만/.test(d.querySelector("[data-dlg-mat-badge]").textContent), "badge notes the excerpt: " + d.querySelector("[data-dlg-mat-badge]").textContent);
+    ctx.dom.window.close();
+  });
+});
+
+test("dialogue material: in advanced Gemini direct mode the material text is inlined into the prompt", function () {
+  var ctx = loadApp({ ls: { english_study_gemini_key_v1: "AIzaKEY", english_study_dialogue_v1: JSON.stringify({ v: 1, mode: "gemini" }) } });
+  var d = ctx.document, w = ctx.window;
+  var calls = mockGemini(ctx, function () { return gemReply("Inline material reply"); });
+  go(ctx, "#/dialogue");
+  var ta = d.getElementById("dlgMatText");
+  ta.value = "Board deck: LTV 62%, exit cap 5.0%, hold 5 years.";
+  ta.dispatchEvent(new w.Event("input", { bubbles: true }));
+  var pur = d.getElementById("dlgMatPurpose");
+  pur.value = "presentation";
+  pur.dispatchEvent(new w.Event("change", { bubbles: true }));
+  d.querySelector("[data-dlg-mat-start]").click();
+  return tick(30).then(function () { return w.Dialogue._lastPromise(); }).then(function () { return tick(5); }).then(function () {
+    assert.strictEqual(calls.length, 1);
+    var p = calls[0].prompt;
+    assert.ok(p.indexOf("MATERIAL (verbatim excerpt") !== -1, "material block inlined");
+    assert.ok(p.indexOf("Board deck: LTV 62%, exit cap 5.0%, hold 5 years.") !== -1, "material text inlined for Gemini");
+    assert.ok(/rehearsing a presentation/.test(p), "presentation purpose prompt");
+    assert.ok(p.indexOf("ACTION: start") !== -1);
+    assert.ok(p.indexOf("MATERIAL RULE:") !== -1);
     ctx.dom.window.close();
   });
 });
