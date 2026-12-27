@@ -663,8 +663,8 @@ test("dialogue AI: key stored only in localStorage; choice → Gemini → reply 
   assert.strictEqual(w.localStorage.getItem("english_study_gemini_key_v1"), "AIzaTEST-KEY-123", "key in localStorage only");
   assert.ok(d.querySelector('a[href="https://aistudio.google.com/apikey"]'), "AI Studio link");
   var modelSel = d.getElementById("dlgModel");
-  assert.strictEqual(modelSel.value, "gemini-2.5-flash");
-  assert.ok(/gemini-2\.0-flash/.test(modelSel.textContent), "fallback model option");
+  assert.strictEqual(modelSel.value, "gemini-3.8-flash");
+  assert.ok(/gemini-3\.6-flash/.test(modelSel.textContent), "fallback model option");
   d.querySelector("[data-dlg-scenario='" + golf.id + "']").click();
   return tick(30).then(function () {
     assert.ok(/^#\/dialogue\/s_/.test(w.location.hash));
@@ -675,10 +675,12 @@ test("dialogue AI: key stored only in localStorage; choice → Gemini → reply 
   }).then(function () { return w.Dialogue._lastPromise(); }).then(function () { return tick(5); }).then(function () {
     assert.strictEqual(calls.length, 1);
     var c = calls[0];
-    assert.ok(c.url.indexOf("gemini-2.5-flash:generateContent") !== -1, c.url);
+    assert.ok(c.url.indexOf("gemini-3.8-flash:generateContent") !== -1, c.url);
     assert.strictEqual(c.headers["x-goog-api-key"], "AIzaTEST-KEY-123");
     assert.strictEqual(c.body.generationConfig.responseMimeType, "application/json");
-    assert.strictEqual(c.body.generationConfig.thinkingConfig.thinkingBudget, 0);
+    assert.strictEqual(c.body.generationConfig.thinkingConfig.thinkingLevel, "LOW", "Gemini 3 thinking level");
+    assert.ok(!("thinkingBudget" in c.body.generationConfig.thinkingConfig), "no thinkingBudget on Gemini 3 (400 error)");
+    assert.ok(!("temperature" in c.body.generationConfig), "no temperature on Gemini 3 (ignored)");
     assert.ok(c.prompt.indexOf(golf.turns[0].options[0].en) !== -1, "prompt carries the chosen line");
     assert.ok(c.prompt.indexOf("ACTION: choose") !== -1);
     assert.ok(c.prompt.indexOf("casual") !== -1);
@@ -688,17 +690,17 @@ test("dialogue AI: key stored only in localStorage; choice → Gemini → reply 
     assert.strictEqual(d.querySelectorAll("[data-dlg-option]").length, 3);
     assert.ok(d.getElementById("app").textContent.indexOf("AI casual option") !== -1, "fresh AI options rendered");
     assert.ok(!d.querySelector(".dlg-typing"), "typing indicator cleared");
-    /* switch model → request goes to the selected model without 2.5 thinkingConfig */
+    /* switch model → request goes to the selected model */
     var sel = d.getElementById("dlgModel");
-    sel.value = "gemini-2.0-flash";
+    sel.value = "gemini-3.5-flash-lite";
     sel.dispatchEvent(new w.Event("change", { bubbles: true }));
-    assert.strictEqual(d.getElementById("dlgModel").value, "gemini-2.0-flash");
+    assert.strictEqual(d.getElementById("dlgModel").value, "gemini-3.5-flash-lite");
     d.querySelector('[data-dlg-option="1"]').click();
     return tick(5);
   }).then(function () { return w.Dialogue._lastPromise(); }).then(function () { return tick(5); }).then(function () {
     assert.strictEqual(calls.length, 2);
-    assert.ok(calls[1].url.indexOf("gemini-2.0-flash:generateContent") !== -1, calls[1].url);
-    assert.ok(!calls[1].body.generationConfig.thinkingConfig, "no thinkingConfig for 2.0-flash");
+    assert.ok(calls[1].url.indexOf("gemini-3.5-flash-lite:generateContent") !== -1, calls[1].url);
+    assert.strictEqual(calls[1].body.generationConfig.thinkingConfig.thinkingLevel, "LOW");
     assert.ok(calls[1].prompt.indexOf(golf.turns[0].options[0].en) !== -1, "history includes first learner line");
     assert.ok(calls[1].prompt.indexOf("AI reply number 1") !== -1, "history includes previous partner line");
     assert.ok(calls[1].prompt.indexOf("AI native option") !== -1, "history includes second chosen line");
@@ -985,7 +987,7 @@ test("dialogue AI: 연결 테스트 button pings Gemini and reports success/fail
   d.querySelector("[data-dlg-test]").click();
   return tick(5).then(function () { return w.Dialogue._lastPromise(); }).then(function () { return tick(5); }).then(function () {
     assert.strictEqual(calls.length, 1);
-    assert.ok(calls[0].url.indexOf("gemini-2.5-flash:generateContent") !== -1, calls[0].url);
+    assert.ok(calls[0].url.indexOf("gemini-3.8-flash:generateContent") !== -1, calls[0].url);
     var res = d.querySelector(".dlg-test");
     assert.ok(res && res.classList.contains("ok") && /연결 성공/.test(res.textContent), res && res.textContent);
     assert.ok(/Gemini 연결됨 · 무한 대화/.test(d.querySelector(".dlg-ai-bar").textContent));
@@ -1046,14 +1048,14 @@ test("dialogue AI settings regression: stale key error banner clears on key save
   d.querySelector("[data-dlg-test]").click();
   return tick(5).then(function () { return w.Dialogue._lastPromise(); }).then(function () { return tick(5); }).then(function () {
     assert.strictEqual(calls.length, 1, "ping sent with the stored key");
-    assert.ok(calls[0].url.indexOf("gemini-2.5-flash:generateContent") !== -1, calls[0].url);
+    assert.ok(calls[0].url.indexOf("gemini-3.8-flash:generateContent") !== -1, calls[0].url);
     assert.strictEqual(calls[0].headers["x-goog-api-key"], "AIzaNEW-KEY-123");
     var okRes = d.querySelector(".dlg-test");
     assert.ok(okRes && okRes.classList.contains("ok") && /연결 성공/.test(okRes.textContent), okRes && okRes.textContent);
     assert.ok(d.getElementById("app").textContent.indexOf("먼저 Gemini API 키를 입력") === -1, "no '먼저 … 입력' banner");
     /* 모델을 바꾸면 지난 테스트 결과 배너는 지워진다 */
     var sel = d.getElementById("dlgModel");
-    sel.value = "gemini-2.0-flash";
+    sel.value = "gemini-3.6-flash";
     sel.dispatchEvent(new w.Event("change", { bubbles: true }));
     assert.strictEqual(d.querySelector(".dlg-test"), null, "model change clears the old test result");
     assert.strictEqual(w.Dialogue._state().ui.testResult, null);
@@ -1110,6 +1112,158 @@ test("dialogue AI settings: stored key with stray whitespace is cleaned on read;
       ctx2.dom.window.close();
     });
   });
+});
+
+test("dialogue AI: retired model list — picker prefers the newest stable Flash and skips non-chat or failed models", function () {
+  var ctx = loadApp();
+  var w = ctx.window;
+  var pick = w.Dialogue._pickModel;
+  assert.strictEqual(typeof pick, "function");
+  var models = [
+    { name: "models/gemini-3.8-flash", supportedGenerationMethods: ["generateContent"] },
+    { name: "models/gemini-3.8-flash-tts", supportedGenerationMethods: ["generateContent"] },
+    { name: "models/gemini-3.8-flash-image", supportedGenerationMethods: ["generateContent"] },
+    { name: "models/gemini-3.8-flash-lite-tts", supportedGenerationMethods: ["generateContent"] },
+    { name: "models/gemini-3.8-live", supportedGenerationMethods: ["bidiGenerateContent"] },
+    { name: "models/gemini-3.6-flash", supportedGenerationMethods: ["generateContent"] },
+    { name: "models/gemini-3.5-flash-lite", supportedGenerationMethods: ["generateContent"] },
+    { name: "models/gemini-3-flash-preview", supportedGenerationMethods: ["generateContent"] },
+    { name: "models/gemini-flash-latest", supportedGenerationMethods: ["generateContent"] },
+    { name: "models/gemini-2.5-flash", supportedGenerationMethods: ["generateContent"] },
+    { name: "models/gemini-2.5-flash-lite", supportedGenerationMethods: ["generateContent"] },
+    { name: "models/gemini-omni-1.2-flash", supportedGenerationMethods: ["generateContent"] },
+    { name: "models/gemini-embedding-001", supportedGenerationMethods: ["embedContent"] },
+    { name: "models/gemma-4-27b", supportedGenerationMethods: ["generateContent"] }
+  ];
+  assert.strictEqual(pick({ models: models }, "gemini-2.5-flash"), "gemini-3.8-flash", "newest stable Flash wins");
+  assert.strictEqual(pick({ models: models }, "gemini-3.8-flash"), "gemini-3.6-flash", "the model that just 404'd is skipped");
+  assert.strictEqual(pick({ models: [{ name: "models/gemini-flash-latest", supportedGenerationMethods: ["generateContent"] }, { name: "models/gemini-3.5-flash-lite", supportedGenerationMethods: ["generateContent"] }] }, "gemini-2.5-flash"), "gemini-flash-latest", "alias ahead of lite");
+  assert.strictEqual(pick({ models: [{ name: "models/gemini-3-flash-preview", supportedGenerationMethods: ["generateContent"] }, { name: "models/gemini-3.1-flash-tts-preview", supportedGenerationMethods: ["generateContent"] }] }, "gemini-2.5-flash"), "gemini-3-flash-preview", "preview only as a last resort");
+  assert.strictEqual(pick({ models: [{ name: "models/gemini-3.8-live", supportedGenerationMethods: ["bidiGenerateContent"] }, { name: "models/gemini-3.8-flash-tts", supportedGenerationMethods: ["generateContent"] }] }, "gemini-2.5-flash"), null, "no usable Flash model → null");
+  assert.strictEqual(pick({}, "gemini-2.5-flash"), null);
+  ctx.dom.window.close();
+});
+
+test("dialogue AI: model 404 → GET /v1beta/models with the key → auto-retry once with an available Flash model → saved for the next turn", function () {
+  var store = { v: 1, model: "gemini-3.1-flash", sessions: {}, order: [], saved: [] };
+  var ctx = loadApp({ ls: { english_study_gemini_key_v1: "AIzaDEADMODELKEY", english_study_dialogue_v1: JSON.stringify(store) } });
+  var d = ctx.document, w = ctx.window;
+  var listJson = JSON.stringify({ models: [
+    { name: "models/gemini-3.1-flash", supportedGenerationMethods: ["generateContent"] },
+    { name: "models/gemini-3.8-flash-tts", supportedGenerationMethods: ["generateContent"] },
+    { name: "models/gemini-3.8-live", supportedGenerationMethods: ["bidiGenerateContent"] },
+    { name: "models/gemini-3-flash-preview", supportedGenerationMethods: ["generateContent"] },
+    { name: "models/gemini-3.5-flash-lite", supportedGenerationMethods: ["generateContent"] },
+    { name: "models/gemini-3.6-flash", supportedGenerationMethods: ["generateContent"] },
+    { name: "models/gemini-3.8-flash", supportedGenerationMethods: ["generateContent"] },
+    { name: "models/gemini-2.5-flash", supportedGenerationMethods: ["generateContent"] }
+  ] });
+  var calls = mockGemini(ctx, function (call, i) {
+    if (!call.body || !call.body.contents) return { status: 200, text: listJson };
+    if (call.url.indexOf("gemini-3.1-flash:generateContent") !== -1) {
+      return { status: 404, text: JSON.stringify({ error: { code: 404, status: "NOT_FOUND", message: "This model models/gemini-3.1-flash is no longer available. Please update your code." } }) };
+    }
+    return gemReply("Recovered reply " + (i + 1));
+  });
+  go(ctx, "#/dialogue");
+  d.querySelector("[data-dlg-ai-toggle]").click();
+  assert.strictEqual(d.getElementById("dlgModel").value, "gemini-3.1-flash", "stored model kept in the dropdown");
+  var golf = w.DIALOGUE_SCENARIOS[0];
+  d.querySelector("[data-dlg-scenario='" + golf.id + "']").click();
+  return tick(30).then(function () {
+    d.querySelector('[data-dlg-option="0"]').click();
+    return tick(10);
+  }).then(function () { return w.Dialogue._lastPromise(); }).then(function () { return tick(10); }).then(function () {
+    assert.strictEqual(calls.length, 3, "404 → model list → retry");
+    assert.ok(calls[0].url.indexOf("gemini-3.1-flash:generateContent") !== -1, calls[0].url);
+    assert.strictEqual(calls[1].opts.method, "GET");
+    assert.ok(/\/v1beta\/models\?/.test(calls[1].url) && /key=AIzaDEADMODELKEY/.test(calls[1].url), calls[1].url);
+    assert.strictEqual(calls[1].headers["x-goog-api-key"], undefined, "key passed in the query only");
+    assert.ok(calls[2].url.indexOf("gemini-3.8-flash:generateContent") !== -1, calls[2].url);
+    assert.strictEqual(calls[2].headers["x-goog-api-key"], "AIzaDEADMODELKEY");
+    assert.strictEqual(calls[2].body.generationConfig.thinkingConfig.thinkingLevel, "LOW");
+    assert.ok(d.getElementById("app").textContent.indexOf("Recovered reply") !== -1, "reply shown after the auto retry");
+    assert.ok(!d.querySelector(".dlg-error"), "no error card left behind");
+    assert.strictEqual(w.Dialogue._state().store.model, "gemini-3.8-flash", "switched model saved in memory");
+    var saved = JSON.parse(w.localStorage.getItem("english_study_dialogue_v1"));
+    assert.strictEqual(saved.model, "gemini-3.8-flash", "switched model persisted");
+    /* 다음 턴은 목록 조회 없이 곧바로 전환된 모델로 */
+    d.querySelector('[data-dlg-option="1"]').click();
+    return tick(10);
+  }).then(function () { return w.Dialogue._lastPromise(); }).then(function () { return tick(10); }).then(function () {
+    assert.strictEqual(calls.length, 4, "next turn goes straight to the new model");
+    assert.ok(calls[3].url.indexOf("gemini-3.8-flash:generateContent") !== -1, calls[3].url);
+    assert.ok(d.getElementById("app").textContent.indexOf("Recovered reply") !== -1);
+    assert.strictEqual(JSON.parse(w.localStorage.getItem("english_study_dialogue_v1")).model, "gemini-3.8-flash");
+    ctx.dom.window.close();
+  });
+});
+
+test("dialogue AI settings: 연결 테스트 → model 404 → lists models, switches, reports the actual model and keeps it in the dropdown", function () {
+  var store = { v: 1, model: "gemini-3.1-flash", sessions: {}, order: [], saved: [] };
+  var ctx = loadApp({ ls: { english_study_gemini_key_v1: "AIzaPING404", english_study_dialogue_v1: JSON.stringify(store) } });
+  var d = ctx.document, w = ctx.window;
+  var listJson = JSON.stringify({ models: [
+    { name: "models/gemini-3.1-flash", supportedGenerationMethods: ["generateContent"] },
+    { name: "models/gemini-3.5-flash-lite", supportedGenerationMethods: ["generateContent"] },
+    { name: "models/gemini-3.8-flash", supportedGenerationMethods: ["generateContent"] }
+  ] });
+  var calls = mockGemini(ctx, function (call) {
+    if (!call.body || !call.body.contents) return { status: 200, text: listJson };
+    if (call.url.indexOf("gemini-3.1-flash:generateContent") !== -1) {
+      return { status: 404, text: JSON.stringify({ error: { code: 404, status: "NOT_FOUND", message: "models/gemini-3.1-flash is not found" } }) };
+    }
+    return { status: 200, text: JSON.stringify({ candidates: [{ content: { parts: [{ text: '{"ok":true}' }] } }] }) };
+  });
+  go(ctx, "#/dialogue");
+  d.querySelector("[data-dlg-ai-toggle]").click();
+  d.querySelector("[data-dlg-test]").click();
+  return tick(10).then(function () { return w.Dialogue._lastPromise(); }).then(function () { return tick(10); }).then(function () {
+    assert.strictEqual(calls.length, 3);
+    assert.strictEqual(calls[1].opts.method, "GET");
+    assert.ok(calls[2].url.indexOf("gemini-3.8-flash:generateContent") !== -1, calls[2].url);
+    var res = d.querySelector(".dlg-test");
+    assert.ok(res && res.classList.contains("ok"), res && res.textContent);
+    assert.ok(/연결 성공! gemini-3\.8-flash 모델로 대화할 수 있어요/.test(res.textContent), res.textContent);
+    assert.ok(/자동 전환/.test(res.textContent), res.textContent);
+    assert.strictEqual(d.getElementById("dlgModel").value, "gemini-3.8-flash", "dropdown shows the verified model");
+    assert.strictEqual(JSON.parse(w.localStorage.getItem("english_study_dialogue_v1")).model, "gemini-3.8-flash");
+    ctx.dom.window.close();
+  });
+});
+
+test("dialogue AI: model 404 with no usable Flash model in the list surfaces a clear message and no retry loop", function () {
+  var store = { v: 1, model: "gemini-3.1-flash", sessions: {}, order: [], saved: [] };
+  var ctx = loadApp({ ls: { english_study_gemini_key_v1: "AIzaNOTHINGLEFT", english_study_dialogue_v1: JSON.stringify(store) } });
+  var d = ctx.document, w = ctx.window;
+  var calls = mockGemini(ctx, function (call) {
+    if (!call.body || !call.body.contents) return { status: 200, text: JSON.stringify({ models: [{ name: "models/gemini-3.8-live", supportedGenerationMethods: ["bidiGenerateContent"] }] }) };
+    return { status: 404, text: JSON.stringify({ error: { code: 404, message: "models/gemini-3.1-flash is not found" } }) };
+  });
+  go(ctx, "#/dialogue");
+  d.querySelector("[data-dlg-ai-toggle]").click();
+  d.querySelector("[data-dlg-test]").click();
+  return tick(10).then(function () { return w.Dialogue._lastPromise(); }).then(function () { return tick(10); }).then(function () {
+    assert.strictEqual(calls.length, 2, "one list call, no blind retry loop");
+    var res = d.querySelector(".dlg-test");
+    assert.ok(res && res.classList.contains("no") && /다른 Gemini Flash 모델도 찾지 못했어요/.test(res.textContent), res && res.textContent);
+    assert.strictEqual(JSON.parse(w.localStorage.getItem("english_study_dialogue_v1")).model, "gemini-3.1-flash", "model left untouched");
+    ctx.dom.window.close();
+  });
+});
+
+test("dialogue AI settings: a browser that still has the retired gemini-2.5-flash saved starts on the current default model", function () {
+  var store = { v: 1, model: "gemini-2.5-flash", sessions: {}, order: [], saved: [] };
+  var ctx = loadApp({ ls: { english_study_dialogue_v1: JSON.stringify(store) } });
+  var d = ctx.document, w = ctx.window;
+  go(ctx, "#/dialogue");
+  d.querySelector("[data-dlg-ai-toggle]").click();
+  assert.strictEqual(d.getElementById("dlgModel").value, "gemini-3.8-flash");
+  assert.ok(/gemini-3\.8-flash \(권장\)/.test(d.getElementById("dlgModel").textContent));
+  assert.ok(!/gemini-2\.[05]-flash/.test(d.getElementById("dlgModel").textContent), "retired models are not offered");
+  w.Dialogue.onChange({ target: { id: "dlgModel", value: "gemini-2.5-flash" } });
+  assert.strictEqual(w.Dialogue._state().store.model, "gemini-3.8-flash", "unknown/retired model choice falls back to default");
+  ctx.dom.window.close();
 });
 
 test("dialogue scenes: every scenario ships a lightweight illustration on disk, on its hub card and in the chat header banner", function () {

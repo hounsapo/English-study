@@ -18,11 +18,14 @@
 
   var STORE_KEY = "english_study_dialogue_v1";
   var KEY_KEY = "english_study_gemini_key_v1";
-  var MODELS = ["gemini-2.5-flash", "gemini-2.0-flash"];
-  var DEFAULT_MODEL = "gemini-2.5-flash";
+  var MODELS = ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"];
+  var MODEL_LABEL = { "gemini-3.8-flash": " (권장)", "gemini-3.6-flash": " (대체)", "gemini-3.5-flash-lite": " (경량)" };
+  var LEGACY_MODELS = ["gemini-2.5-flash", "gemini-2.0-flash"]; /* 2026년에 종료된 모델 — 저장돼 있으면 기본 모델로 옮김 */
+  var DEFAULT_MODEL = "gemini-3.8-flash";
   var TONES = ["casual", "native", "formal"];
   var TONE_LABEL = { casual: "캐주얼", native: "원어민", formal: "포멀", free: "내 말" };
   var API_BASE = "https://generativelanguage.googleapis.com/v1beta/models/";
+  var MODELS_URL = "https://generativelanguage.googleapis.com/v1beta/models";
   var HISTORY_LIMIT = 16;
   var TIMEOUT_MS = 45000;
   var FREE_EXAMPLES = [
@@ -119,7 +122,7 @@
       if (!p || typeof p !== "object") return d;
       d.activeId = typeof p.activeId === "string" ? p.activeId : null;
       d.showKo = p.showKo !== false;
-      d.model = MODELS.indexOf(p.model) >= 0 ? p.model : DEFAULT_MODEL;
+      d.model = (typeof p.model === "string" && /^[A-Za-z0-9._-]+$/.test(p.model) && LEGACY_MODELS.indexOf(p.model) === -1) ? p.model : DEFAULT_MODEL;
       d.sessions = p.sessions && typeof p.sessions === "object" ? p.sessions : {};
       Object.keys(d.sessions).forEach(function (id) {
         var s = d.sessions[id];
@@ -249,26 +252,21 @@
     if (status === 400 && /API key/i.test(apiMsg)) return "API 키에 문제가 있어요. ⚙️ AI 설정에서 키를 다시 확인해 주세요.";
     if (status === 400) return "요청 형식에 문제가 있어요" + (apiMsg ? " (" + apiMsg.slice(0, 100) + ")" : "") + ". 모델을 바꾸거나 다시 시도해 주세요.";
     if (status === 401 || status === 403) return "이 API 키에는 권한이 없어요. Google AI Studio에서 새 키를 만들어 주세요.";
-    if (status === 404) return "선택한 모델을 찾을 수 없어요. ⚙️ AI 설정에서 다른 모델(gemini-2.0-flash)을 선택해 보세요.";
+    if (status === 404) return "선택한 모델을 찾을 수 없어요. ⚙️ AI 설정에서 다른 모델(" + DEFAULT_MODEL + ")을 선택해 보세요.";
     if (status === 429) return "무료 사용 한도(분당 요청 수)에 걸렸어요. 잠시(30초~1분) 후에 다시 시도해 주세요.";
     if (status >= 500) return "Gemini 서버가 일시적으로 응답하지 않아요. 잠시 후 다시 시도해 주세요.";
     return "Gemini 요청에 실패했어요 (HTTP " + status + "). 잠시 후 다시 시도해 주세요.";
   }
 
-  /* Gemini generateContent 호출 → 응답 텍스트(문자열)로 resolve */
-  function geminiFetch(key, model, payload) {
+  /* Gemini 공통 fetch — 45초 타임아웃과 네트워크 오류 문구를 한 곳에서 처리 */
+  function fetchWithTimeout(url, opts) {
     var f = root.fetch;
     if (typeof f !== "function") return Promise.reject(makeErr("이 브라우저에서는 네트워크 요청을 지원하지 않아요."));
     var ctrl = null, timer = null;
     try { if (typeof root.AbortController === "function") ctrl = new root.AbortController(); } catch (e) {}
-    var opts = {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "x-goog-api-key": key },
-      body: JSON.stringify(payload)
-    };
     if (ctrl) opts.signal = ctrl.signal;
     var req;
-    try { req = Promise.resolve(f(API_BASE + encodeURIComponent(model) + ":generateContent", opts)); }
+    try { req = Promise.resolve(f(url, opts)); }
     catch (e) { return Promise.reject(makeErr("네트워크 오류예요. 인터넷 연결을 확인하고 다시 시도해 주세요.")); }
     var timeout = new Promise(function (_, reject) {
       timer = root.setTimeout(function () {
@@ -278,26 +276,106 @@
     });
     return Promise.race([req, timeout]).then(function (res) {
       root.clearTimeout(timer);
-      if (!res) throw makeErr("Gemini 응답이 비어 있어요. 다시 시도해 주세요.");
-      if (!res.ok) {
-        var status = res.status || 0;
-        if (typeof res.text === "function") {
-          return Promise.resolve(res.text()).catch(function () { return ""; }).then(function (txt) { throw makeErr(httpErrorMessage(status, txt)); });
-        }
-        throw makeErr(httpErrorMessage(status, ""));
-      }
-      if (typeof res.text === "function") return Promise.resolve(res.text()).then(function (t) { return t || ""; });
-      if (typeof res.json === "function") return Promise.resolve(res.json()).then(function (j) { return JSON.stringify(j); });
-      return "";
+      return res;
     }, function (err) {
       root.clearTimeout(timer);
       if (err && err.userMessage) throw err;
       if (err && String(err.name) === "AbortError") throw makeErr("응답이 너무 오래 걸려요(45초). 잠시 후 다시 시도해 주세요.");
       throw makeErr("네트워크 오류예요. 인터넷 연결을 확인하고 다시 시도해 주세요.");
+    });
+  }
+  /* 실패 응답을 사용자 문구의 오류로 바꿔 덮는다. status 를 실어 두어 404(모델 없음)를 구분한다. */
+  function httpErrorFromResponse(res) {
+    var status = (res && res.status) || 0;
+    var finish = function (txt) {
+      var e = makeErr(httpErrorMessage(status, txt));
+      e.status = status;
+      e.modelMissing = status === 404;
+      return e;
+    };
+    if (res && typeof res.text === "function") return Promise.resolve(res.text()).catch(function () { return ""; }).then(function (txt) { throw finish(txt); });
+    throw finish("");
+  }
+
+  /* Gemini generateContent 호출 → 응답 텍스트(문자열)로 resolve */
+  function geminiFetch(key, model, payload) {
+    var opts = {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+      body: JSON.stringify(payload)
+    };
+    return fetchWithTimeout(API_BASE + encodeURIComponent(model) + ":generateContent", opts).then(function (res) {
+      if (!res) throw makeErr("Gemini 응답이 비어 있어요. 다시 시도해 주세요.");
+      if (!res.ok) return httpErrorFromResponse(res);
+      if (typeof res.text === "function") return Promise.resolve(res.text()).then(function (t) { return t || ""; });
+      if (typeof res.json === "function") return Promise.resolve(res.json()).then(function (j) { return JSON.stringify(j); });
+      return "";
     }).then(function (raw) {
       var data;
       try { data = JSON.parse(raw); } catch (e) { throw makeErr("Gemini 응답을 읽지 못했어요. 다시 시도해 주세요."); }
       return extractText(data);
+    });
+  }
+
+  /* 이 키로 쓸 수 있는 모델 목록: GET /v1beta/models?key=… */
+  function listGeminiModels(key) {
+    var url = MODELS_URL + "?pageSize=1000&key=" + encodeURIComponent(key);
+    return fetchWithTimeout(url, { method: "GET" }).then(function (res) {
+      if (!res) throw makeErr("사용 가능한 모델 목록을 받지 못했어요. 다시 시도해 주세요.");
+      if (!res.ok) return httpErrorFromResponse(res);
+      if (typeof res.json === "function") return Promise.resolve(res.json()).then(function (j) { return j || {}; });
+      if (typeof res.text === "function") return Promise.resolve(res.text()).then(function (t) { try { return JSON.parse(t || "{}"); } catch (e) { return {}; } });
+      return {};
+    });
+  }
+
+  /* 모델 세대 숫자 (gemini-3.8-flash → 3, gemini-2.5-flash → 2, 별칭 gemini-flash-latest → 0) */
+  function geminiMajor(model) {
+    var m = String(model || "").match(/^gemini-(\d+)/i);
+    return m ? parseInt(m[1], 10) : 0;
+  }
+
+  /* /v1beta/models 응답에서 generateContent 가 되는 Gemini Flash 모델만 골라 가장 좋은 하나를 돌려준다.
+   * 안정 버전(비-lite) > 별칭(latest) > 안정 lite > preview/exp, 같은 등급이면 버전이 높은 쪽.
+   * 방금 404가 난 모델과 TTS·이미지·라이브·오디오·전사 같은 비-대화 모델은 제외한다. */
+  function pickFlashModel(list, failedModel) {
+    var arr = (list && list.models) || [];
+    var best = null, bestScore = -1;
+    arr.forEach(function (m) {
+      if (!m || typeof m.name !== "string") return;
+      var id = m.name.replace(/^models\//, "");
+      var methods = m.supportedGenerationMethods;
+      if (methods && typeof methods.length === "number" && methods.indexOf("generateContent") === -1) return;
+      if (failedModel && id === failedModel) return;
+      if (!/^gemini-/i.test(id) || !/flash/i.test(id)) return;
+      if (/tts|image|audio|live|omni|realtime|transcribe|embedding|nano-banana|robotics|computer|native|cyber/i.test(id)) return;
+      var preview = /preview|exp|experimental/i.test(id);
+      var lite = /lite/i.test(id);
+      var alias = !/^gemini-\d/i.test(id) && /latest$/i.test(id);
+      var ver = 0;
+      var mm = id.match(/^gemini-(\d+)(?:\.(\d+))?/i);
+      if (mm) ver = parseFloat(mm[1] + "." + (mm[2] || "0"));
+      var tier = preview ? 1 : (lite ? 2 : (alias ? 3 : 4));
+      var score = tier * 1000 + ver * 10;
+      if (score > bestScore) { bestScore = score; best = id; }
+    });
+    return best;
+  }
+
+  /* 모델 호출이 404(모델이 더 이상 없음)이면 → 목록을 조회해 실제로 쓸 수 있는 Flash 모델로 1회 자동 재시도하고,
+   * 성공하면 S.model 에 저장해 다음 턴부터는 곧바로 그 모델로 보낸다. */
+  function withModelFallback(key, model, send) {
+    return Promise.resolve().then(function () { return send(model); }).catch(function (err) {
+      if (!err || !(err.modelMissing || err.status === 404)) throw err;
+      return listGeminiModels(key).then(function (list) {
+        var alt = pickFlashModel(list, model);
+        if (!alt) throw makeErr("선택한 모델(" + model + ")이 더 이상 없고, 이 키로 쓸 수 있는 다른 Gemini Flash 모델도 찾지 못했어요. Google AI Studio에서 키를 확인해 주세요.");
+        return send(alt).then(function (out) {
+          S.model = alt;
+          saveStore();
+          return out;
+        });
+      });
     });
   }
 
@@ -372,25 +450,39 @@
     };
   }
 
+  /* 모델 세대에 맞는 generationConfig — 2.5는 thinkingBudget 0(끄기), 3 이상은 thinkingLevel LOW(빠른 응답).
+   * Gemini 3.6 Flash 이상은 temperature·topP가 무시되고, 3 이상에서 thinkingBudget은 400 오류라 보내지 않는다. */
+  function generationConfigFor(model, opts) {
+    var gen = { maxOutputTokens: opts.maxOutputTokens, responseMimeType: "application/json" };
+    if (geminiMajor(model) >= 3) {
+      gen.thinkingConfig = { thinkingLevel: "LOW" };
+    } else {
+      if (typeof opts.temperature === "number") gen.temperature = opts.temperature;
+      if (typeof opts.topP === "number") gen.topP = opts.topP;
+      if (/2\.5/.test(model)) gen.thinkingConfig = { thinkingBudget: 0 };
+    }
+    return gen;
+  }
+
   function callGemini(key, model, userText) {
-    var gen = { temperature: 0.9, topP: 0.95, maxOutputTokens: 2048, responseMimeType: "application/json" };
-    if (/2\.5/.test(model)) gen.thinkingConfig = { thinkingBudget: 0 };
-    var payload = {
-      systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
-      contents: [{ role: "user", parts: [{ text: userText }] }],
-      generationConfig: gen
-    };
-    return geminiFetch(key, model, payload).then(function (text) { return normalizeReply(text); });
+    return withModelFallback(key, model, function (m) {
+      var payload = {
+        systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+        contents: [{ role: "user", parts: [{ text: userText }] }],
+        generationConfig: generationConfigFor(m, { temperature: 0.9, topP: 0.95, maxOutputTokens: 4096 })
+      };
+      return geminiFetch(key, m, payload).then(function (text) { return normalizeReply(text); });
+    });
   }
 
   function pingGemini(key, model) {
-    var gen = { temperature: 0, maxOutputTokens: 64, responseMimeType: "application/json" };
-    if (/2\.5/.test(model)) gen.thinkingConfig = { thinkingBudget: 0 };
-    var payload = {
-      contents: [{ role: "user", parts: [{ text: "Reply with exactly this JSON: {\"ok\":true}" }] }],
-      generationConfig: gen
-    };
-    return geminiFetch(key, model, payload);
+    return withModelFallback(key, model, function (m) {
+      var payload = {
+        contents: [{ role: "user", parts: [{ text: "Reply with exactly this JSON: {\"ok\":true}" }] }],
+        generationConfig: generationConfigFor(m, { temperature: 0, maxOutputTokens: 1024 })
+      };
+      return geminiFetch(key, m, payload);
+    });
   }
 
   /* ---------- prompt building ---------- */
@@ -723,7 +815,9 @@
     ui.testing = true; ui.testResult = null; refresh();
     lastPromise = pingGemini(key, model).then(function () {
       ui.testing = false;
-      ui.testResult = { ok: true, message: "연결 성공! " + model + " 모델로 대화할 수 있어요." };
+      /* 자동 전환이 있었으면 바뀐 모델명으로 안내한다 */
+      var used = S.model;
+      ui.testResult = { ok: true, message: "연결 성공! " + used + " 모델로 대화할 수 있어요." + (used !== model ? " (" + model + " 모델이 없어 " + used + "(으)로 자동 전환했어요)" : "") };
     }).catch(function (err) {
       ui.testing = false;
       ui.testResult = { ok: false, message: errMessage(err, "연결에 실패했어요. 키와 모델을 다시 확인해 주세요.") };
@@ -754,6 +848,15 @@
   }
 
   /* ---------- HTML: AI 설정 bar ---------- */
+  function modelOptions() {
+    var list = MODELS.slice();
+    if (S.model && list.indexOf(S.model) === -1) list.unshift(S.model);
+    return list;
+  }
+  function modelLabel(m) {
+    if (MODEL_LABEL[m]) return MODEL_LABEL[m];
+    return m === DEFAULT_MODEL ? " (권장)" : "";
+  }
   function aiSettingsHtml() {
     var open = ui.aiOpen;
     var keyOn = hasKey();
@@ -767,7 +870,7 @@
         '<p class="small muted" style="margin:0 0 10px">키를 연결하면 <b>선택할 때마다 AI가 실제로 반응</b>하고 대화가 끝없이 이어져요. <b>내 말로 답하기·자유 주제 시작</b>도 열립니다. 키가 없어도 아래 4개 시나리오는 기본 분기 모드로 바로 동작해요.</p>' +
         '<div class="row dlg-key-row">' +
           '<input id="dlgKey" class="dlg-input" type="password" autocomplete="off" spellcheck="false" placeholder="' + (keyOn ? "•••• 저장된 키 사용 중 · 바꾸려면 새 키 입력" : "Gemini API 키 붙여넣기 (AIza…)") + '" aria-label="Gemini API 키">' +
-          '<select id="dlgModel" aria-label="Gemini 모델">' + MODELS.map(function (m) { return '<option value="' + m + '"' + (S.model === m ? " selected" : "") + '>' + m + (m === DEFAULT_MODEL ? " (권장)" : " (대체)") + '</option>'; }).join("") + '</select>' +
+          '<select id="dlgModel" aria-label="Gemini 모델">' + modelOptions().map(function (m) { return '<option value="' + esc(m) + '"' + (S.model === m ? " selected" : "") + '>' + esc(m + modelLabel(m)) + '</option>'; }).join("") + '</select>' +
           '<button type="button" class="btn" data-dlg-test' + (ui.testing ? " disabled" : "") + '>' + (ui.testing ? "확인 중…" : "연결 테스트") + '</button>' +
           '<button type="button" class="btn danger" data-dlg-key-clear>키 삭제</button>' +
         '</div>' +
@@ -1087,7 +1190,8 @@
     var t = e.target;
     if (!t) return false;
     if (t.id === "dlgModel") {
-      S.model = MODELS.indexOf(t.value) >= 0 ? t.value : DEFAULT_MODEL;
+      var picked = String(t.value || "");
+      S.model = modelOptions().indexOf(picked) >= 0 ? picked : DEFAULT_MODEL;
       ui.testResult = null; /* 모델을 바꾸면 지난 모델의 테스트 결과는 더 이상 유효하지 않다 */
       saveStore(); toast("모델: " + S.model); refresh();
       return true;
@@ -1137,6 +1241,7 @@
     _lastPromise: function () { return lastPromise || Promise.resolve(); },
     _normalize: normalizeReply,
     _parse: parseJsonLoose,
-    _buildPrompt: buildPrompt
+    _buildPrompt: buildPrompt,
+    _pickModel: pickFlashModel
   };
 })(window);
