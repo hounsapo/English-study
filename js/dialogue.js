@@ -136,9 +136,19 @@
   function saveStore() { try { root.localStorage.setItem(STORE_KEY, JSON.stringify(S)); } catch (e) {} }
 
   /* ---------- Gemini API key (this browser only) ---------- */
-  function getKey() { try { return root.localStorage.getItem(KEY_KEY) || ""; } catch (e) { return ""; } }
+  /* 붙여넣기·줄바꿈·보이지 않는 문자(ZWSP/BOM)를 걸러 낸 키. Gemini 키에는 공백이 들어가지 않는다. */
+  function cleanKey(k) { return String(k == null ? "" : k).replace(/[\s\u200B-\u200D\uFEFF]+/g, ""); }
+  /* localStorage를 못 쓸 때(프라이빗 모드·용량 초과·차단)에도 키를 기억하도록 두는 메모리 백업. null = 아직 저장한 적 없음 */
+  var memKey = null;
+  function getKey() {
+    if (memKey !== null) return memKey;
+    try { return cleanKey(root.localStorage.getItem(KEY_KEY) || ""); } catch (e) { return ""; }
+  }
   function setKey(k) {
-    try { if (k) root.localStorage.setItem(KEY_KEY, k); else root.localStorage.removeItem(KEY_KEY); } catch (e) {}
+    var v = cleanKey(k);
+    memKey = v;
+    try { if (v) root.localStorage.setItem(KEY_KEY, v); else root.localStorage.removeItem(KEY_KEY); } catch (e) {}
+    return v;
   }
   function hasKey() { return !!getKey(); }
 
@@ -702,9 +712,13 @@
   }
 
   function runTest() {
+    if (ui.testing) return;
+    /* 입력칸에 아직 저장되지 않은 새 키가 있으면 먼저 저장한다. 입력칸이 비어 있으면 저장된 키(getKey)로 테스트. */
+    var input = root.document ? root.document.getElementById("dlgKey") : null;
+    var typed = input ? cleanKey(input.value) : "";
+    if (typed && typed !== getKey()) { setKey(typed); ui.testResult = null; syncAiPanelDom(); }
     var key = getKey();
     if (!key) { ui.testResult = { ok: false, message: "먼저 Gemini API 키를 입력해 주세요." }; refresh(); return; }
-    if (ui.testing) return;
     var model = S.model;
     ui.testing = true; ui.testResult = null; refresh();
     lastPromise = pingGemini(key, model).then(function () {
@@ -714,6 +728,29 @@
       ui.testing = false;
       ui.testResult = { ok: false, message: errMessage(err, "연결에 실패했어요. 키와 모델을 다시 확인해 주세요.") };
     }).then(function () { refresh(); });
+  }
+
+  /* AI 설정 패널의 키 상태(배지·placeholder·테스트 결과 배너·테스트 버튼)만 제자리에서 맞춘다.
+   * 입력 중에는 전체 재렌더(refresh)를 하지 않아야 포커스와 커서를 잃지 않고,
+   * 모바일에서 연결 테스트 버튼을 눌렀을 때 blur(change) 재렌더가 클릭을 삼키지 않는다. */
+  function syncAiPanelDom() {
+    var d = root.document;
+    if (!d) return;
+    var card = d.querySelector(".dlg-ai");
+    if (!card) return;
+    var keyOn = hasKey();
+    if (card.classList) card.classList.toggle("connected", keyOn);
+    var pill = card.querySelector(".dlg-ai-bar .pill");
+    if (pill) {
+      if (pill.classList) pill.classList.toggle("green", keyOn);
+      pill.textContent = keyOn ? "🔗 Gemini 연결됨 · 무한 대화" : "미연결 · 기본 분기 모드";
+    }
+    var input = d.getElementById("dlgKey");
+    if (input) input.setAttribute("placeholder", keyOn ? "•••• 저장된 키 사용 중 · 바꾸려면 새 키 입력" : "Gemini API 키 붙여넣기 (AIza…)");
+    var res = card.querySelector(".dlg-test");
+    if (res && !ui.testResult && res.parentNode) res.parentNode.removeChild(res);
+    var testBtn = card.querySelector("[data-dlg-test]");
+    if (testBtn) { testBtn.disabled = !!ui.testing; testBtn.textContent = ui.testing ? "확인 중…" : "연결 테스트"; }
   }
 
   /* ---------- HTML: AI 설정 bar ---------- */
@@ -1032,7 +1069,12 @@
   function onInput(e) {
     var t = e.target;
     if (!t) return false;
-    if (t.id === "dlgKey") { setKey(String(t.value || "").trim()); return true; }
+    if (t.id === "dlgKey") {
+      setKey(t.value);
+      ui.testResult = null; /* 키가 바뀌는 순간 지난 연결 테스트 결과(빨간 오류 배너)는 바로 지운다 */
+      syncAiPanelDom();
+      return true;
+    }
     if (t.id === "dlgTopic") { ui.topicDraft = t.value; return true; }
     if (t.id === "dlgFree") {
       var sess = curSession();
@@ -1046,12 +1088,16 @@
     if (!t) return false;
     if (t.id === "dlgModel") {
       S.model = MODELS.indexOf(t.value) >= 0 ? t.value : DEFAULT_MODEL;
+      ui.testResult = null; /* 모델을 바꾸면 지난 모델의 테스트 결과는 더 이상 유효하지 않다 */
       saveStore(); toast("모델: " + S.model); refresh();
       return true;
     }
     if (t.id === "dlgKey") {
-      setKey(String(t.value || "").trim()); refresh();
-      toast(getKey() ? "키를 이 브라우저에 저장했어요" : "키를 비웠어요");
+      /* blur·Enter 커밋: 저장하고 패널만 제자리 갱신(전체 재렌더 없이 → 버튼 클릭이 삼켜지지 않음) */
+      var saved = setKey(t.value);
+      ui.testResult = null;
+      syncAiPanelDom();
+      toast(saved ? "키를 이 브라우저에 저장했어요" : "키를 비웠어요");
       return true;
     }
     return false;
@@ -1065,7 +1111,14 @@
       return true;
     }
     if (id === "dlgTopic") { e.preventDefault(); ui.topicDraft = e.target.value; startTopic(e.target.value); return true; }
-    if (id === "dlgKey") { e.preventDefault(); setKey(String(e.target.value || "").trim()); refresh(); toast(getKey() ? "키를 이 브라우저에 저장했어요" : "키를 비웠어요"); return true; }
+    if (id === "dlgKey") {
+      e.preventDefault();
+      var saved = setKey(e.target.value);
+      ui.testResult = null;
+      syncAiPanelDom();
+      toast(saved ? "키를 이 브라우저에 저장했어요" : "키를 비웠어요");
+      return true;
+    }
     return false;
   }
 

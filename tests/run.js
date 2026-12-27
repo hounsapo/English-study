@@ -1007,6 +1007,111 @@ test("dialogue AI: 연결 테스트 button pings Gemini and reports success/fail
   });
 });
 
+test("dialogue AI settings regression: stale key error banner clears on key save; empty field tests with the stored key", function () {
+  var ctx = loadApp();
+  var d = ctx.document, w = ctx.window;
+  var calls = mockGemini(ctx, function () {
+    return { ok: true, status: 200, text: JSON.stringify({ candidates: [{ content: { parts: [{ text: '{"ok":true}' }] } }] }) };
+  });
+  go(ctx, "#/dialogue");
+  d.querySelector("[data-dlg-ai-toggle]").click();
+  /* ① 빈 칸으로 연결 테스트 → 오류 배너 표시, 네트워크 호출 없음 */
+  assert.strictEqual(d.getElementById("dlgKey").value, "");
+  d.querySelector("[data-dlg-test]").click();
+  var res = d.querySelector(".dlg-test");
+  assert.ok(res && res.classList.contains("no") && /먼저 Gemini API 키를 입력해 주세요\./.test(res.textContent), res && res.textContent);
+  assert.ok(/미연결 · 기본 분기 모드/.test(d.querySelector(".dlg-ai-bar").textContent));
+  assert.strictEqual(calls.length, 0, "no fetch without a key");
+  /* ② 키 입력 → 즉시 저장(공백 제거) + 오류 배너 즉시 사라짐 + Gemini 연결됨 배지 (전체 재렌더 없이 제자리 갱신) */
+  var k = d.getElementById("dlgKey");
+  k.value = "  AIzaNEW-KEY-123\n";
+  k.dispatchEvent(new w.Event("input", { bubbles: true }));
+  assert.strictEqual(w.localStorage.getItem("english_study_gemini_key_v1"), "AIzaNEW-KEY-123", "trimmed key stored in localStorage");
+  assert.strictEqual(d.querySelector(".dlg-test"), null, "error banner gone immediately after key input");
+  assert.strictEqual(d.getElementById("dlgKey"), k, "input element kept (focus/caret not lost while typing)");
+  assert.ok(/Gemini 연결됨 · 무한 대화/.test(d.querySelector(".dlg-ai-bar").textContent), "badge flips to connected");
+  assert.ok(d.querySelector(".dlg-ai").classList.contains("connected"), "card connected style");
+  assert.ok(/저장된 키 사용 중/.test(d.getElementById("dlgKey").getAttribute("placeholder")));
+  assert.strictEqual(w.Dialogue._state().ui.testResult, null);
+  /* blur(change) 커밋도 배너를 되살리지 않는다 */
+  k.dispatchEvent(new w.Event("change", { bubbles: true }));
+  assert.strictEqual(d.querySelector(".dlg-test"), null, "change commit keeps the banner cleared");
+  assert.strictEqual(d.getElementById("dlgKey"), k, "change commit does not re-render (mobile tap on 연결 테스트 not swallowed)");
+  /* ③ 저장된 키만 있고 입력칸이 빈 상태에서 연결 테스트 → 저장된 키로 ping, '먼저 … 입력' 미노출 */
+  go(ctx, "#/dialogue");
+  var empty = d.getElementById("dlgKey");
+  assert.ok(empty, "AI settings stays open");
+  assert.strictEqual(empty.value, "", "field renders empty once the key is stored");
+  assert.ok(/저장된 키 사용 중/.test(empty.getAttribute("placeholder")));
+  d.querySelector("[data-dlg-test]").click();
+  return tick(5).then(function () { return w.Dialogue._lastPromise(); }).then(function () { return tick(5); }).then(function () {
+    assert.strictEqual(calls.length, 1, "ping sent with the stored key");
+    assert.ok(calls[0].url.indexOf("gemini-2.5-flash:generateContent") !== -1, calls[0].url);
+    assert.strictEqual(calls[0].headers["x-goog-api-key"], "AIzaNEW-KEY-123");
+    var okRes = d.querySelector(".dlg-test");
+    assert.ok(okRes && okRes.classList.contains("ok") && /연결 성공/.test(okRes.textContent), okRes && okRes.textContent);
+    assert.ok(d.getElementById("app").textContent.indexOf("먼저 Gemini API 키를 입력") === -1, "no '먼저 … 입력' banner");
+    /* 모델을 바꾸면 지난 테스트 결과 배너는 지워진다 */
+    var sel = d.getElementById("dlgModel");
+    sel.value = "gemini-2.0-flash";
+    sel.dispatchEvent(new w.Event("change", { bubbles: true }));
+    assert.strictEqual(d.querySelector(".dlg-test"), null, "model change clears the old test result");
+    assert.strictEqual(w.Dialogue._state().ui.testResult, null);
+    /* 연결 테스트를 누를 때 이미 입력칸에 있는 새 키도 먼저 저장한 뒤 그 키로 테스트 */
+    var k3 = d.getElementById("dlgKey");
+    k3.value = "AIzaUNSAVED-777";
+    d.querySelector("[data-dlg-test]").click();
+    return tick(5);
+  }).then(function () { return w.Dialogue._lastPromise(); }).then(function () { return tick(5); }).then(function () {
+    assert.strictEqual(calls.length, 2);
+    assert.strictEqual(calls[1].headers["x-goog-api-key"], "AIzaUNSAVED-777");
+    assert.strictEqual(w.localStorage.getItem("english_study_gemini_key_v1"), "AIzaUNSAVED-777", "key typed into the field is saved before testing");
+    assert.ok(/Gemini 연결됨 · 무한 대화/.test(d.querySelector(".dlg-ai-bar").textContent));
+    ctx.dom.window.close();
+  });
+});
+
+test("dialogue AI settings: stored key with stray whitespace is cleaned on read; localStorage write failure keeps the key in memory", function () {
+  var ctx = loadApp({ ls: { english_study_gemini_key_v1: " AIzaPADDED-KEY \n" } });
+  var d = ctx.document, w = ctx.window;
+  var calls = mockGemini(ctx, function () {
+    return { ok: true, status: 200, text: JSON.stringify({ candidates: [{ content: { parts: [{ text: '{"ok":true}' }] } }] }) };
+  });
+  go(ctx, "#/dialogue");
+  assert.ok(/Gemini 연결됨 · 무한 대화/.test(d.querySelector(".dlg-ai-bar").textContent), "padded stored key still counts as connected");
+  assert.strictEqual(w.Dialogue._state().getKey(), "AIzaPADDED-KEY", "whitespace stripped on read");
+  d.querySelector("[data-dlg-ai-toggle]").click();
+  d.querySelector("[data-dlg-test]").click();
+  return tick(5).then(function () { return w.Dialogue._lastPromise(); }).then(function () { return tick(5); }).then(function () {
+    assert.strictEqual(calls.length, 1);
+    assert.strictEqual(calls[0].headers["x-goog-api-key"], "AIzaPADDED-KEY");
+    ctx.dom.window.close();
+    /* localStorage 쓰기가 막힌 환경(프라이빗 모드·용량 초과)에서도 방금 넣은 키로 테스트가 된다 */
+    var ctx2 = loadApp();
+    var d2 = ctx2.document, w2 = ctx2.window;
+    var calls2 = mockGemini(ctx2, function () {
+      return { ok: true, status: 200, text: JSON.stringify({ candidates: [{ content: { parts: [{ text: '{"ok":true}' }] } }] }) };
+    });
+    var origSet = w2.Storage.prototype.setItem;
+    w2.Storage.prototype.setItem = function () { throw new Error("QuotaExceededError"); };
+    go(ctx2, "#/dialogue");
+    d2.querySelector("[data-dlg-ai-toggle]").click();
+    var k = d2.getElementById("dlgKey");
+    k.value = "AIzaMEM-KEY-55";
+    k.dispatchEvent(new w2.Event("input", { bubbles: true }));
+    assert.ok(/Gemini 연결됨 · 무한 대화/.test(d2.querySelector(".dlg-ai-bar").textContent), "memory fallback keeps connected state");
+    d2.querySelector("[data-dlg-test]").click();
+    return tick(5).then(function () { return w2.Dialogue._lastPromise(); }).then(function () { return tick(5); }).then(function () {
+      w2.Storage.prototype.setItem = origSet;
+      assert.strictEqual(calls2.length, 1, "ping still sent when localStorage write fails");
+      assert.strictEqual(calls2[0].headers["x-goog-api-key"], "AIzaMEM-KEY-55");
+      var res = d2.querySelector(".dlg-test");
+      assert.ok(res && res.classList.contains("ok") && !/먼저 Gemini API 키를 입력/.test(res.textContent), res && res.textContent);
+      ctx2.dom.window.close();
+    });
+  });
+});
+
 test("dialogue scenes: every scenario ships a lightweight illustration on disk, on its hub card and in the chat header banner", function () {
   var vm = require("vm");
   var dataCtx = { window: {}, console: console };
