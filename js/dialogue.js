@@ -19,6 +19,8 @@
   var STORE_KEY = "english_study_dialogue_v1";
   var KEY_KEY = "english_study_gemini_key_v1";
   var MODELS = ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"];
+  /* 서버 과부하(5xx)·무료 한도(429)일 때 목록 조회 없이 곧바로 순차 재시도할 안정 대체 모델 순서 */
+  var FALLBACK_ORDER = ["gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-3.8-flash"];
   var MODEL_LABEL = { "gemini-3.8-flash": " (권장)", "gemini-3.6-flash": " (대체)", "gemini-3.5-flash-lite": " (경량)" };
   var LEGACY_MODELS = ["gemini-2.5-flash", "gemini-2.0-flash"]; /* 2026년에 종료된 모델 — 저장돼 있으면 기본 모델로 옮김 */
   var DEFAULT_MODEL = "gemini-3.8-flash";
@@ -362,20 +364,57 @@
     return best;
   }
 
-  /* 모델 호출이 404(모델이 더 이상 없음)이면 → 목록을 조회해 실제로 쓸 수 있는 Flash 모델로 1회 자동 재시도하고,
-   * 성공하면 S.model 에 저장해 다음 턴부터는 곧바로 그 모델로 보낸다. */
+  /* 이번 요청에서 모델이 자동 전환됐으면 { from, to, reason: "missing"|"limit"|"server" }, 아니면 null */
+  var lastSwitch = null;
+  function isTransientModelError(err) {
+    return !!(err && typeof err.status === "number" && (err.status >= 500 || err.status === 429));
+  }
+  function switchReasonText(reason) {
+    if (reason === "missing") return "모델이 없어";
+    if (reason === "limit") return "무료 한도에 걸려";
+    return "서버가 응답하지 않아";
+  }
+
+  /* 모델 호출이 404(모델이 더 이상 없음)이면 → 목록을 조회해 실제로 쓸 수 있는 Flash 모델로 1회 자동 재시도.
+   * 5xx(과부하)·429(한도)이면 → 사전 정의된 안정 대체 후보를 목록 조회 없이 즉시 순차 재시도.
+   * 성공하면 S.model 에 저장해 다음 턴부터는 곧바로 그 모델로 보내고 lastSwitch 에 남긴다. */
   function withModelFallback(key, model, send) {
+    lastSwitch = null;
+    var switched = function (alt, reason) {
+      S.model = alt;
+      saveStore();
+      lastSwitch = { from: model, to: alt, reason: reason };
+    };
     return Promise.resolve().then(function () { return send(model); }).catch(function (err) {
-      if (!err || !(err.modelMissing || err.status === 404)) throw err;
-      return listGeminiModels(key).then(function (list) {
-        var alt = pickFlashModel(list, model);
-        if (!alt) throw makeErr("선택한 모델(" + model + ")이 더 이상 없고, 이 키로 쓸 수 있는 다른 Gemini Flash 모델도 찾지 못했어요. Google AI Studio에서 키를 확인해 주세요.");
-        return send(alt).then(function (out) {
-          S.model = alt;
-          saveStore();
-          return out;
+      if (!err) throw err;
+      if (err.modelMissing || err.status === 404) {
+        return listGeminiModels(key).then(function (list) {
+          var alt = pickFlashModel(list, model);
+          if (!alt) throw makeErr("선택한 모델(" + model + ")이 더 이상 없고, 이 키로 쓸 수 있는 다른 Gemini Flash 모델도 찾지 못했어요. Google AI Studio에서 키를 확인해 주세요.");
+          return send(alt).then(function (out) {
+            switched(alt, "missing");
+            return out;
+          });
         });
-      });
+      }
+      if (!isTransientModelError(err)) throw err;
+      var reason = err.status === 429 ? "limit" : "server";
+      var candidates = FALLBACK_ORDER.filter(function (m) { return m !== model; });
+      var lastErr = err;
+      function tryNext(i) {
+        if (i >= candidates.length) throw lastErr;
+        var alt = candidates[i];
+        return Promise.resolve().then(function () { return send(alt); }).then(function (out) {
+          switched(alt, reason);
+          return out;
+        }, function (e2) {
+          lastErr = e2;
+          if (e2 && (e2.modelMissing || e2.status === 404)) { reason = "missing"; return tryNext(i + 1); }
+          if (isTransientModelError(e2)) { reason = e2.status === 429 ? "limit" : "server"; return tryNext(i + 1); }
+          throw e2;
+        });
+      }
+      return tryNext(0);
     });
   }
 
@@ -560,12 +599,16 @@
       saveStore();
       return Promise.resolve();
     }
-    ui.busy = true; sess.error = null; saveStore();
+    ui.busy = true; sess.error = null; sess.switchedFrom = null; saveStore();
     var p = callGemini(key, S.model, buildPrompt(sess, action))
       .then(function (reply) {
         applyReply(sess, reply, action);
         sess.error = null;
         sess.lastAction = null;
+        if (lastSwitch) {
+          sess.switchedFrom = { from: lastSwitch.from, to: lastSwitch.to, reason: lastSwitch.reason };
+          toast("응답이 불안정해 " + lastSwitch.to + "(으)로 자동 전환했어요");
+        }
       })
       .catch(function (err) {
         sess.error = { message: errMessage(err, "요청을 처리하지 못했어요. 다시 시도해 주세요.") };
@@ -815,9 +858,10 @@
     ui.testing = true; ui.testResult = null; refresh();
     lastPromise = pingGemini(key, model).then(function () {
       ui.testing = false;
-      /* 자동 전환이 있었으면 바뀐 모델명으로 안내한다 */
+      /* 자동 전환이 있었으면 바뀐 모델명과 이유로 안내한다 */
       var used = S.model;
-      ui.testResult = { ok: true, message: "연결 성공! " + used + " 모델로 대화할 수 있어요." + (used !== model ? " (" + model + " 모델이 없어 " + used + "(으)로 자동 전환했어요)" : "") };
+      var why = lastSwitch ? switchReasonText(lastSwitch.reason) : "모델이 없어";
+      ui.testResult = { ok: true, message: "연결 성공! " + used + " 모델로 대화할 수 있어요." + (used !== model ? " (" + model + " " + why + " " + used + "(으)로 자동 전환했어요)" : "") };
     }).catch(function (err) {
       ui.testing = false;
       ui.testResult = { ok: false, message: errMessage(err, "연결에 실패했어요. 키와 모델을 다시 확인해 주세요.") };
@@ -1074,6 +1118,9 @@
     h += '<div class="dlg-chat">';
     h += '<div class="dlg-meta small muted">' + (scn ? (esc(scn.emoji || "") + " " + esc(scn.desc || "")) : esc(sess.topic || sess.desc || "")) + '</div>';
     (sess.messages || []).forEach(function (m) { h += messageHtml(sess, m); });
+    if (sess.switchedFrom && sess.switchedFrom.from && sess.switchedFrom.to) {
+      h += '<div class="tip dlg-switch" data-dlg-switch><b>🔄 모델 자동 전환</b> ' + esc(switchReasonText(sess.switchedFrom.reason)) + ' ' + esc(sess.switchedFrom.from) + ' → ' + esc(sess.switchedFrom.to) + '(으)로 답했어요. 다음 턴부터 이 모델로 바로 연결해요.</div>';
+    }
     if (ui.busy) h += '<div class="dlg-msg dlg-partner dlg-typing"><div class="dlg-who">' + esc(sess.partnerName) + '</div><div class="dlg-bubble"><span class="dlg-dots">●●●</span> 답하는 중…</div></div>';
     if (sess.error) h += errorHtml(sess);
     if (!ui.busy && sess.ended && !sess.error) h += endCardHtml(sess, scn);
@@ -1242,6 +1289,7 @@
     _normalize: normalizeReply,
     _parse: parseJsonLoose,
     _buildPrompt: buildPrompt,
-    _pickModel: pickFlashModel
+    _pickModel: pickFlashModel,
+    _lastSwitch: function () { return lastSwitch; }
   };
 })(window);

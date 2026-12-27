@@ -775,7 +775,8 @@ test("dialogue AI: 429 / bad JSON / network / invalid key errors keep history an
     assert.ok(d.getElementById("app").textContent.indexOf("Recovered reply") !== -1);
     assert.strictEqual(d.querySelectorAll("[data-dlg-option]").length, 3);
     assert.ok(d.getElementById("app").textContent.indexOf(re.turns[0].options[0].en) !== -1, "earlier history retained");
-    assert.strictEqual(calls.length, 5);
+    /* 429는 사전 정의 대체 후보 2개(3.6·3.5-lite)까지 즉시 재시도한 뒤 마지막 에러를 보여 준다: 3 + 1 + 1 + 1 + 1 = 7 */
+    assert.strictEqual(calls.length, 7, "429 falls back through the 2 alternative models, then bad JSON / network / bad key each take 1 call");
     ctx.dom.window.close();
   });
 });
@@ -1195,6 +1196,47 @@ test("dialogue AI: model 404 → GET /v1beta/models with the key → auto-retry 
     assert.ok(calls[3].url.indexOf("gemini-3.8-flash:generateContent") !== -1, calls[3].url);
     assert.ok(d.getElementById("app").textContent.indexOf("Recovered reply") !== -1);
     assert.strictEqual(JSON.parse(w.localStorage.getItem("english_study_dialogue_v1")).model, "gemini-3.8-flash");
+    ctx.dom.window.close();
+  });
+});
+
+test("dialogue AI: 503 → instant fallback through the predefined order without a model list call → model saved and switch notice shown", function () {
+  var store = { v: 1, model: "gemini-3.8-flash", sessions: {}, order: [], saved: [] };
+  var ctx = loadApp({ ls: { english_study_gemini_key_v1: "AIza503KEY", english_study_dialogue_v1: JSON.stringify(store) } });
+  var d = ctx.document, w = ctx.window;
+  var overloaded = JSON.stringify({ error: { code: 503, status: "UNAVAILABLE", message: "The model is overloaded. Please try again later." } });
+  var calls = mockGemini(ctx, function (call, i) {
+    if (call.url.indexOf("gemini-3.8-flash:generateContent") !== -1) return { status: 503, text: overloaded };
+    if (call.url.indexOf("gemini-3.6-flash:generateContent") !== -1) return { status: 503, text: overloaded };
+    return gemReply("Fallback reply " + (i + 1));
+  });
+  go(ctx, "#/dialogue");
+  var golf = w.DIALOGUE_SCENARIOS[0];
+  d.querySelector("[data-dlg-scenario='" + golf.id + "']").click();
+  return tick(30).then(function () {
+    d.querySelector('[data-dlg-option="0"]').click();
+    return tick(10);
+  }).then(function () { return w.Dialogue._lastPromise(); }).then(function () { return tick(10); }).then(function () {
+    assert.strictEqual(calls.length, 3, "503 → 3.8-flash, 3.6-flash (both 503) → 3.5-flash-lite succeeds; no model-list GET");
+    assert.ok(calls[0].url.indexOf("gemini-3.8-flash:generateContent") !== -1, calls[0].url);
+    assert.ok(calls[1].url.indexOf("gemini-3.6-flash:generateContent") !== -1, calls[1].url);
+    assert.ok(calls[2].url.indexOf("gemini-3.5-flash-lite:generateContent") !== -1, calls[2].url);
+    calls.forEach(function (c) { assert.strictEqual(c.opts.method, "POST", "no extra model-list lookup"); });
+    assert.ok(d.getElementById("app").textContent.indexOf("Fallback reply") !== -1, "reply shown after the instant fallback");
+    assert.ok(!d.querySelector(".dlg-error"), "no error card left behind");
+    assert.strictEqual(w.Dialogue._state().store.model, "gemini-3.5-flash-lite", "fallback model saved in memory");
+    assert.strictEqual(JSON.parse(w.localStorage.getItem("english_study_dialogue_v1")).model, "gemini-3.5-flash-lite", "fallback model persisted for the next turn");
+    var notice = d.querySelector("[data-dlg-switch]");
+    assert.ok(notice && /자동 전환/.test(notice.textContent) && /gemini-3\.8-flash/.test(notice.textContent) && /gemini-3\.5-flash-lite/.test(notice.textContent), notice && notice.textContent);
+    var sw = w.Dialogue._lastSwitch();
+    assert.ok(sw && sw.from === "gemini-3.8-flash" && sw.to === "gemini-3.5-flash-lite" && sw.reason === "server", JSON.stringify(sw));
+    /* 다음 턴은 대체 모델을 곧바로 호출하고, 전환 안내는 지난 턴 안내라 사라진다 */
+    d.querySelector('[data-dlg-option="1"]').click();
+    return tick(10);
+  }).then(function () { return w.Dialogue._lastPromise(); }).then(function () { return tick(10); }).then(function () {
+    assert.strictEqual(calls.length, 4, "next turn goes straight to the fallback model");
+    assert.ok(calls[3].url.indexOf("gemini-3.5-flash-lite:generateContent") !== -1, calls[3].url);
+    assert.ok(!d.querySelector("[data-dlg-switch]"), "notice cleared on the next turn");
     ctx.dom.window.close();
   });
 });
