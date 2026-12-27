@@ -1688,7 +1688,7 @@ test("dialogue: a browser that already has a Gemini key saved still defaults to 
 });
 
 /* ---------------- 대화방 다크그린 카드 리디자인 ---------------- */
-test("dialogue redesign: dark-green hero card (뜻 보기 hidden by default), collapsed history, tip toggle, question-answering option rule", function () {
+test("dialogue redesign: dark-green hero card (뜻 숨기기 shown by default), collapsed history, tip toggle, question-answering option rule", function () {
   var ctx = loadApp();
   var d = ctx.document, w = ctx.window;
   go(ctx, "#/dialogue");
@@ -1702,13 +1702,13 @@ test("dialogue redesign: dark-green hero card (뜻 보기 hidden by default), co
     assert.strictEqual(hero.querySelector(".dlg-hero-scn").textContent, "골프 라운딩", "scenario name on the card");
     assert.ok(hero.querySelector(".dlg-hero-quote").textContent.indexOf(golf.opening.en) !== -1, "opening line in the card");
     var ko = hero.querySelector(".dlg-hero-ko");
-    assert.ok(ko && ko.hidden === true, "Korean meaning is hidden by default");
-    assert.strictEqual(hero.querySelector("[data-dlg-ko-toggle]").textContent, "뜻 보기");
+    assert.ok(ko && ko.hidden === false, "Korean meaning is shown by default");
+    assert.strictEqual(hero.querySelector("[data-dlg-ko-toggle]").textContent, "뜻 숨기기");
     assert.ok(hero.querySelector(".dlg-hero-btn[data-speak]"), "듣기 button speaks the line");
     hero.querySelector("[data-dlg-ko-toggle]").click();
-    assert.strictEqual(d.querySelector(".dlg-hero-ko").hidden, false, "뜻 보기 reveals the Korean meaning");
-    assert.strictEqual(d.querySelector("[data-dlg-ko-toggle]").textContent, "뜻 숨기기");
-    assert.strictEqual(d.querySelectorAll(".dlg-msg").length, 1, "뜻 보기 did not pick an option");
+    assert.strictEqual(d.querySelector(".dlg-hero-ko").hidden, true, "뜻 숨기기 hides the Korean meaning");
+    assert.strictEqual(d.querySelector("[data-dlg-ko-toggle]").textContent, "뜻 보기");
+    assert.strictEqual(d.querySelectorAll(".dlg-msg").length, 1, "뜻 숨기기 did not pick an option");
     /* 선택지 진행: 톤 배지 순서·카드 구조 */
     var opts = d.querySelectorAll(".dlg-opt");
     assert.strictEqual(opts.length, 3);
@@ -1729,7 +1729,7 @@ test("dialogue redesign: dark-green hero card (뜻 보기 hidden by default), co
     toggle.click();
     assert.strictEqual(d.querySelector("[data-dlg-history]").hidden, false, "history expands on tap");
     assert.ok(d.querySelector(".dlg-hero-quote").textContent.indexOf(golf.replies[0].casual.en) !== -1, "new partner reply lands in the hero card");
-    assert.strictEqual(d.querySelector(".dlg-hero-ko").hidden, true, "each new partner line starts with its meaning hidden");
+    assert.strictEqual(d.querySelector(".dlg-hero-ko").hidden, false, "each new partner line starts with its meaning shown");
     /* 진행 중인 서버·Gemini 프롬프트에도 '질문엔 답하기' 규칙이 실린다 */
     var sess = w.Dialogue._state().store.sessions[w.location.hash.split("/")[2]];
     var prompt = w.Dialogue._buildPrompt(sess, "choose");

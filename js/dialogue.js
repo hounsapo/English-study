@@ -1224,10 +1224,14 @@
     if (m.evaluated && !skipFix) h += fixHtml(m);
     return h + '</div>';
   }
-  /* 지금 상대의 대사 — 깊은 포레스트 그린 카드 (듣기 · 뜻 보기[기본 숨김] · 📌 저장) */
+  /* 지금 상대의 대사 — 깊은 포레스트 그린 카드 (듣기 · 뜻 숨기기[기본 표시] · 📌 저장) */
+  function heroKoOpen(key) {
+    /* 아직 버튼을 누르지 않은 대사는 전역 '한글 해석' 설정을 따른다(기본 켜짐 → 한글 해석 표시). */
+    return ui.heroKo[key] === undefined ? !!S.showKo : !!ui.heroKo[key];
+  }
   function heroHtml(sess, m, idx, scn) {
     var key = String(idx);
-    var koOpen = !!ui.heroKo[key];
+    var koOpen = heroKoOpen(key);
     var koHtml = "";
     if (m.ko && (S.showKo || koOpen)) koHtml = '<div class="dlg-ko dlg-hero-ko"' + (koOpen ? "" : " hidden") + '>' + esc(m.ko) + '</div>';
     var saveId = "msg:" + hashStr(m.en);
@@ -1417,7 +1421,7 @@
     if (t.closest("[data-dlg-ai-open]")) { ui.aiOpen = true; refresh(); revealAiPanel(); return true; }
     /* 대사 카드 '뜻 보기/뜻 숨기기' · 지난 대화 접기/보기 · 선택지 팁 — 모두 화면 안 토글이라 선택지 선택으로 새지 않게 먼저 처리한다 */
     var koT = t.closest("[data-dlg-ko-toggle]");
-    if (koT) { var hk = koT.getAttribute("data-dlg-ko-toggle") || ""; ui.heroKo[hk] = !ui.heroKo[hk]; refresh(); return true; }
+    if (koT) { var hk = koT.getAttribute("data-dlg-ko-toggle") || ""; ui.heroKo[hk] = !heroKoOpen(hk); refresh(); return true; }
     if (t.closest("[data-dlg-hist-toggle]")) { ui.histOpen = !ui.histOpen; refresh(); return true; }
     var tipT = t.closest("[data-dlg-tip]");
     if (tipT) { var tk = tipT.getAttribute("data-dlg-tip") || ""; ui.tipOpen[tk] = !ui.tipOpen[tk]; refresh(); return true; }
