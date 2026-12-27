@@ -1363,7 +1363,7 @@
 
     if (!sess.ended && !ui.busy && sess.options && sess.options.length) {
       h += '<div class="dlg-options" aria-label="다음 말 고르기"><div class="dlg-options-head">' +
-        '<span class="dlg-options-title">말다리 선택지</span><span class="dlg-options-sub">(원하는 뉘앙스를 골라 보세요)</span></div>';
+        '<span class="dlg-options-title">말다리 선택지</span> <span class="dlg-options-sub">(원하는 뉘앙스를 골라 보세요)</span></div>';
       sess.options.forEach(function (o, i) { h += optionHtml(o, i); });
       h += '</div>';
     }
