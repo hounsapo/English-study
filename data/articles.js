@@ -4,6 +4,254 @@
  */
 window.ARTICLES = [
   {
+    "id": "d20261229",
+    "date": "2026-12-29",
+    "dateLabel": "2026년 12월 29일 (화)",
+    "title": "美 쿠바 공습에 금융시장 출렁…한국 경제 '유가·환율·운임' 삼중 변수",
+    "outlet": "이비엔뉴스 (EBN)",
+    "url": "https://www.ebn.co.kr/news/articleView.html?idxno=1735336",
+    "published": "2026년 12월 28일 18:54 (KST, EBN 입력 기준 · 19:00 수정)",
+    "field": "경제 · 금융시장/지정학 리스크 · 환율·유가·운임",
+    "basis": "이번 실행에서도 네이버 ‘많이 본 뉴스’ 언론사별 랭킹 페이지는 권한 응답 시간 초과로 열리지 않았고, 네이트 랭킹 페이지는 robots.txt로 자동 접근이 막혀 언론사별 상위 5위 순위는 직접 확인하지 못했습니다(12/29 07시 KST경). 대신 WebSearch(extended)와 보도 범위로 판단했습니다. 미국의 쿠바 아바나 군사시설 정밀 타격 발표 직후 국내에서는 EBN(관련 기사 3건), 이코노믹리뷰, 데일리매거진, 파이낸셜뉴스, 증권 매체 등이 원·달러 환율 1,340원 돌파, 유가, 폐장 앞둔 코스피 변동성을 일제히 다뤄 12월 28~29일 경제 이슈 중 가장 폭넓게 보도됐습니다. 미국 쪽에서도 ‘미군 쿠바 공습’이 당일 주요 뉴스 톱으로 꼽혔고, 미 증시 선물 하락·달러 강세 등 시장 기사로 이어져 한·미 공통 화제입니다. 함께 화제가 된 대중 AI칩 수출통제법은 12/23에 이미 다뤘으므로 제외했고, 정치·군사 공방이 아닌 ‘한국 경제에 미치는 경로(유가·환율·운임)’를 분석한 기사를 골랐습니다. 최근 7일 안에 다룬 이슈(2027 경제전망·외국인 매도·SK하이닉스 펀드·미중 휴전·엔비디아 강등·AI칩 수출통제·회사채/CP 금리)와 겹치지 않습니다. 네이버 원문 링크는 찾지 못해 EBN 원문 링크를 실었습니다. 정확한 클릭 수는 공개되지 않아 랭킹·보도 범위로 대신 판단했습니다.",
+    "summary": "미국이 쿠바 아바나의 군사시설을 정밀 타격했다고 발표하자 나스닥100 선물이 1.2%, S&P500 선물이 0.6% 하락하고 원·달러 환율은 1,340원을 넘어서는 등 금융시장이 출렁였습니다. 한국과 쿠바의 교역은 지난해 약 2,800만 달러에 그쳐 직접 타격은 거의 없지만, 기사는 유가·환율·해상운임이라는 세 갈래 경로로 한국 경제가 영향을 받을 수 있다고 분석했습니다. 특히 유가 상승과 원화 약세가 겹치면 원화 기준 원유 도입 비용이 더 크게 불어날 수 있다는 점이 핵심 변수로 꼽혔습니다.",
+    "titleCard": {
+      "no": 1,
+      "ko": "美 쿠바 공습에 금융시장 출렁…한국 경제 '유가·환율·운임' 삼중 변수",
+      "ultra": "U.S. Strikes on Cuba Rattle Markets; Oil, FX, Freight Loom Over Korea",
+      "biz": "U.S. airstrikes on Cuba have rattled financial markets, leaving Korea's economy exposed to a triple threat from oil prices, the exchange rate and freight costs.",
+      "note": "‘출렁이다’는 시장 문맥에서 rattle / roil / jolt를 쓰며, 주어를 사건(strikes)으로 두면 ‘~에 시장이 흔들렸다’를 능동태로 간결하게 옮길 수 있습니다. ‘삼중 변수’는 직역(triple variable)보다 triple threat / three-pronged risk가 자연스럽습니다. 헤드라인에서는 관사와 be동사를 생략하고 loom over(드리우다)로 위험의 그림자를 표현합니다."
+    },
+    "cards": [
+      {
+        "no": 2,
+        "ko": "미국이 쿠바 아바나의 군사시설을 정밀 타격했다고 발표하면서 글로벌 금융시장이 출렁였다.",
+        "ultra": "U.S. hits Havana targets; global markets wobble.",
+        "biz": "Global financial markets turned volatile after the United States announced precision strikes on military facilities in Havana, Cuba.",
+        "note": "‘~하면서’는 인과 관계이므로 after / as로 연결합니다. ‘정밀 타격’은 precision strikes, ‘군사시설’은 military facilities / military installations입니다. ‘출렁였다’를 turned volatile로 옮기면 투자 보고서에 맞는 차분한 톤이 됩니다.",
+        "alts": [
+          "Markets were jolted by news of U.S. precision strikes on Havana",
+          "The announcement sent ripples through global markets",
+          "Risk assets sold off following the strikes"
+        ]
+      },
+      {
+        "no": 3,
+        "ko": "발표 직후 나스닥100 선물은 1.2%, S&P500 선물은 0.6% 하락했다.",
+        "ultra": "Nasdaq-100 futures -1.2%, S&P 500 futures -0.6%.",
+        "biz": "Immediately after the announcement, Nasdaq-100 futures fell 1.2% and S&P 500 futures slipped 0.6%.",
+        "note": "‘하락했다’를 반복하지 않도록 fell / slipped / dropped를 섞어 씁니다. slip은 소폭 하락, tumble·slump는 큰 폭 하락의 뉘앙스입니다. ‘발표 직후’는 immediately after / in the wake of the announcement로 옮깁니다.",
+        "alts": [
+          "Nasdaq-100 futures dropped 1.2%, while S&P 500 futures lost 0.6%",
+          "U.S. equity futures moved lower in the wake of the news",
+          "futures pointed to a weaker open"
+        ]
+      },
+      {
+        "no": 4,
+        "ko": "비트코인은 약 3.6% 떨어졌고, 달러인덱스는 0.2% 올랐다.",
+        "ultra": "Bitcoin -3.6%; dollar index +0.2%.",
+        "biz": "Bitcoin fell about 3.6%, while the dollar index rose 0.2% as investors sought safety.",
+        "note": "대조되는 두 움직임은 while로 한 문장에 묶습니다. 달러 강세의 이유인 위험회피 심리를 as investors sought safety / amid a flight to safety로 덧붙이면 맥락이 분명해집니다. ‘약’은 about / roughly입니다.",
+        "alts": [
+          "Bitcoin shed roughly 3.6%",
+          "the dollar index edged up 0.2%",
+          "amid a flight to safe-haven assets"
+        ]
+      },
+      {
+        "no": 5,
+        "ko": "원·달러 환율은 주간 거래를 1,335.8원에 마친 뒤 1,340원을 넘어섰다.",
+        "ultra": "Won tops 1,340 per dollar after 1,335.8 close.",
+        "biz": "The won-dollar exchange rate closed the daytime session at KRW 1,335.8 and then climbed past KRW 1,340.",
+        "note": "‘환율이 오르다’는 원화 약세를 뜻하므로 the won weakened past 1,340 per dollar로도 옮길 수 있습니다. ‘주간 거래’는 daytime session / regular session, ‘넘어서다’는 climb past / break above / top입니다. 통화 단위는 KRW 1,340 또는 1,340 won per dollar로 표기합니다.",
+        "alts": [
+          "the won weakened beyond 1,340 per dollar",
+          "the dollar broke above KRW 1,340",
+          "after ending regular trading at KRW 1,335.8"
+        ]
+      },
+      {
+        "no": 6,
+        "ko": "한국과 쿠바의 교역 규모는 지난해 약 2,800만 달러에 불과해 직접적인 피해는 제한적이다.",
+        "ultra": "Korea-Cuba trade just $28M; direct hit limited.",
+        "biz": "With bilateral trade with Cuba amounting to only about USD 28M last year, Korea's direct exposure is limited.",
+        "note": "‘~에 불과해’는 only / a mere로 표현하고, With ~ 구문으로 이유를 앞에 두면 결론(limited exposure)이 강조됩니다. 2,800만 달러는 USD 28M / $28 million으로 표기합니다. ‘직접적인 피해’는 direct impact / direct exposure가 투자 문서에서 자주 쓰입니다.",
+        "alts": [
+          "trade with Cuba totaled a mere $28 million",
+          "the direct impact on Korea should be minimal",
+          "Korea has negligible direct exposure to Cuba"
+        ]
+      },
+      {
+        "no": 7,
+        "ko": "문제는 유가와 환율, 해상운임을 통한 간접적인 파급 효과다.",
+        "ultra": "Real risk: oil, FX, freight spillovers.",
+        "biz": "The real concern lies in indirect spillover effects through oil prices, the exchange rate and shipping rates.",
+        "note": "‘문제는 ~다’는 The real concern lies in ~ / The bigger issue is ~로 옮기면 논지 전환이 자연스럽습니다. ‘파급 효과’는 spillover effects / knock-on effects, ‘해상운임’은 shipping rates / freight rates입니다.",
+        "alts": [
+          "The bigger risk is the knock-on effect via oil, currency and freight",
+          "second-order effects through transmission channels",
+          "indirect channels pose the greater threat"
+        ]
+      },
+      {
+        "no": 8,
+        "ko": "국제유가가 5% 오르고 원화 가치가 3% 떨어지면 원화 기준 원유 도입 비용은 약 8.2% 늘어난다.",
+        "ultra": "Oil +5%, won -3% → import costs +8.2%.",
+        "biz": "A 5% rise in oil prices combined with a 3% depreciation of the won would raise won-denominated crude import costs by about 8.2%.",
+        "note": "가정 조건문은 A combined with B would ~ 구조로 명사화하면 간결합니다. ‘원화 가치 하락’은 depreciation of the won / a weaker won, ‘원화 기준’은 won-denominated / in won terms입니다. 가정이므로 will이 아닌 would를 씁니다.",
+        "alts": [
+          "in won terms, crude import bills would climb roughly 8.2%",
+          "a weaker won amplifies the oil-price shock",
+          "the combined effect compounds import costs"
+        ]
+      },
+      {
+        "no": 9,
+        "ko": "전문가들은 금융시장 변동성이 갑자기 확대될 위험에 유의해야 한다고 조언했다.",
+        "ultra": "Experts warn of sudden volatility spikes.",
+        "biz": "Market strategists advised investors to stay alert to the risk of a sudden spike in financial market volatility.",
+        "note": "‘~에 유의하다’는 stay alert to / be mindful of / keep a close eye on이 자연스럽습니다. ‘변동성 확대’는 a spike in volatility / heightened volatility로 옮깁니다. advise (someone) to do 구문으로 조언의 대상을 분명히 합니다.",
+        "alts": [
+          "warned that volatility could flare up abruptly",
+          "urged caution over heightened volatility",
+          "be mindful of sharp swings in the market"
+        ]
+      }
+    ],
+    "translation": [
+      "※ 저작권 보호를 위해 원문 전체를 옮기지 않고, 기사 핵심을 비즈니스 영어로 압축 정리한 요약 번역입니다. 원문은 아래 ‘원문 기사’ 링크에서 확인하세요.",
+      "Global financial markets turned volatile after the United States announced precision strikes on military facilities in Havana, Cuba. Immediately after the announcement on December 28 (U.S. time), Nasdaq-100 futures fell 1.2% and S&P 500 futures slipped 0.6%.",
+      "Risk-off sentiment spread across asset classes. Bitcoin dropped about 3.6%, while the dollar index rose 0.2%. In the oil market, WTI gained 0.8% and Brent rose 0.5%.",
+      "In Seoul, the won-dollar exchange rate closed the daytime session at KRW 1,335.8 before climbing past KRW 1,340, as safe-haven demand for the dollar strengthened.",
+      "Korea's direct exposure to Cuba is minimal. According to the Ministry of Trade and Industry, bilateral trade amounted to only about USD 28M last year, and Korean corporate investment in Cuba is virtually nonexistent. Cuba's own economy is under severe strain, with its government projecting a 12% contraction in 2026.",
+      "The bigger concern lies in indirect spillovers through three channels: oil prices, the exchange rate and freight rates. Escalating tensions in the Caribbean could affect shipping routes near the Panama Canal, through which more than 2.3 million barrels per day of oil and liquid fuels passed last year, according to the U.S. EIA. A 5% rise in crude prices combined with a 3% depreciation of the won would lift won-denominated crude import costs by about 8.2%.",
+      "Market strategists urged caution. Hiroshi Namioka, chief strategist at T&D Asset Management, said investors should be mindful of the risk that financial market volatility could suddenly widen, particularly as thin year-end trading may amplify price swings."
+    ],
+    "expressions": [
+      [
+        "1",
+        "정밀 타격",
+        "precision strike",
+        "Defense stocks rallied after reports of a precision strike on military targets."
+      ],
+      [
+        "2",
+        "금융시장이 출렁이다",
+        "rattle (the markets) / roil (the markets)",
+        "Unexpected inflation data roiled the bond market on Tuesday."
+      ],
+      [
+        "3",
+        "선물",
+        "futures",
+        "S&P 500 futures pointed to a lower open after the jobs report."
+      ],
+      [
+        "4",
+        "위험회피 심리",
+        "risk aversion / risk-off sentiment",
+        "Risk-off sentiment drove investors into Treasuries and gold."
+      ],
+      [
+        "5",
+        "안전자산",
+        "safe-haven asset",
+        "The yen strengthened as investors rushed into safe-haven assets."
+      ],
+      [
+        "6",
+        "달러인덱스",
+        "dollar index",
+        "The dollar index hit a five-month high amid geopolitical tensions."
+      ],
+      [
+        "7",
+        "원·달러 환율",
+        "won-dollar exchange rate",
+        "A higher won-dollar exchange rate boosts exporters' earnings in won terms."
+      ],
+      [
+        "8",
+        "~을 넘어서다 / 돌파하다",
+        "break above / climb past",
+        "The currency pair broke above a key resistance level of 1,340."
+      ],
+      [
+        "9",
+        "주간 거래 종가",
+        "daytime session close / regular-session close",
+        "The won ended at 1,335.8 at the regular-session close."
+      ],
+      [
+        "10",
+        "원화 약세",
+        "won depreciation / a weaker won",
+        "A weaker won raises the cost of imported raw materials."
+      ],
+      [
+        "11",
+        "직접적인 영향은 제한적이다",
+        "direct exposure is limited / the direct impact is minimal",
+        "Our direct exposure to the region is limited, at less than 1% of revenue."
+      ],
+      [
+        "12",
+        "교역 규모",
+        "bilateral trade / trade volume",
+        "Bilateral trade between the two countries reached USD 30B last year."
+      ],
+      [
+        "13",
+        "파급 효과",
+        "spillover effect / knock-on effect",
+        "Higher freight rates could have knock-on effects on consumer prices."
+      ],
+      [
+        "14",
+        "해상운임",
+        "freight rates / shipping rates",
+        "Container freight rates jumped 15% on route disruptions."
+      ],
+      [
+        "15",
+        "원화 기준",
+        "won-denominated / in won terms",
+        "In won terms, the company's overseas revenue grew 12%."
+      ],
+      [
+        "16",
+        "원유 도입 비용",
+        "crude import costs / crude import bill",
+        "Refiners face higher crude import costs as the won weakens."
+      ],
+      [
+        "17",
+        "변동성 확대",
+        "heightened volatility / a spike in volatility",
+        "We expect heightened volatility around the year-end holidays."
+      ],
+      [
+        "18",
+        "~에 유의하다",
+        "be mindful of / stay alert to",
+        "Investors should stay alert to liquidity risks in thin markets."
+      ],
+      [
+        "19",
+        "지정학적 리스크",
+        "geopolitical risk",
+        "Geopolitical risk premiums have pushed Brent above USD 90."
+      ],
+      [
+        "20",
+        "연말 거래 부진",
+        "thin year-end trading",
+        "Thin year-end trading can amplify price swings in the FX market."
+      ]
+    ]
+  },
+  {
     "id": "d20261228",
     "date": "2026-12-28",
     "dateLabel": "2026년 12월 28일 (월)",
