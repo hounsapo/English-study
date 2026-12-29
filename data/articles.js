@@ -4,6 +4,254 @@
  */
 window.ARTICLES = [
   {
+    "id": "d20261230",
+    "date": "2026-12-30",
+    "dateLabel": "2026년 12월 30일 (수)",
+    "title": "李 “스텔스 증세로 가벼워진 유리지갑, 더 방치 못 해”…소득세 물가연동제 추진",
+    "outlet": "디지털데일리 (Digital Daily)",
+    "url": "https://www.ddaily.co.kr/page/view/2026122918051116828",
+    "published": "2026년 12월 29일 18:05 (KST, 디지털데일리 발행 기준)",
+    "field": "경제 · 조세/재정 정책 · 근로소득세",
+    "basis": "이번 실행에서도 네이버 ‘많이 본 뉴스’ 언론사별 랭킹 페이지는 권한 응답 시간 초과로 열리지 않았고, 네이트 랭킹 페이지는 robots.txt로 자동 접근이 막혀 언론사별 상위 5위 순위는 직접 확인하지 못했습니다(12/30 07시 KST경). 대신 WebSearch(extended)와 보도 범위로 판단했습니다. 정부의 ‘소득세 물가연동제’ 추진 발표(12/29 청와대 춘추관 브리핑)는 세계일보·디지털데일리·시대일보·전국매일 등이 일제히 보도했고, 네이트 뉴스에도 ‘연봉 8500만원 직장인 세금 연 최대 55만원 줄어든다’, ‘물가상승률 稅 반영…스텔스 증세 손본다’, ‘직장인 稅부담 줄인다’ 등 관련 기사와 다음 날 아침 사설까지 이어져 12월 29~30일 경제·정책 이슈 중 가장 폭넓게 다뤄졌습니다. 메트로신문 12월 30일자 한줄뉴스에도 주요 정책 이슈로 실렸습니다. 1,000만 명 안팎의 직장인 지갑에 직결되는 생활밀착형 세제 이슈라 관심도가 높다고 봤습니다. 미국 쪽 많이 읽힌 뉴스와 겹치는 경제 이슈는 확인하지 못해 한국 이슈로 골랐습니다. 최근 7일 안에 다룬 이슈(쿠바 공습·2027 경제전망·외국인 매도·SK하이닉스 펀드·미중 휴전·엔비디아 강등·AI칩 수출통제)와 겹치지 않습니다. 네이버 원문 링크는 찾지 못해 디지털데일리 원문 링크를 실었습니다. 정확한 클릭 수는 공개되지 않아 랭킹·보도 범위로 대신 판단했습니다.",
+    "summary": "정부가 물가 상승률에 맞춰 소득세 과세표준 구간을 2년마다 조정하는 ‘소득세 물가연동제’를 추진합니다. 2023년 이후 누적 소비자물가 상승률 7.3%를 반영해 6% 구간 상한을 1,400만원→1,500만원, 15% 구간 상한을 5,000만원→5,300만원으로 올리고, 식대 비과세 한도도 월 20만원→25만원으로 늘립니다. 이재명 대통령은 ‘재정 여력이 생긴 만큼 직장인 스텔스 증세를 더 방치할 수 없다’는 입장을 밝혔고, 개정안은 2027년 소득분부터 적용될 예정입니다.",
+    "titleCard": {
+      "no": 1,
+      "ko": "李 “스텔스 증세로 가벼워진 유리지갑, 더 방치 못 해”…소득세 물가연동제 추진",
+      "ultra": "Lee Vows to End 'Stealth Tax Hikes,' Moves to Index Income Tax to Inflation",
+      "biz": "President Lee Jae-myung says salaried workers' shrinking paychecks can no longer be ignored, as the government moves to index income tax brackets to inflation.",
+      "note": "‘스텔스 증세’는 stealth tax hike로, 경제학 용어로는 bracket creep(물가로 인한 과표구간 상승)이 정확합니다. ‘유리지갑’은 소득이 투명하게 드러나는 월급쟁이를 뜻하므로 직역(glass wallet) 대신 salaried workers / wage earners로 풀어 씁니다. ‘물가연동제’는 index (something) to inflation 구문이 핵심입니다."
+    },
+    "cards": [
+      {
+        "no": 2,
+        "ko": "정부가 물가 상승률에 맞춰 소득세 과세표준 구간을 주기적으로 올리는 ‘소득세 물가연동제’를 추진한다.",
+        "ultra": "Govt to index income tax brackets to inflation.",
+        "biz": "The government is moving to introduce inflation indexing for income tax, under which tax brackets will be raised periodically to keep pace with consumer prices.",
+        "note": "‘추진한다’는 is pushing for / is moving to introduce로 옮기면 정책이 진행 중이라는 뉘앙스가 살아납니다. ‘과세표준 구간’은 tax brackets / tax bands, ‘~에 맞춰’는 in line with입니다. under which로 제도의 내용을 관계절로 붙이면 한 문장에 정의까지 담을 수 있습니다.",
+        "alts": [
+          "The government plans to link income tax brackets to inflation",
+          "adjust tax brackets periodically to reflect price increases",
+          "an inflation-indexed income tax system"
+        ]
+      },
+      {
+        "no": 3,
+        "ko": "이재명 대통령은 29일 X(옛 트위터)를 통해 재정 여력이 생긴 만큼 직장인 ‘스텔스 증세’를 더는 방치할 수 없다는 뜻을 밝혔다.",
+        "ultra": "Lee: fiscal room now allows relief for wage earners.",
+        "biz": "In a post on X on the 29th, President Lee said that with fiscal room now available, stealth tax increases on salaried workers can no longer be left unaddressed.",
+        "note": "‘재정 여력’은 fiscal room / fiscal headroom / fiscal space가 표준 표현입니다. ‘방치할 수 없다’는 can no longer be left unaddressed / ignored로 옮기면 공식 발언 톤이 됩니다. ‘~한 만큼’은 이유를 나타내므로 with ~ now available / given that으로 처리합니다.",
+        "alts": [
+          "now that the government has more fiscal headroom",
+          "the issue can no longer be ignored",
+          "Lee signaled his intent in a social media post"
+        ]
+      },
+      {
+        "no": 4,
+        "ko": "‘스텔스 증세’는 세율은 그대로인데 물가 상승으로 명목소득만 늘어 실질소득은 제자리인데도 세금 부담이 커지는 현상을 말한다.",
+        "ultra": "Stealth tax hike = higher tax, flat real income.",
+        "biz": "A ‘stealth tax hike’ refers to rising tax burdens when inflation lifts nominal wages while real income stays flat and statutory rates remain unchanged.",
+        "note": "‘명목소득/실질소득’은 nominal income / real income 대비 구조로 기억하세요. ‘제자리’는 flat / stagnant, ‘세율은 그대로’는 statutory rates remain unchanged입니다. 용어 정의 문장은 refers to / describes로 시작하는 것이 영문 보고서의 관례입니다.",
+        "alts": [
+          "also known as bracket creep",
+          "pushes taxpayers into higher brackets without any real gain in income",
+          "an effective tax increase without a change in tax rates"
+        ]
+      },
+      {
+        "no": 5,
+        "ko": "이에 따라 6% 세율 구간 상한은 1,400만원에서 1,500만원으로, 15% 구간 상한은 5,000만원에서 5,300만원으로 오른다.",
+        "ultra": "6% band cap: KRW 14M→15M; 15% band: KRW 50M→53M.",
+        "biz": "Under the plan, the ceiling of the 6% bracket will rise from KRW 14M to KRW 15M, and that of the 15% bracket from KRW 50M to KRW 53M.",
+        "note": "‘상한’은 ceiling / upper threshold, ‘구간’은 bracket입니다. 1,400만원은 KRW 14M(14 million)으로 표기합니다. 같은 구조가 반복될 때 두 번째는 that of로 받아 중복을 피하는 것이 깔끔한 비즈니스 문체입니다.",
+        "alts": [
+          "the upper threshold for the 6% band",
+          "will be raised from KRW 50 million to KRW 53 million",
+          "income above KRW 53M will be taxed at 24%"
+        ]
+      },
+      {
+        "no": 6,
+        "ko": "이는 2023년 이후 누적 소비자물가 상승률 7.3%를 반영한 것으로, 정부는 앞으로 2년마다 과표구간을 점검해 조정할 계획이다.",
+        "ultra": "Reflects 7.3% cumulative CPI rise; review every 2 years.",
+        "biz": "The adjustment reflects cumulative consumer price inflation of 7.3% since 2023, and the government plans to review and recalibrate the brackets every two years going forward.",
+        "note": "‘누적 상승률’은 cumulative increase, ‘~을 반영한 것’은 reflects / takes into account입니다. ‘점검해 조정하다’는 review and recalibrate / review and adjust로 묶어 씁니다. ‘앞으로’는 going forward가 투자·정책 문서에서 자주 쓰입니다.",
+        "alts": [
+          "takes into account a 7.3% cumulative rise in consumer prices",
+          "on a biennial basis",
+          "periodically revisit the bracket thresholds"
+        ]
+      },
+      {
+        "no": 7,
+        "ko": "식대 비과세 한도도 월 20만원에서 25만원으로 늘어난다.",
+        "ultra": "Tax-free meal allowance: KRW 200K→250K/month.",
+        "biz": "The tax-exempt limit on meal allowances will also be raised from KRW 200K to KRW 250K per month.",
+        "note": "‘비과세 한도’는 tax-exempt limit / tax-free cap, ‘식대’는 meal allowance입니다. 20만원은 KRW 200K로 표기합니다. ‘늘어난다’는 정책 주체가 올리는 것이므로 will be raised / increased 수동태가 자연스럽습니다.",
+        "alts": [
+          "the tax-free cap on meal allowances",
+          "lifted to KRW 250,000 a month",
+          "the first increase since 2023"
+        ]
+      },
+      {
+        "no": 8,
+        "ko": "지방소득세를 포함하면 총급여 5,000만원인 직장인은 과표 조정으로 연 약 10만원, 식대 비과세 확대로 약 9만원의 세금을 덜 내게 된다.",
+        "ultra": "KRW 50M earner saves ~KRW 100K + ~90K a year.",
+        "biz": "Including local income tax, a worker earning KRW 50M a year would save about KRW 100K annually from the bracket adjustment and roughly KRW 90K from the expanded meal allowance exemption.",
+        "note": "‘총급여 5,000만원인 직장인’은 a worker earning KRW 50M a year로 동사 earn을 활용하면 간결합니다. ‘세금을 덜 내다’는 save / see a tax cut of로 표현합니다. ‘~을 포함하면’은 including으로 문두에 두어 조건을 먼저 밝힙니다.",
+        "alts": [
+          "would see their annual tax bill fall by about KRW 100K",
+          "an employee with gross pay of KRW 50M",
+          "inclusive of local income tax"
+        ]
+      },
+      {
+        "no": 9,
+        "ko": "개정안은 2027년 소득분부터 적용되며, 직장인은 2028년 초 연말정산에서 혜택을 받게 된다.",
+        "ultra": "Applies to 2027 income; benefit at early-2028 settlement.",
+        "biz": "The changes will apply to income earned from 2027, with salaried workers receiving the benefit through the year-end tax settlement in early 2028.",
+        "note": "‘~소득분부터 적용’은 apply to income earned from ~으로 옮깁니다. ‘연말정산’은 year-end tax settlement가 한국 제도 설명에 가장 많이 쓰이는 표현입니다. with + 명사 + -ing 구문으로 결과를 덧붙이면 문장이 매끄럽게 이어집니다.",
+        "alts": [
+          "take effect for the 2027 income year",
+          "subject to an amendment of the Income Tax Act",
+          "the benefit will be reflected in the 2028 year-end settlement"
+        ]
+      }
+    ],
+    "translation": [
+      "※ 저작권 보호를 위해 원문 전체를 옮기지 않고, 기사 핵심을 비즈니스 영어로 압축 정리한 요약 번역입니다. 원문은 아래 ‘원문 기사’ 링크에서 확인하세요.",
+      "Korea's government is moving to introduce inflation indexing for personal income tax, a measure designed to curb so-called ‘stealth tax hikes’ on salaried workers. President Lee Jae-myung said in a post on X on December 29 that, with fiscal room now available, the erosion of wage earners' take-home pay could no longer be left unaddressed.",
+      "A stealth tax hike occurs when inflation pushes up nominal wages while real income stays flat, so taxpayers drift into higher brackets and pay more even though statutory rates have not changed. Lee said he had considered the idea since his presidential campaign but had refrained from pledging it due to concerns over lost tax revenue.",
+      "The plan was presented as the first initiative of the government's ‘Paycheck Defense Team’ task force. Reflecting cumulative consumer price inflation of 7.3% since 2023, the ceiling of the 6% bracket will rise from KRW 14M to KRW 15M and that of the 15% bracket from KRW 50M to KRW 53M, meaning the 24% rate will apply only to income above KRW 53M. The brackets will be reviewed and adjusted every two years.",
+      "The tax-exempt limit on meal allowances will also be raised from KRW 200K to KRW 250K per month, adding up to KRW 600K in annual tax-free income for employees who receive meal allowances and are not provided meals by their employer.",
+      "Including local income tax, a worker earning KRW 50M a year would save about KRW 100K annually from the bracket change and about KRW 90K from the meal allowance increase; for a KRW 85M earner, the meal allowance change alone would cut taxes by about KRW 150K. The deduction limit will be reduced for those earning more than KRW 120M.",
+      "The bracket changes will apply to income earned from 2027, subject to an amendment of the Income Tax Act. Salaried workers will see the benefit in the year-end tax settlement in early 2028, and self-employed taxpayers in the May 2028 comprehensive income tax filing. The government said it will roll out further measures to ease living costs and raise disposable income."
+    ],
+    "expressions": [
+      [
+        "1",
+        "물가연동제",
+        "inflation indexing / index (something) to inflation",
+        "Several countries index income tax brackets to inflation to prevent bracket creep."
+      ],
+      [
+        "2",
+        "스텔스 증세",
+        "stealth tax hike / bracket creep",
+        "Bracket creep has quietly raised the effective tax rate for middle-income earners."
+      ],
+      [
+        "3",
+        "유리지갑 (월급쟁이)",
+        "salaried workers / wage earners",
+        "Salaried workers bear a disproportionate share of the income tax burden."
+      ],
+      [
+        "4",
+        "과세표준 구간",
+        "tax bracket / tax band",
+        "The company's executives fall into the top tax bracket."
+      ],
+      [
+        "5",
+        "재정 여력",
+        "fiscal room / fiscal headroom",
+        "Strong chip-sector earnings have given the government more fiscal headroom."
+      ],
+      [
+        "6",
+        "세수 감소",
+        "revenue loss / a shortfall in tax revenue",
+        "The measure is expected to cause a modest revenue loss in its first year."
+      ],
+      [
+        "7",
+        "명목소득",
+        "nominal income",
+        "Nominal income rose 5%, but inflation erased most of the gain."
+      ],
+      [
+        "8",
+        "실질소득",
+        "real income",
+        "Real income has been flat for three consecutive years."
+      ],
+      [
+        "9",
+        "세 부담",
+        "tax burden",
+        "The reform aims to ease the tax burden on middle-class households."
+      ],
+      [
+        "10",
+        "상한을 올리다",
+        "raise the ceiling / lift the cap",
+        "Regulators lifted the cap on foreign ownership to 49%."
+      ],
+      [
+        "11",
+        "누적 상승률",
+        "cumulative increase / cumulative rise",
+        "The index posted a cumulative rise of 18% over the past three years."
+      ],
+      [
+        "12",
+        "~을 반영하다",
+        "reflect / take into account",
+        "The revised guidance takes into account higher input costs."
+      ],
+      [
+        "13",
+        "비과세 한도",
+        "tax-exempt limit / tax-free cap",
+        "The tax-free cap on employee stock grants was doubled."
+      ],
+      [
+        "14",
+        "식대",
+        "meal allowance",
+        "The firm raised its monthly meal allowance to attract younger talent."
+      ],
+      [
+        "15",
+        "총급여",
+        "gross pay / gross salary",
+        "Employees with gross pay above KRW 120M face a lower deduction limit."
+      ],
+      [
+        "16",
+        "연말정산",
+        "year-end tax settlement",
+        "Many employees receive a refund through the year-end tax settlement."
+      ],
+      [
+        "17",
+        "종합소득세 신고",
+        "comprehensive income tax filing",
+        "Self-employed taxpayers must complete their comprehensive income tax filing by May."
+      ],
+      [
+        "18",
+        "가처분소득",
+        "disposable income",
+        "Lower taxes should lift disposable income and support consumer spending."
+      ],
+      [
+        "19",
+        "~부터 적용되다",
+        "apply from / take effect from",
+        "The new rules take effect from the 2027 fiscal year."
+      ],
+      [
+        "20",
+        "법 개정이 필요하다",
+        "be subject to legislative amendment / require an amendment to (the law)",
+        "The proposal is subject to an amendment to the Income Tax Act."
+      ]
+    ]
+  },
+  {
     "id": "d20261229",
     "date": "2026-12-29",
     "dateLabel": "2026년 12월 29일 (화)",
